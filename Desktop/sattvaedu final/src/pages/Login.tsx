@@ -1,15 +1,19 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
     const navigate = useNavigate();
     const location = useLocation();
-    const { isAuthenticated, loginWithGoogle, loginWithEmail, signupWithEmail } = useAuth();
+    const { isAuthenticated, loginWithGoogle, loginWithEmail, signupWithEmail, resetPassword } = useAuth();
     const [isLogin, setIsLogin] = useState(true);
     const [isLoggingIn, setIsLoggingIn] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [successMessage, setSuccessMessage] = useState<string | null>(null);
+    const [showForgotPassword, setShowForgotPassword] = useState(false);
+    const [resetEmail, setResetEmail] = useState('');
+    const [isResetting, setIsResetting] = useState(false);
     const [formData, setFormData] = useState({
         email: '',
         password: '',
@@ -30,6 +34,7 @@ export default function Login() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setError(null);
+        setSuccessMessage(null);
         setIsLoggingIn(true);
 
         try {
@@ -54,12 +59,31 @@ export default function Login() {
     const handleGoogleSignIn = async () => {
         setIsLoggingIn(true);
         setError(null);
+        setSuccessMessage(null);
 
         try {
             await loginWithGoogle();
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Google sign-in failed. Please try again.');
             setIsLoggingIn(false);
+        }
+    };
+
+    const handleForgotPassword = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setError(null);
+        setSuccessMessage(null);
+        setIsResetting(true);
+
+        try {
+            await resetPassword(resetEmail);
+            setSuccessMessage('Password reset email sent! Check your inbox.');
+            setShowForgotPassword(false);
+            setResetEmail('');
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Failed to send reset email. Please try again.');
+        } finally {
+            setIsResetting(false);
         }
     };
 
@@ -131,6 +155,20 @@ export default function Login() {
                             <div className="flex items-center gap-2">
                                 <span className="material-icons text-sm">error</span>
                                 {error}
+                            </div>
+                        </motion.div>
+                    )}
+
+                    {/* Success Message */}
+                    {successMessage && (
+                        <motion.div
+                            initial={{ opacity: 0, y: -10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="mb-4 p-3 sm:p-4 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800/30 text-green-700 dark:text-green-400 text-xs sm:text-sm"
+                        >
+                            <div className="flex items-center gap-2">
+                                <span className="material-icons text-sm">check_circle</span>
+                                {successMessage}
                             </div>
                         </motion.div>
                     )}
@@ -253,9 +291,13 @@ export default function Login() {
                                         Remember me
                                     </span>
                                 </label>
-                                <a href="#" className="text-primary hover:text-teal-700">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowForgotPassword(true)}
+                                    className="text-primary hover:text-teal-700"
+                                >
                                     Forgot password?
-                                </a>
+                                </button>
                             </div>
                         )}
 
@@ -290,6 +332,65 @@ export default function Login() {
                     <a href="/privacy" className="text-primary hover:underline">Privacy Policy</a>
                 </p>
             </motion.div>
+
+            {/* Forgot Password Modal */}
+            <AnimatePresence>
+                {showForgotPassword && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+                        onClick={() => setShowForgotPassword(false)}
+                    >
+                        <motion.div
+                            initial={{ scale: 0.95, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0.95, opacity: 0 }}
+                            className="bg-white dark:bg-surface-dark rounded-2xl p-6 w-full max-w-md shadow-xl"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
+                                Reset Password
+                            </h3>
+                            <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                                Enter your email address and we'll send you a link to reset your password.
+                            </p>
+
+                            <form onSubmit={handleForgotPassword}>
+                                <input
+                                    type="email"
+                                    value={resetEmail}
+                                    onChange={(e) => setResetEmail(e.target.value)}
+                                    placeholder="Enter your email"
+                                    required
+                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent mb-4"
+                                />
+
+                                <div className="flex gap-3">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setShowForgotPassword(false);
+                                            setResetEmail('');
+                                        }}
+                                        className="flex-1 py-3 px-4 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-all"
+                                    >
+                                        Cancel
+                                    </button>
+                                    <button
+                                        type="submit"
+                                        disabled={isResetting}
+                                        className="flex-1 py-3 px-4 rounded-xl bg-primary text-white font-semibold hover:bg-teal-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                    >
+                                        {isResetting ? 'Sending...' : 'Send Reset Link'}
+                                    </button>
+                                </div>
+                            </form>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </div>
     );
 }

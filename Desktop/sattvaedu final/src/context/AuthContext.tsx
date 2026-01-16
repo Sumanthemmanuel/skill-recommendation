@@ -6,6 +6,7 @@ import {
     createUserWithEmailAndPassword,
     signOut,
     updateProfile,
+    sendPasswordResetEmail,
     type User as FirebaseUser
 } from 'firebase/auth';
 import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
@@ -37,6 +38,7 @@ interface AuthContextType {
     loginWithGoogle: () => Promise<void>;
     loginWithEmail: (email: string, password: string) => Promise<void>;
     signupWithEmail: (email: string, password: string, name: string, college?: string) => Promise<void>;
+    resetPassword: (email: string) => Promise<void>;
     logout: () => void;
 }
 
@@ -365,6 +367,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         localStorage.removeItem(AUTH_STORAGE_KEY);
     };
 
+    const resetPassword = async (email: string) => {
+        if (!email || !email.trim()) {
+            throw new Error('Please enter your email address.');
+        }
+
+        if (isFirebaseConfigured() && auth) {
+            try {
+                await sendPasswordResetEmail(auth, email.trim());
+            } catch (error: unknown) {
+                console.error('Password reset failed:', error);
+                const firebaseError = error as { code?: string };
+                if (firebaseError.code === 'auth/user-not-found') {
+                    throw new Error('No account found with this email.');
+                } else if (firebaseError.code === 'auth/invalid-email') {
+                    throw new Error('Invalid email address.');
+                } else if (firebaseError.code === 'auth/too-many-requests') {
+                    throw new Error('Too many requests. Please try again later.');
+                }
+                throw new Error('Failed to send password reset email. Please try again.');
+            }
+        } else {
+            throw new Error('Password reset requires Firebase. Please contact support.');
+        }
+    };
+
     return (
         <AuthContext.Provider
             value={{
@@ -374,6 +401,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 loginWithGoogle,
                 loginWithEmail,
                 signupWithEmail,
+                resetPassword,
                 logout
             }}
         >
