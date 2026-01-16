@@ -1,0 +1,695 @@
+{
+    "common": {
+        "appName": "Sattva",
+        "tagline": "We Care Your Cure",
+        "login": "Login",
+        "logout": "Logout",
+        "signUp": "Sign Up",
+        "signIn": "Sign In",
+        "createAccount": "Create Account",
+        "goToHome": "Go to Home",
+        "welcome": "Welcome",
+        "email": "Email",
+        "password": "Password",
+        "name": "Name",
+        "college": "College",
+        "rememberMe": "Remember Me",
+        "forgotPassword": "Forgot Password?",
+        "orContinueWith": "Or continue with",
+        "orUseEmail": "Or use email",
+        "termsAgreement": "By continuing, you agree to our",
+        "termsOfService": "Terms of Service",
+        "and": "and",
+        "privacyPolicy": "Privacy Policy",
+        "quickSignIn": "Quick Sign In with Google"
+    },
+    "nav": {
+        "assessment": "Assessment",
+        "mission": "Mission",
+        "aboutUs": "About Us",
+        "contact": "Contact"
+    },
+    "home": {
+        "title": "Sattva",
+        "subtitle": "Your Recovery, Our Care",
+        "description": "A safe space for student mental health. Overcome mental stress, find peace.",
+        "takeAssessment": "Start Assessment",
+        "learnMore": "Learn More",
+        "whyChoose": "Why Choose Sattva?",
+        "featureAssessment": "Personal Assessment",
+        "featureAssessmentDesc": "Understand your mental health through our culturally-designed questions for Indian students.",
+        "featureSupport": "Help and Support",
+        "featureSupportDesc": "Get resources and advice that match your needs.",
+        "featureSafe": "Safe and Confidential",
+        "featureSafeDesc": "Your answers are private. We provide a safe space for your mental health.",
+        "readyToBegin": "Ready to Start?",
+        "readyDescription": "Take our free mental health assessment and get personal advice for your wellbeing.",
+        "startAssessment": "Start Assessment",
+        "lotusQuotes": {
+            "stage1": "Master your mind, or your mind will master your peace.",
+            "stage2": "The mind becomes peaceful the moment you release what you cannot control.",
+            "stage3": "A balanced mind turns storms into lessons, not burdens.",
+            "stage4": "Mental clarity begins when you stop fighting your own thoughts."
+        },
+        "heroQuote": {
+            "line1": "Your pain may be silent,",
+            "line2": "but I hear you",
+            "line3": "you are not alone.",
+            "subtitle": "Every journey begins with a single step. Let us walk beside you.",
+            "cta": "Begin Your Journey"
+        },
+        "visitorCount": "People have visited"
+    },
+    "assessment": {
+        "title": "Mental Health Assessment",
+        "subtitle": "Answer honestly for best results",
+        "progress": "Progress",
+        "journeyLabel": "Your Progress",
+        "question": "Question",
+        "of": "of",
+        "skip": "Skip",
+        "previous": "Previous",
+        "next": "Next",
+        "submit": "Submit",
+        "back": "Back",
+        "viewResults": "View Results",
+        "completeAssessment": "Complete Assessment",
+        "crisisTitle": "Your Life is Very Important",
+        "crisisSubtitle": "Your Life is Precious",
+        "crisisMessage": "Thank you for sharing. Please know help is available, and you are not alone.",
+        "crisisButton": "Understood, Continue",
+        "gentleTitle": "Take a Break 💚",
+        "gentleMessage": "These questions might bring up feelings. Want to pause? Your progress is saved.",
+        "gentleBreak": "Take a Break",
+        "gentleContinue": "I'm Ready, Continue",
+        "q1": {
+            "category": "Emotional Wellbeing",
+            "title": "How was your mood in the past two weeks?",
+            "description": "Feeling of sadness or emptiness",
+            "options": {
+                "0": "Not at all",
+                "1": "Several days",
+                "2": "More than half the days",
+                "3": "Every day",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q2": {
+            "category": "Anxiety and Worry",
+            "title": "How often did you feel anxious or worried in the past month?",
+            "description": "Worry about studies, friends, or future",
+            "options": {
+                "0": "Not at all",
+                "1": "Sometimes",
+                "2": "Often",
+                "3": "Always",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q3": {
+            "category": "Physical Anxiety",
+            "title": "How often did you experience physical symptoms when stressed?",
+            "description": "Racing heart, breathing problems, shaking",
+            "options": {
+                "0": "Never",
+                "1": "Sometimes",
+                "2": "Often",
+                "3": "Very often",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q4": {
+            "category": "Sleep Quality",
+            "title": "How was your sleep in the past month?",
+            "description": "Quality and duration of sleep",
+            "options": {
+                "0": "Good and regular",
+                "1": "Generally okay, some trouble",
+                "2": "Often interrupted",
+                "3": "Very difficult and poor",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q5": {
+            "category": "Thought Patterns",
+            "title": "How common are unwanted thoughts?",
+            "description": "Unwanted thoughts that cause worry",
+            "options": {
+                "0": "Not at all",
+                "1": "Slightly",
+                "2": "Moderately",
+                "3": "Very common",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q6": {
+            "category": "Behavioral Patterns",
+            "title": "Do you feel the need to repeat certain actions to control worry?",
+            "description": "Checking, rearranging, cleaning",
+            "options": {
+                "0": "No",
+                "1": "Slightly",
+                "2": "Moderately",
+                "3": "Very much",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q7": {
+            "category": "Body and Self-Image",
+            "title": "How much do you worry about weight, body, or eating habits?",
+            "description": "Concerns about body image and eating",
+            "options": {
+                "0": "Not at all",
+                "1": "A little",
+                "2": "Moderate amount",
+                "3": "Very much",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q8": {
+            "category": "Digital Life",
+            "title": "How is your relationship with phone or internet use?",
+            "description": "Time and impact",
+            "options": {
+                "0": "Balanced",
+                "1": "Sometimes more than needed",
+                "2": "Often hard to disconnect",
+                "3": "Major source of stress",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q9": {
+            "category": "Attention and Focus",
+            "title": "How difficult is it to focus on tasks?",
+            "description": "Concentration on tasks",
+            "options": {
+                "0": "Not difficult",
+                "1": "Slightly difficult",
+                "2": "Moderately difficult",
+                "3": "Very difficult",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q10": {
+            "category": "Safety and Wellbeing",
+            "title": "In the past month, how often did you have thoughts of self-harm?",
+            "description": "Your honest answer helps us provide the right support",
+            "options": {
+                "0": "Never",
+                "1": "Rarely",
+                "2": "Sometimes",
+                "3": "Often",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q11": {
+            "category": "Social Connection",
+            "title": "How often did you feel lonely recently?",
+            "description": "Connection and belonging with others",
+            "options": {
+                "0": "Rarely or never",
+                "1": "Sometimes",
+                "2": "Often",
+                "3": "Always",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q12": {
+            "category": "Academic Burnout",
+            "title": "How often did you feel tired from studies?",
+            "description": "Emotional exhaustion from studies",
+            "options": {
+                "0": "Rarely or never",
+                "1": "Sometimes",
+                "2": "Often",
+                "3": "Most of the time",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q13": {
+            "category": "Physical Health",
+            "title": "How often did you experience unexplained physical discomfort recently?",
+            "description": "Headaches, stomach problems, muscle tension",
+            "options": {
+                "0": "Not at all",
+                "1": "A few times",
+                "2": "Quite often",
+                "3": "Very often",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q14": {
+            "category": "Coping Methods",
+            "title": "How often did you use alcohol/smoking to cope with stress?",
+            "description": "Alcohol, tobacco, or other substances",
+            "options": {
+                "0": "Never",
+                "1": "Rarely",
+                "2": "Sometimes",
+                "3": "Often",
+                "skip": "Prefer not to answer"
+            }
+        },
+        "q15": {
+            "category": "Past Experiences",
+            "title": "How much do difficult past memories affect your daily life?",
+            "description": "Memories or emotions from past events",
+            "options": {
+                "0": "Not at all",
+                "1": "A little",
+                "2": "Moderate amount",
+                "3": "Very much",
+                "skip": "Prefer not to answer"
+            }
+        }
+    },
+    "results": {
+        "assessmentComplete": "Assessment Complete",
+        "yourWellnessProfile": "Your Wellness Profile",
+        "basedOnResponses": "Based on your responses, here's a personalized view of your mental wellness across different areas.",
+        "outOf": "out of 100",
+        "questionsAnswered": "Questions Answered",
+        "skipped": "Skipped",
+        "understandingScore": "Understanding Your Score",
+        "scoreExplanation": "Your wellness score of {{score}} is based on the {{answered}} questions you answered.",
+        "skippedExplanation": "The {{skipped}} skipped questions are treated as neutral (baseline score of 50%) and given reduced weight in the final calculation.",
+        "methodology": "Our Methodology",
+        "methodologyPoints": {
+            "1": "Score reflects only what you've shared with us",
+            "2": "Each domain is weighted based on psychological research",
+            "3": "Skipped questions don't unfairly raise or lower your score",
+            "4": "For the most accurate results, consider retaking with all questions answered"
+        },
+        "retakeForAccuracy": "Retake Assessment for More Accurate Results",
+        "domainBreakdown": "Domain Analysis",
+        "areasNeedAttention": "Areas That Need Attention",
+        "areasNeedAttentionDesc": "Based on your responses, these areas might benefit from some extra care and support:",
+        "recommendations": "Personalized Recommendations",
+        "yourStrengths": "Your Strengths 🌟",
+        "yourStrengthsDesc": "These are areas where you're doing well. Keep nurturing these positive habits!",
+        "retakeAssessment": "Retake Assessment",
+        "backToHome": "Back to Home",
+        "disclaimerImportant": "Important:",
+        "disclaimerText": "This assessment is for informational purposes only and is not a substitute for professional mental health advice, diagnosis, or treatment.",
+        "crisisHelp": "If you're in crisis or need immediate help, please contact a mental health professional or call a crisis helpline.",
+        "honestyCheck": "If your goal is to test me, at least test yourself with honesty first.",
+        "honestyCheckDesc": "We understand discussing mental health can be difficult. However, to help you, we need you to be honest with yourself.",
+        "downloadPdf": "Download PDF",
+        "printPdf": "Print PDF"
+    },
+    "about": {
+        "badge": "About Us",
+        "title": "Caring for Student Minds",
+        "subtitle": "Sattva was born from a simple belief: every student deserves access to mental health support that understands their unique challenges.",
+        "storyTitle": "Our Story",
+        "storyP1": "This initiative was born from our own experiences as students. As students, we understand the many challenges young minds face every day—anxiety, academic pressure, constant stress, the need to perform well, and the silent struggle to 'look okay' even when things are falling apart inside. These challenges are often invisible, yet deeply overwhelming.",
+        "storyP2": "We have seen friends go through emotional breakdowns without fully understanding what they were experiencing. They tried to cope, tried to move forward, and tried to heal—but often without knowing how. Many found themselves stuck in a dark loop, constantly struggling to break free. Some eventually did come out of it, but even then, they didn't realize how much of themselves they had lost along the way.",
+        "storyP3": "What affected us the most was not just the pain—but the confusion. Not knowing what was happening to them. Not knowing whether what they were feeling was 'normal.' Not knowing where they stood mentally or emotionally. That realization led us to create this platform.",
+        "storyP4": "Our goal is to help individuals understand where they are, what they are experiencing, and how they can begin to cope. Through a self-assessment approach, we aim to give people clarity—an initial understanding of their mental and emotional state—so they can take informed steps toward care, growth, and healing. This platform is not about labels. It is about awareness. It is about understanding. And most importantly, it is about reminding people that they are not alone.",
+        "valuesTitle": "Our Values",
+        "valuesSubtitle": "The principles that guide everything we do at Sattva",
+        "privacyTitle": "Privacy First",
+        "privacyDescription": "Your data is encrypted and never shared. Your wellness journey is yours alone.",
+        "inclusiveTitle": "Inclusive Approach",
+        "inclusiveDescription": "Designed for Indian students with cultural sensitivity and bilingual support.",
+        "evidenceTitle": "Evidence-Based",
+        "evidenceDescription": "Our assessments are grounded in validated psychological research and frameworks.",
+        "compassionTitle": "Compassion-Driven",
+        "compassionDescription": "We believe every student deserves access to mental health support without stigma.",
+        "teamTitle": "Meet Our Team",
+        "teamSubtitle": "Dedicated professionals passionate about student mental health",
+        "teamMember1Name": "Sumanth Emmanuel",
+        "teamMember1Role": "Team Lead",
+        "teamMember1Bio": "PhD in Clinical Psychology from NIMHANS. 15+ years of experience in student mental health.",
+        "teamMember2Name": "Doddana Gouda Bavital",
+        "teamMember2Role": "Outreach and Club Lead",
+        "teamMember2Bio": "Passionate about connecting students with mental health resources and building support communities.",
+        "teamMember3Name": "Sumant Nilavani",
+        "teamMember3Role": "Research Lead",
+        "teamMember3Bio": "Leads research initiatives to ensure evidence-based approaches in mental health assessment.",
+        "teamMember4Name": "Sunilkumar S Danawade",
+        "teamMember4Role": "Legal Lead",
+        "teamMember4Bio": "Ensures compliance with mental health regulations and data protection laws.",
+        "teamMember5Name": "Rajkumar",
+        "teamMember5Role": "Cultural Lead",
+        "teamMember5Bio": "Champions cultural sensitivity and ensures our platform resonates with diverse Indian student communities.",
+        "voiceCredits": "Voice Credits",
+        "ctaTitle": "Join Our Mission",
+        "ctaDescription": "Be part of the movement to make mental health support accessible to every Indian student.",
+        "ctaTakeAssessment": "Take Assessment",
+        "ctaPartner": "Partner With Us"
+    },
+    "mission": {
+        "badge": "Our Mission",
+        "title": "Mental Health for Everyone",
+        "subtitle": "We dream of an India where every student has mental health support available.",
+        "problemTitle": "The Reality We're Changing",
+        "problemSubtitle": "Student mental health in India is in crisis.",
+        "stat1": "1 in 4",
+        "stat1Label": "Indian students experience mental health problems",
+        "stat2": "80%",
+        "stat2Label": "Never get help",
+        "stat3": "41%",
+        "stat3Label": "Face exam-related anxiety",
+        "stat4": "< 1%",
+        "stat4Label": "Have access to campus counselors",
+        "howTitle": "How We Help",
+        "breakStigma": "Break the Silence",
+        "breakStigmaDesc": "Create a safe space where students feel safe to talk about mental health.",
+        "earlyIntervention": "Early Identification",
+        "earlyInterventionDesc": "Help students identify problems before they become bigger.",
+        "empower": "Empower with Knowledge",
+        "empowerDesc": "Provide scientific strategies for daily life.",
+        "community": "Build Community",
+        "communityDesc": "Connect students with support networks.",
+        "quoteText": "The greatest wealth is health. In a nation of young minds, mental health is our best investment.",
+        "quoteAuthor": "Inspired by time-tested wisdom and modern understanding",
+        "ctaTitle": "Be the Change",
+        "ctaDescription": "Every assessment taken, every resource shared, every conversation started helps break the silence.",
+        "ctaStart": "Start Your Journey",
+        "ctaLearn": "Learn Our Story"
+    },
+    "disclaimer": {
+        "title": "Legal Disclaimer & Consent",
+        "notMedicalTitle": "Not a Medical Diagnosis",
+        "notMedicalDesc": "This assessment is for educational and self-awareness purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment under the Mental Healthcare Act, 2017.",
+        "dataPrivacyTitle": "Data Privacy & Confidentiality",
+        "dataPrivacyDesc": "Your responses are confidential and stored locally on your device. We comply with the IT Act, 2000 and Digital Personal Data Protection Act, 2023.",
+        "voluntaryTitle": "Voluntary Participation",
+        "voluntaryDesc": "Your participation is completely voluntary. You may skip any question or discontinue at any time without consequences.",
+        "ageConsentTitle": "Age & Consent",
+        "ageConsentDesc": "You must be at least 13 years of age. If under 18, you need parental consent as per POCSO Act, 2012 and child protection laws of India.",
+        "emergencyTitle": "Emergency",
+        "emergencyDesc": "In crisis? Call 112 or iCall 9152987821 immediately.",
+        "agreeText": "I have read and agree to all the above terms and the",
+        "termsAndConditions": "Terms and Conditions",
+        "agreeTextEnd": "",
+        "goBack": "Go Back",
+        "agreeAndContinue": "I Agree & Continue",
+        "legalNote": "By proceeding, you acknowledge these terms and our Terms and Conditions in accordance with the laws of India."
+    },
+    "footer": {
+        "privacy": "Privacy",
+        "terms": "Terms",
+        "support": "Support",
+        "copyright": "Sattva Wellness. Your answers are confidential."
+    },
+    "contact": {
+        "badge": "Contact Us",
+        "title": "Get in Touch",
+        "subtitle": "Have questions, feedback, or want to partner with us? We'd love to hear from you.",
+        "success": {
+            "title": "Message Sent!",
+            "message": "Thank you for reaching out. We'll get back to you within 24-48 hours.",
+            "sendAnother": "Send another message"
+        },
+        "form": {
+            "name": "Your Name",
+            "namePlaceholder": "Pradeep Kumar",
+            "email": "Email Address",
+            "emailPlaceholder": "john@example.com",
+            "subject": "Subject",
+            "selectTopic": "Select a topic...",
+            "topics": {
+                "general": "General Inquiry",
+                "feedback": "Feedback",
+                "partnership": "Partnership Opportunity",
+                "technical": "Technical Support",
+                "media": "Media Inquiry"
+            },
+            "message": "Message",
+            "messagePlaceholder": "Tell us how we can help...",
+            "sending": "Sending...",
+            "send": "Send Message"
+        },
+        "info": {
+            "quickContact": "Quick Contact",
+            "address": {
+                "name": "Sattva Wellness Foundation",
+                "city": "Mumbai, Maharashtra",
+                "country": "India - 400001"
+            }
+        },
+        "crisis": {
+            "title": "In Crisis? Get Help Now",
+            "message": "If you're in immediate distress, please reach out to these helplines:"
+        },
+        "social": {
+            "followUs": "Follow Us"
+        }
+    },
+    "teamAssessment": {
+        "sections": {
+            "A": "Leadership & Strategy",
+            "B": "Research & Evidence-Based Practice",
+            "C": "Outreach & Community Building",
+            "D": "Legal & Cultural Sensitivity"
+        },
+        "ui": {
+            "previous": "Previous",
+            "next": "Next",
+            "submit": "Submit Assessment",
+            "warningsLeft": "warnings left",
+            "section": "Section",
+            "question": "Question",
+            "of": "of",
+            "changeLanguage": "Change Language"
+        },
+        "q1": {
+            "text": "Your team is overwhelmed with multiple school outreach requests. What is your priority?",
+            "options": {
+                "A": "Accept all requests to maximize reach.",
+                "B": "Prioritize schools with the highest student need based on available data, and set clear timelines for others.",
+                "C": "Decline all new requests until current work is done.",
+                "D": "Let each team member decide which requests to handle."
+            }
+        },
+        "q2": {
+            "text": "A team member consistently misses deadlines but produces excellent quality work. How do you handle this?",
+            "options": {
+                "A": "Replace them with someone more punctual.",
+                "B": "Have a private conversation to understand obstacles and adjust timelines or responsibilities accordingly.",
+                "C": "Publicly criticize them in team meetings.",
+                "D": "Ignore the issue as quality matters more."
+            }
+        },
+        "q3": {
+            "text": "When presenting Sattva to potential partner schools, what is the most effective approach?",
+            "options": {
+                "A": "Focus on technical features of the assessment platform.",
+                "B": "Lead with student impact stories and how Sattva addresses their specific mental health challenges.",
+                "C": "Emphasize that the service is free.",
+                "D": "Show competitor comparisons."
+            }
+        },
+        "q4": {
+            "text": "There is a disagreement between Research and Outreach about assessment methodology. How do you resolve it?",
+            "options": {
+                "A": "Let them argue until one convinces the other.",
+                "B": "Facilitate a meeting to understand both perspectives, then make a decision based on student benefit and evidence.",
+                "C": "Always side with Research as they know the science.",
+                "D": "Delegate the decision to an external consultant."
+            }
+        },
+        "q5": {
+            "text": "What is the most important trait for a mental health organization leader?",
+            "options": {
+                "A": "Technical expertise in psychology.",
+                "B": "Empathy combined with the ability to make difficult decisions for the greater good.",
+                "C": "Charisma and public speaking skills.",
+                "D": "Extensive industry connections."
+            }
+        },
+        "q6": {
+            "text": "When setting goals for the quarter, what approach is best?",
+            "options": {
+                "A": "Set ambitious goals that push everyone to their limits.",
+                "B": "Set SMART goals collaboratively with the team, balancing ambition with realistic capacity.",
+                "C": "Let each department set their own independent goals.",
+                "D": "Copy goals from similar organizations."
+            }
+        },
+        "q7": {
+            "text": "A new mental health screening tool claims 95% accuracy. What should you check first?",
+            "options": {
+                "A": "The price of the tool.",
+                "B": "The validation studies, sample population, and whether it has been tested on Indian student populations.",
+                "C": "Testimonials from other organizations.",
+                "D": "The visual design of the tool."
+            }
+        },
+        "q8": {
+            "text": "When analyzing assessment data, you find concerning patterns in rural schools. What is your first step?",
+            "options": {
+                "A": "Immediately publish the findings to raise awareness.",
+                "B": "Cross-validate the data, check for confounding variables, and consult with cultural experts before drawing conclusions.",
+                "C": "Ignore the outliers as they might be errors.",
+                "D": "Share raw data with school administrators."
+            }
+        },
+        "q9": {
+            "text": "A student's assessment indicates high anxiety. What is the ethical response?",
+            "options": {
+                "A": "Diagnose the student immediately.",
+                "B": "Provide supportive resources and recommend follow-up with a qualified mental health professional.",
+                "C": "Share the result with teachers for monitoring.",
+                "D": "Contact the parents immediately without student consent."
+            }
+        },
+        "q10": {
+            "text": "What distinguishes a well-designed mental health assessment from a poor one?",
+            "options": {
+                "A": "Length of the questionnaire.",
+                "B": "Validity, reliability, cultural appropriateness, and clear scoring methodology.",
+                "C": "Attractive graphics and animations.",
+                "D": "Number of languages available."
+            }
+        },
+        "q11": {
+            "text": "How should assessment questions be framed for adolescent students?",
+            "options": {
+                "A": "Use clinical terminology to be precise.",
+                "B": "Use age-appropriate, non-judgmental language that students can relate to without stigma.",
+                "C": "Use very simple language as if speaking to children.",
+                "D": "Translate questions directly from Western assessment tools."
+            }
+        },
+        "q12": {
+            "text": "When updating your assessment methodology, who should be consulted?",
+            "options": {
+                "A": "Only clinical psychologists.",
+                "B": "A diverse panel including mental health experts, educators, cultural advisors, and student representatives.",
+                "C": "Only the internal team to maintain control.",
+                "D": "Government education officials."
+            }
+        },
+        "q13": {
+            "text": "A school principal is skeptical about mental health initiatives. How do you approach them?",
+            "options": {
+                "A": "Push harder with statistics until they agree.",
+                "B": "Listen to their concerns first, address them empathetically, and offer a small pilot program to demonstrate value.",
+                "C": "Move on to more receptive schools.",
+                "D": "Go directly to the education board to mandate participation."
+            }
+        },
+        "q14": {
+            "text": "How do you build a sustainable student wellness club in a school?",
+            "options": {
+                "A": "Create it yourself and hand it over to students.",
+                "B": "Identify passionate student leaders, provide training and resources, and gradually transition ownership to them.",
+                "C": "Make it mandatory for all students.",
+                "D": "Rely on teachers to run everything."
+            }
+        },
+        "q15": {
+            "text": "What is the best channel to reach rural students who may not have internet access?",
+            "options": {
+                "A": "Social media campaigns.",
+                "B": "Partner with local community leaders, teachers, and use printed materials or offline-capable tools.",
+                "C": "Wait for them to come to you.",
+                "D": "Focus only on urban schools for now."
+            }
+        },
+        "q16": {
+            "text": "A student opens up to you about family problems during an outreach session. What do you do?",
+            "options": {
+                "A": "Give advice on how to solve their family issues.",
+                "B": "Listen empathetically, validate their feelings, and connect them with appropriate support resources.",
+                "C": "Redirect the conversation back to the assessment.",
+                "D": "Promise to keep it secret from everyone."
+            }
+        },
+        "q17": {
+            "text": "How do you measure the success of an outreach program?",
+            "options": {
+                "A": "Number of schools visited.",
+                "B": "Student engagement metrics, follow-up rates, qualitative feedback, and long-term wellbeing improvements.",
+                "C": "Social media followers gained.",
+                "D": "Amount of media coverage received."
+            }
+        },
+        "q18": {
+            "text": "When recruiting volunteers for outreach, what quality is most important?",
+            "options": {
+                "A": "Professional psychology background.",
+                "B": "Genuine empathy, commitment to student wellbeing, and ability to maintain boundaries.",
+                "C": "Availability and free time.",
+                "D": "Public speaking skills."
+            }
+        },
+        "q19": {
+            "text": "Parents are resistant to their children taking a mental health assessment. How do you address this?",
+            "options": {
+                "A": "Bypass parents and work directly with schools.",
+                "B": "Organize parent awareness sessions to destigmatize mental health and explain the assessment's supportive purpose.",
+                "C": "Make the assessment anonymous so parents don't need to know.",
+                "D": "Only work with students whose parents already consent."
+            }
+        },
+        "q20": {
+            "text": "A student is under 18. What is required before they take the assessment?",
+            "options": {
+                "A": "Nothing, if the school allows it.",
+                "B": "Informed consent from guardian/parent and age-appropriate assent from the student.",
+                "C": "Only verbal agreement from the student.",
+                "D": "Teacher's recommendation."
+            }
+        },
+        "q21": {
+            "text": "Assessment data reveals a student may be at risk of self-harm. What is the correct legal and ethical step?",
+            "options": {
+                "A": "Keep it confidential as promised.",
+                "B": "Follow the established safety protocol: escalate to appropriate authorities while being transparent with the student.",
+                "C": "Only inform the school counselor informally.",
+                "D": "Discuss it in the next team meeting."
+            }
+        },
+        "q22": {
+            "text": "How should student data be stored according to data protection principles?",
+            "options": {
+                "A": "In easily accessible spreadsheets for quick reference.",
+                "B": "Encrypted, with access controls, clear retention policies, and compliance with IT Act and privacy guidelines.",
+                "C": "Only on paper to avoid digital risks.",
+                "D": "Shared with partner schools for coordination."
+            }
+        },
+        "q23": {
+            "text": "A question uses terminology that might carry stigma in certain cultural contexts. What should you do?",
+            "options": {
+                "A": "Keep it as clinical language is precise.",
+                "B": "Consult with cultural advisors to rephrase using locally understood, non-stigmatizing language.",
+                "C": "Remove the question entirely.",
+                "D": "Add a definition footnote."
+            }
+        },
+        "q24": {
+            "text": "The assessment is available in English, Hindi, and Kannada. A school requests Telugu. How do you respond?",
+            "options": {
+                "A": "Use Google Translate immediately.",
+                "B": "Commit to creating a validated translation with native speakers and cultural adaptation, with a realistic timeline.",
+                "C": "Decline as Telugu is not supported.",
+                "D": "Ask students to use English version."
+            }
+        },
+        "q25": {
+            "text": "What is the significance of including diverse voice artists for audio assessments?",
+            "options": {
+                "A": "It makes the app more interesting.",
+                "B": "Students feel more comfortable when they hear familiar accents and languages, improving engagement and honest responses.",
+                "C": "It is only for marketing purposes.",
+                "D": "It is not important if text is available."
+            }
+        }
+    },
+    "feedback": {
+        "title": "How was your experience?",
+        "subtitle": "Your feedback helps us improve our assessment and better support students.",
+        "rateExperience": "Rate your experience",
+        "additionalComments": "Additional comments (optional)",
+        "placeholder": "Share your thoughts about the assessment...",
+        "submit": "Submit Feedback",
+        "submitting": "Submitting...",
+        "thankYou": "Thank You!",
+        "submitted": "Your feedback helps us improve the assessment experience."
+    }
+}
