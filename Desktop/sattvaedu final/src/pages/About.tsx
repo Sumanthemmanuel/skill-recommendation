@@ -15,7 +15,7 @@ interface TeamMember {
     nameKey: string;
     roleKey: string;
     bioKey: string;
-    projectWords: string;
+    wordsKey: string;
 }
 
 export default function About() {
@@ -28,35 +28,35 @@ export default function About() {
             nameKey: 'about.teamMember1Name',
             roleKey: 'about.teamMember1Role',
             bioKey: 'about.teamMember1Bio',
-            projectWords: 'Sattva began as a vision to bridge the gap between students struggling silently and the help they deserve. As team lead, I ensure we stay true to our mission: making mental health support accessible, stigma-free, and culturally relevant for every Indian student.'
+            wordsKey: 'about.teamMember1Words'
         },
         {
             image: outreachLeadImg,
             nameKey: 'about.teamMember2Name',
             roleKey: 'about.teamMember2Role',
             bioKey: 'about.teamMember2Bio',
-            projectWords: 'My role is to take Sattva beyond screens into schools and communities. I believe real change happens through conversations, workshops, and building peer support networks where students feel safe to share.'
+            wordsKey: 'about.teamMember2Words'
         },
         {
             image: researchLeadImg,
             nameKey: 'about.teamMember3Name',
             roleKey: 'about.teamMember3Role',
             bioKey: 'about.teamMember3Bio',
-            projectWords: 'Every question in our assessment is backed by psychological research. I work to ensure our methodology is scientifically sound while remaining culturally sensitive to the unique challenges Indian students face.'
+            wordsKey: 'about.teamMember3Words'
         },
         {
             image: legalLeadImg,
             nameKey: 'about.teamMember4Name',
             roleKey: 'about.teamMember4Role',
             bioKey: 'about.teamMember4Bio',
-            projectWords: 'Protecting user privacy and ensuring compliance with mental health regulations is my priority. I ensure Sattva operates ethically and transparently, building trust with every student we serve.'
+            wordsKey: 'about.teamMember4Words'
         },
         {
             image: culturalLeadImg,
             nameKey: 'about.teamMember5Name',
             roleKey: 'about.teamMember5Role',
             bioKey: 'about.teamMember5Bio',
-            projectWords: 'India is diverse, and so are its students. I ensure our platform speaks to students in their language, respects their cultural context, and feels welcoming to everyone regardless of background.'
+            wordsKey: 'about.teamMember5Words'
         }
     ];
 
@@ -404,7 +404,7 @@ export default function About() {
                                             Words About Sattva
                                         </h4>
                                         <p className="text-gray-700 dark:text-gray-200 leading-relaxed italic">
-                                            "{selectedMember.projectWords}"
+                                            "{t(selectedMember.wordsKey)}"
                                         </p>
                                     </div>
                                 </div>
