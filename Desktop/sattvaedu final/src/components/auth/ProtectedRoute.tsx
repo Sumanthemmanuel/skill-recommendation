@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useEffect, useState } from 'react';
 
 interface ProtectedRouteProps {
     children: React.ReactNode;
@@ -13,9 +14,24 @@ interface ProtectedRouteProps {
 export default function ProtectedRoute({ children }: ProtectedRouteProps) {
     const { isAuthenticated, isLoading } = useAuth();
     const location = useLocation();
+    const [showContent, setShowContent] = useState(false);
 
-    // Show loading spinner while checking auth state
-    if (isLoading) {
+    // Add a timeout to prevent infinite loading - max 2 seconds wait
+    useEffect(() => {
+        if (!isLoading) {
+            setShowContent(true);
+            return;
+        }
+
+        const timeout = setTimeout(() => {
+            setShowContent(true);
+        }, 2000);
+
+        return () => clearTimeout(timeout);
+    }, [isLoading]);
+
+    // Still loading and timeout hasn't expired
+    if (isLoading && !showContent) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-background-light dark:bg-background-dark">
                 <div className="text-center">

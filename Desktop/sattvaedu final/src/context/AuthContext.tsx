@@ -123,8 +123,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Listen to Firebase auth state changes
     useEffect(() => {
+        let authTimeoutId: ReturnType<typeof setTimeout>;
+
+        // Set a timeout to prevent infinite loading (max 3 seconds)
+        authTimeoutId = setTimeout(() => {
+            if (isLoading) {
+                console.log('ℹ️ Auth loading timeout - using localStorage fallback');
+                try {
+                    const stored = localStorage.getItem(AUTH_STORAGE_KEY);
+                    if (stored) {
+                        setUser(JSON.parse(stored));
+                    }
+                } catch (e) {
+                    console.error('Failed to load auth from localStorage:', e);
+                }
+                setIsLoading(false);
+            }
+        }, 3000);
+
         if (isFirebaseConfigured() && auth) {
             const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+                clearTimeout(authTimeoutId);
+
                 if (firebaseUser) {
                     // Get additional user data from Firestore
                     const firestoreData = await getUserFromFirestore(firebaseUser.uid);
@@ -157,9 +177,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 setIsLoading(false);
             });
 
-            return () => unsubscribe();
+            return () => {
+                clearTimeout(authTimeoutId);
+                unsubscribe();
+            };
         } else {
-            // Firebase not configured, use localStorage
+            // Firebase not configured, use localStorage immediately
+            clearTimeout(authTimeoutId);
             try {
                 const stored = localStorage.getItem(AUTH_STORAGE_KEY);
                 if (stored) {
@@ -170,6 +194,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             }
             setIsLoading(false);
         }
+
+        return () => clearTimeout(authTimeoutId);
     }, []);
 
     // Save user to localStorage when it changes
