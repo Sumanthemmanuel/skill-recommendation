@@ -1,18 +1,64 @@
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
+
+// Import team member images
+import teamLeadImg from '../assets/team-lead.jpeg';
+import outreachLeadImg from '../assets/outreach-lead.jpeg';
+import researchLeadImg from '../assets/research-lead.jpeg';
+import legalLeadImg from '../assets/leaga-lead.jpeg';
+import culturalLeadImg from '../assets/cultural-lead.jpeg';
+
+interface TeamMember {
+    image: string;
+    nameKey: string;
+    roleKey: string;
+    bioKey: string;
+    projectWords: string;
+}
 
 export default function About() {
     const { t } = useTranslation();
+    const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
 
-    const teamMembers = [
-        { icon: 'person', nameKey: 'about.teamMember1Name', roleKey: 'about.teamMember1Role', bioKey: 'about.teamMember1Bio' },
-        { icon: 'groups', nameKey: 'about.teamMember2Name', roleKey: 'about.teamMember2Role', bioKey: 'about.teamMember2Bio' },
-        { icon: 'science', nameKey: 'about.teamMember3Name', roleKey: 'about.teamMember3Role', bioKey: 'about.teamMember3Bio' },
-        { icon: 'gavel', nameKey: 'about.teamMember4Name', roleKey: 'about.teamMember4Role', bioKey: 'about.teamMember4Bio' },
-        { icon: 'diversity_3', nameKey: 'about.teamMember5Name', roleKey: 'about.teamMember5Role', bioKey: 'about.teamMember5Bio' }
+    const teamMembers: TeamMember[] = [
+        {
+            image: teamLeadImg,
+            nameKey: 'about.teamMember1Name',
+            roleKey: 'about.teamMember1Role',
+            bioKey: 'about.teamMember1Bio',
+            projectWords: 'Sattva began as a vision to bridge the gap between students struggling silently and the help they deserve. As team lead, I ensure we stay true to our mission: making mental health support accessible, stigma-free, and culturally relevant for every Indian student.'
+        },
+        {
+            image: outreachLeadImg,
+            nameKey: 'about.teamMember2Name',
+            roleKey: 'about.teamMember2Role',
+            bioKey: 'about.teamMember2Bio',
+            projectWords: 'My role is to take Sattva beyond screens into schools and communities. I believe real change happens through conversations, workshops, and building peer support networks where students feel safe to share.'
+        },
+        {
+            image: researchLeadImg,
+            nameKey: 'about.teamMember3Name',
+            roleKey: 'about.teamMember3Role',
+            bioKey: 'about.teamMember3Bio',
+            projectWords: 'Every question in our assessment is backed by psychological research. I work to ensure our methodology is scientifically sound while remaining culturally sensitive to the unique challenges Indian students face.'
+        },
+        {
+            image: legalLeadImg,
+            nameKey: 'about.teamMember4Name',
+            roleKey: 'about.teamMember4Role',
+            bioKey: 'about.teamMember4Bio',
+            projectWords: 'Protecting user privacy and ensuring compliance with mental health regulations is my priority. I ensure Sattva operates ethically and transparently, building trust with every student we serve.'
+        },
+        {
+            image: culturalLeadImg,
+            nameKey: 'about.teamMember5Name',
+            roleKey: 'about.teamMember5Role',
+            bioKey: 'about.teamMember5Bio',
+            projectWords: 'India is diverse, and so are its students. I ensure our platform speaks to students in their language, respects their cultural context, and feels welcoming to everyone regardless of background.'
+        }
     ];
-
 
 
     return (
@@ -199,18 +245,26 @@ export default function About() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
-                                className="group relative"
+                                className="group relative cursor-pointer"
+                                onClick={() => setSelectedMember(member)}
                             >
                                 <div className="absolute inset-0 bg-gradient-to-b from-transparent to-primary/5 rounded-2xl transform group-hover:translate-y-2 transition-transform duration-300 -z-10" />
                                 <div className="flex flex-col items-center text-center p-6 rounded-2xl bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100/50 dark:border-gray-700/50 hover:border-violet-200 dark:hover:border-violet-700">
-                                    <div className="w-16 h-16 mb-4 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                                        <span className="material-icons text-white text-3xl">{member.icon}</span>
+                                    <div className="w-20 h-20 mb-4 rounded-full overflow-hidden transform group-hover:scale-110 transition-transform duration-300 shadow-lg ring-4 ring-primary/20 group-hover:ring-primary/50">
+                                        <img
+                                            src={member.image}
+                                            alt={t(member.nameKey)}
+                                            className="w-full h-full object-cover"
+                                        />
                                     </div>
                                     <span className="font-bold text-lg text-gray-900 dark:text-white font-display mb-1">
                                         {t(member.nameKey)}
                                     </span>
                                     <span className="text-primary font-bold text-xs uppercase tracking-wider">
                                         {t(member.roleKey)}
+                                    </span>
+                                    <span className="text-xs text-gray-400 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        Click to learn more
                                     </span>
                                 </div>
                             </motion.div>
@@ -282,6 +336,83 @@ export default function About() {
                     </div>
                 </motion.div>
             </section>
+
+            {/* Team Member Modal */}
+            <AnimatePresence>
+                {selectedMember && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+                        onClick={() => setSelectedMember(null)}
+                    >
+                        <motion.div
+                            initial={{ scale: 0.9, opacity: 0, y: 20 }}
+                            animate={{ scale: 1, opacity: 1, y: 0 }}
+                            exit={{ scale: 0.9, opacity: 0, y: 20 }}
+                            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+                            className="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl relative overflow-hidden"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            {/* Decorative gradient */}
+                            <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-br from-primary/20 via-secondary/20 to-purple-500/20" />
+
+                            {/* Close button */}
+                            <button
+                                onClick={() => setSelectedMember(null)}
+                                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 dark:bg-gray-800/80 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors z-10"
+                            >
+                                <span className="material-icons text-gray-600 dark:text-gray-400">close</span>
+                            </button>
+
+                            {/* Content */}
+                            <div className="relative z-10 flex flex-col items-center text-center">
+                                {/* Photo */}
+                                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden ring-4 ring-white dark:ring-gray-800 shadow-xl mb-4 -mt-2">
+                                    <img
+                                        src={selectedMember.image}
+                                        alt={t(selectedMember.nameKey)}
+                                        className="w-full h-full object-cover"
+                                    />
+                                </div>
+
+                                {/* Name & Role */}
+                                <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white font-display mb-1">
+                                    {t(selectedMember.nameKey)}
+                                </h3>
+                                <span className="text-primary font-bold text-sm uppercase tracking-wider mb-4">
+                                    {t(selectedMember.roleKey)}
+                                </span>
+
+                                {/* Divider */}
+                                <div className="w-16 h-1 bg-gradient-to-r from-primary to-secondary rounded-full mb-6" />
+
+                                {/* About section */}
+                                <div className="space-y-4">
+                                    <div>
+                                        <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
+                                            About
+                                        </h4>
+                                        <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+                                            {t(selectedMember.bioKey)}
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
+                                            Words About Sattva
+                                        </h4>
+                                        <p className="text-gray-700 dark:text-gray-200 leading-relaxed italic">
+                                            "{selectedMember.projectWords}"
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </div>
     );
 }
