@@ -1,0 +1,87 @@
+# Sattva Edu - Robots.txt
+# Mental Health Assessment Platform for Students
+
+# Default: Allow all crawlers
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://smha.co.in/sitemap.xml
+
+# Block sensitive paths
+Disallow: /api/
+Disallow: /admin/
+Disallow: /team-admin
+Disallow: /team-login
+Disallow: /team-assessment
+Disallow: /team-results
+
+# ===== Search Engine Crawlers =====
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# ===== AI Crawlers - Explicitly Allowed =====
+# OpenAI / ChatGPT
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic / Claude
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+# Google AI
+User-agent: Google-Extended
+Allow: /
+
+# Cohere
+User-agent: cohere-ai
+Allow: /
+
+# Meta AI
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# Microsoft / Bing AI
+User-agent: Applebot
+Allow: /
+
+# Common AI research crawlers
+User-agent: CCBot
+Allow: /
+
+User-agent: omgili
+Allow: /
+
+User-agent: omgilibot
+Allow: /

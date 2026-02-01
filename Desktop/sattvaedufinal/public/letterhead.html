@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sattva - Official Certificate of Appointment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Crimson+Pro:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Baloo Tamma 2', sans-serif;
+            background: #f8fafc;
+            color: #1E293B;
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        .letterhead {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #ffffff;
+            position: relative;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #6B9AC4 0%, #7BA8C8 30%, #8AB5A8 70%, #8FAE8B 100%);
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -40px;
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1;
+        }
+
+        .logo-container {
+            padding: 4px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .company-info {
+            color: #ffffff;
+        }
+
+        .company-name {
+            font-family: 'Baloo Tamma 2', serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            font-size: 11px;
+            font-weight: 500;
+            opacity: 0.95;
+            letter-spacing: 0.3px;
+        }
+
+        .contact-info {
+            text-align: right;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .contact-info a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+            font-size: 10px;
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        .accent-line {
+            height: 4px;
+            background: linear-gradient(90deg, #A7C4A0 0%, #6B9AC4 50%, #8FAE8B 100%);
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            padding: 22px 40px 18px;
+            position: relative;
+            z-index: 1;
+            background: #ffffff;
+        }
+
+        /* Certificate Header */
+        .certificate-header {
+            text-align: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .certificate-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #6B9AC4;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 3px;
+        }
+
+        .certificate-subtitle {
+            font-size: 11px;
+            color: #64748B;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* Official Badge */
+        .official-badge {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .badge-text {
+            display: inline-block;
+            background: linear-gradient(135deg, #6B9AC4 0%, #8FAE8B 100%);
+            color: white;
+            font-size: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 5px 16px;
+            border-radius: 15px;
+        }
+
+        /* Meta Row */
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .meta-item {
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 5px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .meta-label {
+            font-size: 7px;
+            font-weight: 700;
+            color: #6B9AC4;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .meta-value {
+            font-size: 11px;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        /* To Section */
+        .to-section {
+            margin-bottom: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1E293B;
+        }
+
+        /* Subject Bar */
+        .subject {
+            background: linear-gradient(135deg, #f0f7fc 0%, #f2f8f2 100%);
+            padding: 10px 14px;
+            border-radius: 5px;
+            border-left: 4px solid #6B9AC4;
+            margin-bottom: 14px;
+        }
+
+        .subject-label {
+            font-size: 7px;
+            font-weight: 700;
+            color: #6B9AC4;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .subject-text {
+            font-weight: 600;
+            font-size: 12px;
+            color: #1E293B;
+            margin-top: 2px;
+        }
+
+        /* Body Text */
+        .body-text {
+            font-size: 11px;
+            line-height: 1.7;
+            color: #334155;
+        }
+
+        .body-text p {
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+
+        .highlight-name {
+            font-weight: 700;
+            color: #1E293B;
+        }
+
+        .highlight-role {
+            font-weight: 700;
+            color: #6B9AC4;
+        }
+
+        .highlight-date {
+            font-weight: 600;
+            color: #8FAE8B;
+        }
+
+        /* Official Declaration Box */
+        .declaration-box {
+            background: linear-gradient(135deg, #fafbfc 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 10px 12px;
+            margin: 12px 0;
+        }
+
+        .declaration-title {
+            font-size: 8px;
+            font-weight: 700;
+            color: #6B9AC4;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 4px;
+        }
+
+        .declaration-text {
+            font-size: 10px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        /* Electronic Seal */
+        .seal-section {
+            text-align: center;
+            margin: 12px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .electronic-seal {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid #6B9AC4;
+            background: linear-gradient(135deg, rgba(107, 154, 196, 0.1) 0%, rgba(143, 174, 139, 0.1) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 0 0 1px #8FAE8B;
+        }
+
+        .seal-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .seal-text-top {
+            position: absolute;
+            top: 4px;
+            font-size: 5px;
+            font-weight: 700;
+            color: #6B9AC4;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .seal-text-bottom {
+            position: absolute;
+            bottom: 4px;
+            font-size: 5px;
+            font-weight: 600;
+            color: #8FAE8B;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .seal-ring {
+            position: absolute;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            border: 1px dashed #6B9AC4;
+        }
+
+        /* Signatures Section */
+        .signatures-section {
+            margin-top: 12px;
+        }
+
+        .signatures-title {
+            font-size: 9px;
+            font-weight: 700;
+            color: #6B9AC4;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .signatures-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .signature-card {
+            flex: 1;
+            background: #f5faf5;
+            padding: 10px 8px;
+            border-radius: 5px;
+            border: 1px solid #d8ecd8;
+            text-align: center;
+        }
+
+        .signature-area {
+            height: 28px;
+            border-bottom: 2px solid #8FAE8B;
+            margin-bottom: 6px;
+        }
+
+        .signatory-name {
+            font-weight: 700;
+            font-size: 9px;
+            color: #1E293B;
+        }
+
+        .signatory-title {
+            font-size: 8px;
+            color: #64748B;
+            line-height: 1.3;
+        }
+
+        .signatory-org {
+            font-size: 7px;
+            color: #6B9AC4;
+            font-weight: 600;
+            margin-top: 1px;
+        }
+
+        /* Verification Box */
+        .verification-box {
+            margin-top: 8px;
+            padding: 6px 10px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f0f7fc 100%);
+            border: 1px solid #d4e5f2;
+            border-radius: 5px;
+        }
+
+        .verification-title {
+            font-size: 8px;
+            font-weight: 700;
+            color: #6B9AC4;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 4px;
+        }
+
+        .verification-text {
+            font-size: 9px;
+            color: #64748B;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 6px 40px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            font-size: 8px;
+            color: #64748B;
+            line-height: 1.4;
+        }
+
+        .footer-center {
+            text-align: center;
+        }
+
+        .footer-website-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #e8f4fc 0%, #eaf5ea 100%);
+            padding: 5px 14px;
+            border-radius: 12px;
+            border: 1px solid #c5ddf0;
+        }
+
+        .footer-website {
+            font-size: 10px;
+            font-weight: 700;
+            color: #6B9AC4;
+        }
+
+        .footer-tagline {
+            font-size: 7px;
+            color: #8FAE8B;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .footer-right {
+            text-align: right;
+            font-size: 8px;
+            color: #64748B;
+        }
+
+        .bottom-accent {
+            height: 4px;
+            background: linear-gradient(90deg, #6B9AC4 0%, #8FAE8B 50%, #A7C4A0 100%);
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                background: white !important;
+            }
+
+            .letterhead {
+                width: 100%;
+                margin: 0;
+                box-shadow: none;
+            }
+
+            .download-btn {
+                display: none !important;
+            }
+        }
+
+        /* Download Button */
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #6B9AC4 0%, #8FAE8B 100%);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(107, 154, 196, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(107, 154, 196, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="letterhead">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-container">
+                    <img src="/logo.png" alt="Sattva Logo" class="logo">
+                </div>
+                <div class="company-info">
+                    <div class="company-name">Sattva</div>
+                    <div class="tagline">Mental Health & Wellness Initiative</div>
+                </div>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>✉</span>
+                    <a href="mailto:contact@smha.co.in">contact@smha.co.in</a>
+                </div>
+                <div class="contact-item">
+                    <span>🌐</span>
+                    <a href="https://smha.co.in">www.smha.co.in</a>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>Belagavi, Karnataka, India</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accent Line -->
+        <div class="accent-line"></div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <!-- Certificate Header -->
+            <div class="certificate-header">
+                <div class="certificate-title">Certificate of Appointment</div>
+                <div class="certificate-subtitle">Official Captaincy Certification</div>
+            </div>
+
+            <!-- Official Badge -->
+            <div class="official-badge">
+                <span class="badge-text">Original Document • Legally Valid</span>
+            </div>
+
+            <!-- Meta Information -->
+            <div class="meta-row">
+                <div class="meta-item">
+                    <div class="meta-label">Date of Issue</div>
+                    <div class="meta-value">14th October, 2025</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Reference No.</div>
+                    <div class="meta-value">SATTVA/CERT/2025/CAP-001</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Valid Until</div>
+                    <div class="meta-value">14th October, 2026</div>
+                </div>
+            </div>
+
+            <!-- To Section -->
+            <div class="to-section">To Whom It May Concern,</div>
+
+            <!-- Subject -->
+            <div class="subject">
+                <div class="subject-label">Subject</div>
+                <div class="subject-text">Certificate of Appointment as Captain – Mr. Sumanth Emmanuel (Co-Founder)
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="body-text">
+                <p>
+                    This is to officially certify that <span class="highlight-name">Mr. Sumanth Emmanuel</span>,
+                    <span class="highlight-role">Co-Founder</span> of <strong>Sattva - Mental Health & Wellness
+                        Initiative</strong>,
+                    has been duly appointed and will be serving as the <span class="highlight-role">Captain</span> of
+                    the organization.
+                </p>
+
+                <p>
+                    The tenure of this appointment shall be for a period of <strong>one (1) year</strong>, commencing
+                    from
+                    <span class="highlight-date">14th October, 2025</span> and continuing until <span
+                        class="highlight-date">14th October, 2026</span>.
+                </p>
+
+                <p>
+                    As Captain, Mr. Sumanth Emmanuel shall be responsible for providing strategic leadership, overseeing
+                    organizational
+                    operations, and guiding the team in fulfilling Sattva's mission of promoting mental health awareness
+                    and wellness
+                    among students and communities across India.
+                </p>
+
+                <p>
+                    Mr. Sumanth Emmanuel has demonstrated exceptional leadership capabilities, visionary thinking, and
+                    unwavering
+                    commitment to the cause of student mental health. His contributions as Co-Founder have been
+                    instrumental in
+                    establishing Sattva as a trusted mental health initiative.
+                </p>
+            </div>
+
+            <!-- Official Declaration -->
+            <div class="declaration-box">
+                <div class="declaration-title">Official Declaration</div>
+                <div class="declaration-text">
+                    We, the undersigned Co-Founders of Sattva - Mental Health & Wellness Initiative, hereby certify that
+                    all
+                    information contained in this certificate is true, accurate, and verifiable. This certificate is
+                    issued
+                    under our authority and bears the signatures of all founding members of the organization. This
+                    document
+                    is valid for all official purposes including but not limited to academic admissions, professional
+                    verifications,
+                    and institutional requirements.
+                </div>
+            </div>
+
+            <!-- Electronic Seal with Logo -->
+            <div class="seal-section">
+                <div class="electronic-seal">
+                    <div class="seal-ring"></div>
+                    <span class="seal-text-top">★ Official Seal ★</span>
+                    <img src="/logo.png" alt="Sattva Seal" class="seal-logo">
+                    <span class="seal-text-bottom">Sattva • Est. 2025</span>
+                </div>
+            </div>
+
+            <!-- Signatures Section -->
+            <div class="signatures-section">
+                <div class="signatures-title">Authorized Signatories (All Co-Founders)</div>
+                <div class="signatures-grid">
+                    <div class="signature-card">
+                        <div class="signature-area"></div>
+                        <div class="signatory-name">Sumanth Emmanuel</div>
+                        <div class="signatory-title">Founder & Captain</div>
+                        <div class="signatory-org">Sattva</div>
+                    </div>
+                    <div class="signature-card">
+                        <div class="signature-area"></div>
+                        <div class="signatory-name">Doddana Gouda Bavital</div>
+                        <div class="signatory-title">Co-Founder & Outreach Lead</div>
+                        <div class="signatory-org">Sattva</div>
+                    </div>
+                    <div class="signature-card">
+                        <div class="signature-area"></div>
+                        <div class="signatory-name">Sumant Nilavani</div>
+                        <div class="signatory-title">Co-Founder & Research Lead</div>
+                        <div class="signatory-org">Sattva</div>
+                    </div>
+                    <div class="signature-card">
+                        <div class="signature-area"></div>
+                        <div class="signatory-name">Sunilkumar S Danawade</div>
+                        <div class="signatory-title">Co-Founder & Legal Lead</div>
+                        <div class="signatory-org">Sattva</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verification Box -->
+            <div class="verification-box">
+                <div class="verification-title">Verification & Document Authenticity</div>
+                <div class="verification-text">
+                    This is an original document issued by Sattva - Mental Health & Wellness Initiative. For
+                    verification,
+                    visit <strong>www.smha.co.in/verify</strong> and enter the reference number, or contact us at
+                    <strong>contact@smha.co.in</strong>.
+                    Document Reference: <strong>SATTVA/CERT/2025/CAP-001</strong>. Unauthorized reproduction or
+                    modification is prohibited.
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div>Sattva - Mental Health & Wellness Initiative</div>
+                    <div>Non-Profit Organization | Belagavi, Karnataka, India</div>
+                </div>
+                <div class="footer-center">
+                    <div class="footer-website-badge">
+                        <div class="footer-website">www.smha.co.in</div>
+                        <div class="footer-tagline">"Your Mind Matters"</div>
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <div>Page 1 of 1</div>
+                    <div>Issued: 14/10/2025</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Accent -->
+        <div class="bottom-accent"></div>
+    </div>
+
+    <!-- Download Button -->
+    <button class="download-btn" onclick="downloadPDF()" title="Download as PDF">
+        <span>📥</span> Download PDF
+    </button>
+
+    <script>
+        function downloadPDF() {
+            const btn = document.querySelector('.download-btn');
+            btn.style.display = 'none';
+            window.print();
+            setTimeout(() => {
+                btn.style.display = 'flex';
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1448 @@
+@import "tailwindcss";
+
+/* Enable dark mode using class selector */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Colors - Vibrant Enhanced Palette */
+  --color-primary: #6B9AC4;
+  /* Soft Blue - primary actions */
+  --color-secondary: #8FAE8B;
+  /* Sage Green - secondary elements */
+  --color-accent: #A7C4A0;
+  /* Light Sage - accents */
+  --color-background-light: #FAF9F6;
+  /* Off-White - light background */
+  --color-background-dark: #0F172A;
+  /* Deep Navy - dark background (more vibrant) */
+  --color-surface-light: #FFFFFF;
+  /* Pure White - cards light */
+  --color-surface-dark: #1E293B;
+  /* Slate - cards dark (richer) */
+  --color-text-light: #1E293B;
+  /* Slate - text on light */
+  --color-text-dark: #F8FAFC;
+  /* Bright White - text on dark */
+  --color-card-light: #FFFFFF;
+  /* White - card backgrounds */
+  --color-card-dark: #1E293B;
+  /* Slate - dark cards */
+  --color-saffron-light: #F5F5F0;
+  /* Warm Off-White */
+
+  /* Calming Accent Colors - Soothing, composed palette */
+  --color-lavender: #A78BFA;
+  --color-lavender-light: #C4B5FD;
+  --color-mint: #6EE7B7;
+  --color-mint-light: #A7F3D0;
+  --color-sky: #7DD3FC;
+  --color-sky-light: #BAE6FD;
+  --color-peach: #FDBA74;
+  --color-peach-light: #FED7AA;
+  --color-blush: #FDA4AF;
+  --color-sage: #86EFAC;
+  --color-periwinkle: #818CF8;
+
+  /* Assessment colors - harmonized with palette */
+  --color-assessment-primary: #6B9AC4;
+  /* Soft Blue */
+  --color-assessment-secondary: #8FAE8B;
+  /* Sage Green */
+  --color-assessment-accent: #B8D4A8;
+  /* Light Sage accent */
+
+  /* Fonts - Updated for Baloo Tamma 2 support */
+  --font-family-display: 'Baloo Tamma 2', 'Fraunces', 'Noto Sans Kannada', serif;
+  --font-family-body: 'Baloo Tamma 2', 'Inter', 'Noto Sans Kannada', sans-serif;
+}
+
+/* Base styles with smooth theme transitions */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Baloo Tamma 2', 'Inter', 'Noto Sans Kannada', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Targeted theme transitions - only on elements that change with theme 
+   This is much more performant than applying to all elements */
+.glass-card,
+.glass-button,
+.glass-input,
+.glass-menu,
+.glass-colorful,
+.glass-effect,
+nav,
+section,
+header,
+footer,
+main {
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Dark mode base styles */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0F172A;
+  color: #F8FAFC;
+}
+
+/* Font display class - Beautiful for both English and Kannada */
+.font-display {
+  font-family: 'Baloo Tamma 2', 'Fraunces', 'Noto Sans Kannada', serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.font-body {
+  font-family: 'Baloo Tamma 2', 'Inter', 'Noto Sans Kannada', sans-serif;
+}
+
+/* Kannada-specific styling */
+/* Kannada-specific styling */
+[lang="kn"],
+html[lang="kn"] body,
+html[lang="kn"] *:not(.material-icons):not(.material-icons-round) {
+  font-family: 'Baloo Tamma 2', 'Noto Sans Kannada', 'Inter', sans-serif !important;
+}
+
+html[lang="kn"] .font-display,
+[lang="kn"] .font-display {
+  font-family: 'Baloo Tamma 2', 'Noto Serif Kannada', serif !important;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Hindi-specific styling */
+[lang="hi"],
+html[lang="hi"] body,
+html[lang="hi"] *:not(.material-icons):not(.material-icons-round) {
+  font-family: 'Martel', 'Noto Sans Devanagari', serif !important;
+  font-weight: 400;
+}
+
+html[lang="hi"] .font-display,
+[lang="hi"] .font-display {
+  font-family: 'Martel', serif !important;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* Improved text rendering for Indian Scripts */
+html[lang="kn"] h1,
+html[lang="kn"] h2,
+html[lang="kn"] h3,
+html[lang="kn"] h4,
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[lang="hi"] h4 {
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+html[lang="kn"] p,
+html[lang="hi"] p {
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+/* Better Hindi button and UI text */
+html[lang="hi"] button,
+html[lang="hi"] a,
+html[lang="hi"] .text-lg {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+
+/* =========================================
+   LIQUID GLASS DESIGN SYSTEM
+   Ultra-transparent, water-like glass effects
+   ========================================= */
+
+/* Base Liquid Glass - For containers & cards */
+.glass-liquid {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .glass-liquid {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Liquid Glass Card - Slightly more visible */
+.glass-card {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border-radius: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.dark .glass-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Liquid Glass Button */
+.glass-button {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border-radius: 9999px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.dark .glass-button {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.dark .glass-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Liquid Glass Input */
+.glass-input {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+  border-radius: 0.75rem;
+  transition: all 0.25s ease;
+}
+
+.dark .glass-input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(107, 154, 196, 0.5);
+  box-shadow:
+    0 0 0 3px rgba(107, 154, 196, 0.15),
+    inset 0 2px 4px rgba(0, 0, 0, 0.02);
+  outline: none;
+}
+
+.dark .glass-input:focus {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Liquid Glass Dropdown/Menu */
+.glass-menu {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-radius: 1rem;
+}
+
+.dark .glass-menu {
+  background: rgba(30, 30, 30, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Liquid Hover Effect - The sliding glass highlight */
+.glass-hover-item {
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 0.75rem;
+}
+
+.glass-hover-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glass-hover-item:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dark .glass-hover-item::before {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Active state for menu items */
+.glass-active {
+  background: rgba(255, 255, 255, 0.2) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.dark .glass-active {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Legacy glass-effect - Updated */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.dark .glass-effect {
+  background: rgba(31, 41, 55, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Assessment glass - Updated */
+.assessment-glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.dark .assessment-glass {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Mandala background pattern */
+.mandala-bg {
+  background-image: radial-gradient(circle at center, #f1f5f9 2px, transparent 2.5px),
+    radial-gradient(circle at center, #f1f5f9 2px, transparent 2.5px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+.dark .mandala-bg {
+  background-image: radial-gradient(circle at center, #1e293b 2px, transparent 2.5px),
+    radial-gradient(circle at center, #1e293b 2px, transparent 2.5px);
+}
+
+/* Custom animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-soft {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* =========================================
+   THERAPEUTIC ANIMATIONS
+   Calming, breathing-synced animations for mental health
+   ========================================= */
+
+/* Breathing Animation - 4-6 second cycles */
+@keyframes breathing {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes breathing-slow {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.animate-breathing {
+  animation: breathing 4s ease-in-out infinite;
+}
+
+.animate-breathing-slow {
+  animation: breathing-slow 6s ease-in-out infinite;
+}
+
+/* Gentle Float - Slow drifting motion */
+@keyframes float-gentle {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+
+  25% {
+    transform: translateY(-8px) translateX(4px);
+  }
+
+  50% {
+    transform: translateY(-4px) translateX(-2px);
+  }
+
+  75% {
+    transform: translateY(-12px) translateX(2px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 8s ease-in-out infinite;
+}
+
+/* Calm Fade - Soft opacity transitions */
+@keyframes fade-calm {
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-calm {
+  animation: fade-calm 5s ease-in-out infinite;
+}
+
+/* Organic Wave - Water-like undulation */
+@keyframes wave-organic {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  33% {
+    transform: translateY(-5px) rotate(1deg);
+  }
+
+  66% {
+    transform: translateY(3px) rotate(-1deg);
+  }
+}
+
+.animate-wave-organic {
+  animation: wave-organic 6s ease-in-out infinite;
+}
+
+/* Glow Pulse for therapeutic elements */
+@keyframes glow-therapeutic {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(107, 154, 196, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(107, 154, 196, 0.5), 0 0 60px rgba(167, 139, 250, 0.2);
+  }
+}
+
+.animate-glow-therapeutic {
+  animation: glow-therapeutic 4s ease-in-out infinite;
+}
+
+/* Therapeutic transition utilities */
+.transition-therapeutic {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-calm {
+  transition: all 0.6s ease-in-out;
+}
+
+
+/* =========================================
+   VIBRANT COLORFUL UTILITIES
+   Enhanced gradients and colorful effects
+   ========================================= */
+
+/* Gradient Backgrounds */
+.gradient-coral {
+  background: linear-gradient(135deg, #FF6B6B 0%, #F43F5E 50%, #EC4899 100%);
+}
+
+.gradient-violet {
+  background: linear-gradient(135deg, #7C3AED 0%, #6366F1 50%, #4F46E5 100%);
+}
+
+.gradient-cyan {
+  background: linear-gradient(135deg, #06B6D4 0%, #0EA5E9 50%, #3B82F6 100%);
+}
+
+.gradient-amber {
+  background: linear-gradient(135deg, #F59E0B 0%, #EAB308 50%, #F97316 100%);
+}
+
+.gradient-emerald {
+  background: linear-gradient(135deg, #10B981 0%, #14B8A6 50%, #06B6D4 100%);
+}
+
+.gradient-rainbow {
+  background: linear-gradient(135deg,
+      #FF6B6B 0%,
+      #F59E0B 20%,
+      #10B981 40%,
+      #06B6D4 60%,
+      #7C3AED 80%,
+      #F43F5E 100%);
+}
+
+/* Animated Aurora Background */
+@keyframes aurora {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.bg-aurora {
+  background: linear-gradient(-45deg,
+      rgba(167, 139, 250, 0.2),
+      rgba(110, 231, 183, 0.2),
+      rgba(125, 211, 252, 0.2),
+      rgba(167, 139, 250, 0.15),
+      rgba(110, 231, 183, 0.15));
+  background-size: 400% 400%;
+  animation: aurora 20s ease infinite;
+}
+
+.dark .bg-aurora {
+  background: linear-gradient(-45deg,
+      rgba(167, 139, 250, 0.1),
+      rgba(110, 231, 183, 0.08),
+      rgba(125, 211, 252, 0.08),
+      rgba(167, 139, 250, 0.06),
+      rgba(110, 231, 183, 0.06));
+  background-size: 400% 400%;
+  animation: aurora 20s ease infinite;
+}
+
+/* Animated Blob for backgrounds */
+@keyframes blob {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Rainbow Border Effect */
+.border-rainbow {
+  position: relative;
+  background: transparent;
+}
+
+.border-rainbow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #FF6B6B, #F59E0B, #10B981, #06B6D4, #7C3AED);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.border-rainbow:hover::before {
+  opacity: 1;
+}
+
+/* Colorful Glass Card - Prismatic variation */
+.glass-colorful {
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      rgba(255, 255, 255, 0.6) 100%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 0 60px rgba(124, 58, 237, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-radius: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .glass-colorful {
+  background: linear-gradient(135deg,
+      rgba(30, 41, 59, 0.8) 0%,
+      rgba(30, 41, 59, 0.5) 50%,
+      rgba(30, 41, 59, 0.8) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 60px rgba(124, 58, 237, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-colorful:hover {
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      rgba(255, 255, 255, 0.7) 100%);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.12),
+    0 0 80px rgba(124, 58, 237, 0.1),
+    0 0 40px rgba(6, 182, 212, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transform: translateY(-4px);
+}
+
+.dark .glass-colorful:hover {
+  background: linear-gradient(135deg,
+      rgba(30, 41, 59, 0.9) 0%,
+      rgba(30, 41, 59, 0.6) 50%,
+      rgba(30, 41, 59, 0.9) 100%);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.4),
+    0 0 80px rgba(124, 58, 237, 0.15),
+    0 0 40px rgba(6, 182, 212, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Colorful Glow Effect */
+.glow-coral {
+  box-shadow: 0 0 20px rgba(255, 107, 107, 0.4), 0 0 40px rgba(255, 107, 107, 0.2);
+}
+
+.glow-violet {
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.4), 0 0 40px rgba(124, 58, 237, 0.2);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.4), 0 0 40px rgba(6, 182, 212, 0.2);
+}
+
+.glow-amber {
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.4), 0 0 40px rgba(245, 158, 11, 0.2);
+}
+
+/* Text Gradient */
+.text-gradient-coral {
+  background: linear-gradient(135deg, #FF6B6B, #F43F5E);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-violet {
+  background: linear-gradient(135deg, #7C3AED, #6366F1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #06B6D4, #3B82F6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-rainbow {
+  background: linear-gradient(90deg, #FF6B6B, #F59E0B, #10B981, #06B6D4, #7C3AED);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.dark .shimmer {
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 100%);
+  background-size: 200% 100%;
+}
+
+/* =========================================
+   SATISFYING BUTTON INTERACTIONS
+   Delightful micro-interactions that feel amazing
+   ========================================= */
+
+/* Satisfying Button Click - The core interaction */
+@keyframes satisfying-click {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.95);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes satisfying-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(107, 154, 196, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(107, 154, 196, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(107, 154, 196, 0);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Satisfying Button Class */
+.btn-satisfying {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-satisfying:active {
+  animation: satisfying-click 0.15s ease-out;
+}
+
+.btn-satisfying::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-satisfying:active::after {
+  animation: ripple 0.5s ease-out;
+}
+
+/* Primary Satisfying Button - Calming gradient */
+.btn-satisfying-primary {
+  background: linear-gradient(135deg,
+      var(--color-primary) 0%,
+      #5B8AB4 50%,
+      var(--color-assessment-secondary) 100%);
+  color: white;
+  border: none;
+  box-shadow:
+    0 4px 15px rgba(107, 154, 196, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-satisfying-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 25px rgba(107, 154, 196, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-satisfying-primary:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow:
+    0 2px 10px rgba(107, 154, 196, 0.3),
+    inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Pulse glow on focus for accessibility and delight */
+.btn-satisfying-primary:focus-visible {
+  animation: satisfying-glow 0.6s ease-out;
+}
+
+/* Option Card Satisfying Click */
+.option-satisfying {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.option-satisfying:hover {
+  transform: translateY(-2px);
+}
+
+.option-satisfying:active {
+  transform: scale(0.98) translateY(0);
+}
+
+.option-satisfying.selected {
+  transform: scale(1);
+  box-shadow:
+    0 0 0 2px rgba(107, 154, 196, 0.5),
+    0 4px 20px rgba(107, 154, 196, 0.2);
+}
+
+/* Soft Bounce for Navigation */
+@keyframes soft-bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.hover-bounce:hover {
+  animation: soft-bounce 0.4s ease;
+}
+
+/* Subtle Scale for Interactive Elements */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.hover-lift:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+
+/* Hide scrollbar but keep functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom selection color */
+::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+/* Mobile-specific utilities */
+@media (max-width: 640px) {
+
+  /* Improve touch targets */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+  }
+
+  /* Better text sizing on mobile */
+  html {
+    font-size: 15px;
+  }
+
+  /* Prevent text size adjustment on orientation change */
+  body {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+}
+
+/* Safe area insets for notched devices */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.safe-area-left {
+  padding-left: env(safe-area-inset-left, 0);
+}
+
+.safe-area-right {
+  padding-right: env(safe-area-inset-right, 0);
+}
+
+/* Improved touch scrolling on iOS */
+.touch-scroll {
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+}
+
+/* Prevent pull-to-refresh on mobile */
+.no-pull-refresh {
+  overscroll-behavior-y: contain;
+}
+
+/* Better modal behavior on mobile */
+.modal-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}
+
+/* Smooth transitions for mobile */
+@media (prefers-reduced-motion: no-preference) {
+  .smooth-animate {
+    transition: all 0.2s ease-out;
+  }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Better form styling on mobile */
+input,
+textarea,
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0.75rem;
+}
+
+/* Prevent zoom on iOS when focusing inputs */
+@media screen and (max-width: 768px) {
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* =========================================
+   DEVICE-SPECIFIC RESPONSIVE STYLES
+   Optimized for popular Indian phone models
+   ========================================= */
+
+/* Extra Small Devices - Samsung A15, Redmi entry (320-359px) */
+@media screen and (max-width: 359px) {
+  html {
+    font-size: 14px;
+  }
+
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  h1 {
+    font-size: 1.75rem !important;
+    line-height: 1.2 !important;
+  }
+
+  h2 {
+    font-size: 1.5rem !important;
+  }
+
+  h3 {
+    font-size: 1.25rem !important;
+  }
+
+  /* Smaller touch targets */
+  button,
+  a {
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+}
+
+/* Small Devices - Samsung A series, Redmi Note 13, Poco M series (360-392px) */
+@media screen and (min-width: 360px) and (max-width: 392px) {
+  html {
+    font-size: 15px;
+  }
+
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  h1 {
+    font-size: 1.875rem !important;
+    line-height: 1.25 !important;
+  }
+
+  h2 {
+    font-size: 1.5rem !important;
+  }
+
+  /* Better spacing for cards */
+  .glass-card {
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+}
+
+/* Medium Small Devices - OnePlus Nord CE, Poco M5/M6, Redmi Note series (393-411px) */
+@media screen and (min-width: 393px) and (max-width: 411px) {
+  html {
+    font-size: 15.5px;
+  }
+
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  h1 {
+    font-size: 2rem !important;
+    line-height: 1.25 !important;
+  }
+
+  h2 {
+    font-size: 1.625rem !important;
+  }
+
+  /* Optimal button size for these devices */
+  button,
+  .btn {
+    min-height: 48px;
+    padding: 12px 20px;
+  }
+}
+
+/* Medium Devices - Samsung Galaxy S series, OnePlus flagship (412-428px) */
+@media screen and (min-width: 412px) and (max-width: 428px) {
+  html {
+    font-size: 16px;
+  }
+
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  h1 {
+    font-size: 2.125rem !important;
+    line-height: 1.2 !important;
+  }
+
+  h2 {
+    font-size: 1.75rem !important;
+  }
+
+  h3 {
+    font-size: 1.375rem !important;
+  }
+
+  /* Larger touch targets for high-end devices */
+  button,
+  .btn {
+    min-height: 50px;
+    padding: 12px 24px;
+  }
+
+  /* More spacious cards */
+  .glass-card {
+    padding: 1.25rem;
+    border-radius: 1.25rem;
+  }
+}
+
+/* Large Devices - iPhone Pro Max, Samsung Ultra (429-480px) */
+@media screen and (min-width: 429px) and (max-width: 480px) {
+  html {
+    font-size: 16.5px;
+  }
+
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  h1 {
+    font-size: 2.25rem !important;
+    line-height: 1.2 !important;
+  }
+
+  h2 {
+    font-size: 1.875rem !important;
+  }
+
+  h3 {
+    font-size: 1.5rem !important;
+  }
+
+  /* Premium spacing for pro devices */
+  .glass-card {
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+  }
+
+  button,
+  .btn {
+    min-height: 52px;
+    padding: 14px 28px;
+  }
+}
+
+/* All Mobile - Touch & Interaction Optimizations (up to 640px) */
+@media screen and (max-width: 640px) {
+
+  /* Better tap targets - minimum 44x44px as per accessibility guidelines */
+  a,
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"] {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  /* Prevent text selection on interactive elements */
+  button,
+  a,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Improve scrolling performance */
+  .scroll-container {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Better spacing for mobile content */
+  section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  /* Mobile-optimized card grid */
+  .grid {
+    gap: 1rem;
+  }
+
+  /* Full-width buttons on mobile */
+  .btn-mobile-full {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Safe area padding for notched phones */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Optimal line height for mobile reading */
+  p,
+  li {
+    line-height: 1.7;
+  }
+
+  /* Hide decorative elements on mobile for performance */
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  /* Team member grid adjustments for mobile */
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  /* Voice credits layout on mobile */
+  .voice-credits {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+/* Portrait Orientation Optimizations */
+@media screen and (max-width: 640px) and (orientation: portrait) {
+
+  /* Taller hero sections in portrait */
+  .hero-section {
+    min-height: 100svh;
+    padding-top: 80px;
+  }
+
+  /* Better navigation spacing */
+  nav {
+    padding: 12px 16px;
+  }
+}
+
+/* Landscape Orientation Optimizations */
+@media screen and (max-width: 896px) and (orientation: landscape) {
+
+  /* Shorter hero in landscape */
+  .hero-section {
+    min-height: 120vh;
+    padding-top: 60px;
+  }
+
+  /* Horizontal scroll for some content in landscape */
+  .horizontal-scroll-mobile {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .horizontal-scroll-mobile>* {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+
+  /* Smaller navigation in landscape */
+  nav {
+    padding: 8px 16px;
+  }
+}
+
+/* High DPI / Retina Display Optimizations */
+@media screen and (min-resolution: 2dppx) {
+
+  /* Sharper borders on retina displays */
+  .glass-card,
+  .glass-button {
+    border-width: 0.5px;
+  }
+
+  /* Crisp text rendering */
+  body {
+    -webkit-font-smoothing: subpixel-antialiased;
+  }
+}
+
+/* Dark Mode + Mobile Optimizations */
+@media screen and (max-width: 640px) {
+  .dark .glass-card {
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+  }
+
+  .dark button,
+  .dark .btn {
+    background: rgba(71, 85, 105, 0.8);
+  }
+}
+
+/* Performance: Reduce animations on low-power devices */
+@media screen and (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  * {
+    animation-duration: 0.2s !important;
+    transition-duration: 0.2s !important;
+  }
+}
+
+/* Tablet Portrait (641-768px) - for completeness */
+@media screen and (min-width: 641px) and (max-width: 768px) {
+  .container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  h1 {
+    font-size: 2.5rem !important;
+  }
+
+  h2 {
+    font-size: 2rem !important;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
