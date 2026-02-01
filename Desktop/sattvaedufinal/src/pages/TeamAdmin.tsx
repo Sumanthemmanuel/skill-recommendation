@@ -6,6 +6,45 @@ import { TEAM_CREDENTIALS } from '../lib/teamCredentials';
 
 const ADMIN_PASSWORD = 'SattvaAdmin@2026';
 
+// Team Appointment Orders
+const TEAM_APPOINTMENTS = [
+    {
+        order: 1,
+        name: 'Sumanth Emmanuel',
+        role: 'Founder & Team Lead',
+        appointmentDate: '2024-01-15',
+        status: 'Active'
+    },
+    {
+        order: 2,
+        name: 'Doddana Gouda Bavital',
+        role: 'Co-founder & Club and Content Head',
+        appointmentDate: '2024-01-15',
+        status: 'Active'
+    },
+    {
+        order: 3,
+        name: 'Sumant Nilavani',
+        role: 'Co-founder & Research Head',
+        appointmentDate: '2024-01-15',
+        status: 'Active'
+    },
+    {
+        order: 4,
+        name: 'Sunilkumar S Danawade',
+        role: 'Co-founder & Legal Head',
+        appointmentDate: '2024-01-15',
+        status: 'Active'
+    },
+    {
+        order: 5,
+        name: 'Rajkumar',
+        role: 'Co-founder & Cultural and Outreach Head',
+        appointmentDate: '2024-01-15',
+        status: 'Active'
+    }
+];
+
 export default function TeamAdmin() {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [password, setPassword] = useState('');
@@ -13,7 +52,7 @@ export default function TeamAdmin() {
     const [firebaseError, setFirebaseError] = useState<string | null>(null);
     const [activeSessions, setActiveSessions] = useState<ActiveSession[]>([]);
     const [completedResults, setCompletedResults] = useState<(TeamAssessmentResult & { id: string })[]>([]);
-    const [activeTab, setActiveTab] = useState<'live' | 'completed'>('live');
+    const [activeTab, setActiveTab] = useState<'live' | 'completed' | 'appointments'>('live');
 
     // Subscribe to active sessions
     useEffect(() => {
@@ -157,8 +196,8 @@ export default function TeamAdmin() {
                     <button
                         onClick={() => setActiveTab('live')}
                         className={`px-6 py-3 rounded-xl font-medium transition-all ${activeTab === 'live'
-                                ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white'
-                                : 'bg-white/10 text-gray-400 hover:bg-white/20'
+                            ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white'
+                            : 'bg-white/10 text-gray-400 hover:bg-white/20'
                             }`}
                     >
                         <span className="material-icons align-middle mr-2 text-lg">visibility</span>
@@ -167,12 +206,22 @@ export default function TeamAdmin() {
                     <button
                         onClick={() => setActiveTab('completed')}
                         className={`px-6 py-3 rounded-xl font-medium transition-all ${activeTab === 'completed'
-                                ? 'bg-gradient-to-r from-blue-500 to-indigo-600 text-white'
-                                : 'bg-white/10 text-gray-400 hover:bg-white/20'
+                            ? 'bg-gradient-to-r from-blue-500 to-indigo-600 text-white'
+                            : 'bg-white/10 text-gray-400 hover:bg-white/20'
                             }`}
                     >
                         <span className="material-icons align-middle mr-2 text-lg">check_circle</span>
                         Completed ({completedResults.length})
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('appointments')}
+                        className={`px-6 py-3 rounded-xl font-medium transition-all ${activeTab === 'appointments'
+                            ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white'
+                            : 'bg-white/10 text-gray-400 hover:bg-white/20'
+                            }`}
+                    >
+                        <span className="material-icons align-middle mr-2 text-lg">badge</span>
+                        Appointment Orders ({TEAM_APPOINTMENTS.length})
                     </button>
                 </div>
 
@@ -297,7 +346,7 @@ export default function TeamAdmin() {
                                 </div>
                             )}
                         </motion.div>
-                    ) : (
+                    ) : activeTab === 'completed' ? (
                         <motion.div
                             key="completed"
                             initial={{ opacity: 0, y: 20 }}
@@ -335,7 +384,7 @@ export default function TeamAdmin() {
                                                     </td>
                                                     <td className="p-4 text-center">
                                                         <span className={`text-2xl font-bold ${result.totalScore >= 20 ? 'text-green-400' :
-                                                                result.totalScore >= 15 ? 'text-yellow-400' : 'text-red-400'
+                                                            result.totalScore >= 15 ? 'text-yellow-400' : 'text-red-400'
                                                             }`}>
                                                             {result.totalScore}/25
                                                         </span>
@@ -350,7 +399,7 @@ export default function TeamAdmin() {
                                                     </td>
                                                     <td className="p-4 text-center">
                                                         <span className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">
-                                                            {result.roleAllocation.primaryRole}
+                                                            {result.roleAllocation.role}
                                                         </span>
                                                     </td>
                                                     <td className="p-4 text-center text-gray-300">
@@ -381,7 +430,69 @@ export default function TeamAdmin() {
                                 </div>
                             )}
                         </motion.div>
-                    )}
+                    ) : activeTab === 'appointments' ? (
+                        <motion.div
+                            key="appointments"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -20 }}
+                        >
+                            <div className="bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10 overflow-hidden">
+                                <div className="p-6 border-b border-white/10">
+                                    <h2 className="text-xl font-bold text-white flex items-center gap-3">
+                                        <span className="material-icons text-amber-500">badge</span>
+                                        Team Appointment Orders
+                                    </h2>
+                                    <p className="text-gray-400 text-sm mt-1">Official appointment records for Sattva Wellness Foundation team members</p>
+                                </div>
+                                <table className="w-full">
+                                    <thead>
+                                        <tr className="border-b border-white/10 bg-white/5">
+                                            <th className="text-left p-4 text-gray-400 font-medium">Order</th>
+                                            <th className="text-left p-4 text-gray-400 font-medium">Name</th>
+                                            <th className="text-left p-4 text-gray-400 font-medium">Role/Designation</th>
+                                            <th className="text-center p-4 text-gray-400 font-medium">Appointment Date</th>
+                                            <th className="text-center p-4 text-gray-400 font-medium">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {TEAM_APPOINTMENTS.map((member) => (
+                                            <tr key={member.order} className="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                                <td className="p-4">
+                                                    <span className="w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white font-bold">
+                                                        {member.order}
+                                                    </span>
+                                                </td>
+                                                <td className="p-4">
+                                                    <p className="font-semibold text-white">{member.name}</p>
+                                                </td>
+                                                <td className="p-4">
+                                                    <span className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">
+                                                        {member.role}
+                                                    </span>
+                                                </td>
+                                                <td className="p-4 text-center text-gray-300">
+                                                    {new Date(member.appointmentDate).toLocaleDateString('en-IN', {
+                                                        year: 'numeric',
+                                                        month: 'long',
+                                                        day: 'numeric'
+                                                    })}
+                                                </td>
+                                                <td className="p-4 text-center">
+                                                    <span className={`px-3 py-1 rounded-full text-sm ${member.status === 'Active'
+                                                        ? 'bg-green-500/20 text-green-400'
+                                                        : 'bg-gray-500/20 text-gray-400'
+                                                        }`}>
+                                                        {member.status}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </motion.div>
+                    ) : null}
                 </AnimatePresence>
             </div>
         </div>
