@@ -104,45 +104,48 @@ const generateAppointmentOrder = (member: typeof TEAM_APPOINTMENTS[0]) => {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Appointment Order - ${member.name}</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px; line-height: 1.8; color: #1a1a1a; background: #fff; }
+        body { font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.7; color: #1e293b; background: #fff; }
         .page { width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; position: relative; padding: 0; }
-        .border-outer { position: absolute; top: 10mm; left: 10mm; right: 10mm; bottom: 10mm; border: 2px solid #b8860b; }
-        .border-inner { position: absolute; top: 13mm; left: 13mm; right: 13mm; bottom: 13mm; border: 1px solid #b8860b; }
-        .corner { position: absolute; width: 25px; height: 25px; border: 2px solid #b8860b; }
-        .corner-tl { top: 15mm; left: 15mm; border-right: none; border-bottom: none; }
-        .corner-tr { top: 15mm; right: 15mm; border-left: none; border-bottom: none; }
-        .corner-bl { bottom: 15mm; left: 15mm; border-right: none; border-top: none; }
-        .corner-br { bottom: 15mm; right: 15mm; border-left: none; border-top: none; }
-        .content-area { padding: 25mm 25mm 20mm 25mm; position: relative; z-index: 1; }
-        .letterhead { text-align: center; padding-bottom: 20px; border-bottom: 2px solid #b8860b; margin-bottom: 25px; }
-        .org-name { font-family: 'Cinzel', serif; font-size: 28px; font-weight: 700; color: #1a365d; letter-spacing: 4px; margin-bottom: 5px; }
-        .org-subtitle { font-family: 'Cinzel', serif; font-size: 12px; color: #b8860b; letter-spacing: 3px; margin-bottom: 8px; }
-        .org-tagline { font-style: italic; font-size: 13px; color: #4a5568; }
-        .org-reg { font-size: 10px; color: #718096; margin-top: 5px; }
-        .order-meta { display: flex; justify-content: space-between; margin-bottom: 30px; font-size: 12px; color: #4a5568; }
-        .order-ref { font-weight: 600; }
-        .title { text-align: center; margin: 30px 0; }
-        .title h1 { font-family: 'Cinzel', serif; font-size: 22px; font-weight: 600; color: #1a365d; letter-spacing: 5px; border-bottom: 1px solid #b8860b; display: inline-block; padding-bottom: 5px; }
-        .body-content { text-align: justify; margin-bottom: 25px; }
-        .body-content p { margin-bottom: 20px; text-indent: 50px; }
-        .appointee-name { font-weight: 700; font-size: 17px; color: #1a365d; }
-        .role-highlight { font-weight: 600; color: #b8860b; }
-        .details-box { background: linear-gradient(135deg, #fdf6e3 0%, #fff 100%); border-left: 4px solid #b8860b; padding: 20px 25px; margin: 25px 0; }
-        .detail-line { margin-bottom: 8px; display: flex; }
-        .detail-label { font-weight: 600; width: 180px; color: #2d3748; }
-        .detail-value { flex: 1; color: #1a1a1a; }
-        .signature-area { margin-top: 50px; display: flex; justify-content: space-between; align-items: flex-end; }
-        .signature-block { text-align: center; width: 180px; }
-        .signature-line { border-top: 1px solid #1a1a1a; padding-top: 8px; margin-top: 60px; }
-        .signature-name { font-weight: 600; font-size: 13px; }
-        .signature-title { font-size: 11px; color: #718096; }
+        .border-outer { position: absolute; top: 8mm; left: 8mm; right: 8mm; bottom: 8mm; border: 2px solid #6B9AC4; border-radius: 4px; }
+        .border-inner { position: absolute; top: 11mm; left: 11mm; right: 11mm; bottom: 11mm; border: 1px solid #8FAE8B; border-radius: 2px; }
+        .content-area { padding: 18mm 20mm 15mm 20mm; position: relative; z-index: 1; }
+        .letterhead { text-align: center; padding-bottom: 15px; border-bottom: 3px solid #6B9AC4; margin-bottom: 20px; background: linear-gradient(135deg, rgba(107,154,196,0.05) 0%, rgba(143,174,139,0.05) 100%); padding: 15px; border-radius: 8px 8px 0 0; }
+        .org-name { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: #6B9AC4; letter-spacing: 3px; margin-bottom: 3px; }
+        .org-subtitle { font-size: 11px; color: #8FAE8B; letter-spacing: 4px; font-weight: 600; text-transform: uppercase; margin-bottom: 5px; }
+        .org-tagline { font-style: italic; font-size: 12px; color: #64748b; }
+        .org-reg { font-size: 9px; color: #94a3b8; margin-top: 5px; }
+        .order-meta { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 11px; color: #64748b; padding: 10px; background: #f8fafc; border-radius: 6px; }
+        .order-ref { font-weight: 600; color: #6B9AC4; }
+        .title { text-align: center; margin: 20px 0; }
+        .title h1 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #1e293b; letter-spacing: 3px; padding: 8px 20px; border: 2px solid #6B9AC4; display: inline-block; background: linear-gradient(135deg, rgba(107,154,196,0.1) 0%, rgba(143,174,139,0.1) 100%); border-radius: 4px; }
+        .body-content { text-align: justify; margin-bottom: 15px; font-size: 13px; }
+        .body-content p { margin-bottom: 12px; text-indent: 40px; }
+        .appointee-name { font-weight: 700; font-size: 15px; color: #6B9AC4; }
+        .role-highlight { font-weight: 600; color: #8FAE8B; }
+        .details-box { background: linear-gradient(135deg, rgba(107,154,196,0.08) 0%, rgba(143,174,139,0.08) 100%); border-left: 4px solid #6B9AC4; padding: 15px 20px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+        .detail-line { margin-bottom: 6px; display: flex; font-size: 12px; }
+        .detail-label { font-weight: 600; width: 160px; color: #475569; }
+        .detail-value { flex: 1; color: #1e293b; }
+        .terms-section { margin: 15px 0; padding: 12px; background: #fefce8; border: 1px solid #fef08a; border-radius: 6px; font-size: 11px; }
+        .terms-title { font-weight: 700; color: #854d0e; margin-bottom: 8px; font-size: 12px; }
+        .terms-list { list-style-type: decimal; margin-left: 20px; color: #713f12; line-height: 1.6; }
+        .terms-list li { margin-bottom: 4px; }
+        .signature-area { margin-top: 25px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .signature-block { text-align: center; width: 160px; }
+        .signature-line { border-top: 1px solid #1e293b; padding-top: 6px; margin-top: 45px; }
+        .signature-name { font-weight: 600; font-size: 11px; color: #1e293b; }
+        .signature-title { font-size: 10px; color: #64748b; }
         .seal-area { text-align: center; }
-        .seal-circle { width: 80px; height: 80px; border: 2px solid #b8860b; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
-        .seal-text { font-family: 'Cinzel', serif; font-size: 8px; color: #b8860b; text-align: center; line-height: 1.2; }
-        .footer { position: absolute; bottom: 20mm; left: 25mm; right: 25mm; text-align: center; font-size: 10px; color: #a0aec0; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+        .seal-circle { width: 70px; height: 70px; border: 2px solid #6B9AC4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; background: linear-gradient(135deg, rgba(107,154,196,0.1) 0%, rgba(143,174,139,0.1) 100%); }
+        .seal-text { font-family: 'Playfair Display', serif; font-size: 7px; color: #6B9AC4; text-align: center; line-height: 1.2; font-weight: 600; }
+        .founder-block { text-align: center; margin-top: 20px; padding: 12px; background: linear-gradient(135deg, rgba(107,154,196,0.1) 0%, rgba(143,174,139,0.1) 100%); border-radius: 8px; border: 1px solid #6B9AC4; }
+        .founder-title { font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; }
+        .founder-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: #6B9AC4; }
+        .founder-designation { font-size: 11px; color: #8FAE8B; font-weight: 600; }
+        .footer { position: absolute; bottom: 15mm; left: 20mm; right: 20mm; text-align: center; font-size: 9px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 8px; }
         @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; } }
     </style>
 </head>
@@ -150,42 +153,56 @@ const generateAppointmentOrder = (member: typeof TEAM_APPOINTMENTS[0]) => {
     <div class="page">
         <div class="border-outer"></div>
         <div class="border-inner"></div>
-        <div class="corner corner-tl"></div>
-        <div class="corner corner-tr"></div>
-        <div class="corner corner-bl"></div>
-        <div class="corner corner-br"></div>
         <div class="content-area">
             <div class="letterhead">
                 <div class="org-name">SATTVA</div>
-                <div class="org-subtitle">WELLNESS FOUNDATION</div>
+                <div class="org-subtitle">Wellness Foundation</div>
                 <div class="org-tagline">"Nurturing Minds, Building Futures"</div>
-                <div class="org-reg">Student Mental Health Alliance (SMHA) | Karnataka, India</div>
+                <div class="org-reg">Student Mental Health Alliance (SMHA) | Registered Organization | Karnataka, India</div>
             </div>
             <div class="order-meta">
-                <div><div class="order-ref">Ref: ${member.orderNumber}</div></div>
-                <div style="text-align: right;"><div>Date: ${formattedDate}</div></div>
+                <div><span class="order-ref">Ref: ${member.orderNumber}</span><br/>File No.: SATTVA/HR/2024</div>
+                <div style="text-align: right;">Date: ${formattedDate}<br/>Place: Karnataka, India</div>
             </div>
             <div class="title"><h1>APPOINTMENT ORDER</h1></div>
             <div class="body-content">
-                <p>This is to certify that <span class="appointee-name">${member.name}</span>, S/o or D/o <strong>${member.fatherName}</strong>, has been duly appointed to the position of <span class="role-highlight">${member.role}</span> at Sattva Wellness Foundation.</p>
-                <p>This appointment is made in recognition of their dedication to student mental health and their commitment to the Foundation's mission. The appointee shall serve in the <strong>${member.department}</strong> with effect from <strong>${formattedDate}</strong>.</p>
+                <p>In exercise of the powers vested in the Founder and in accordance with the Constitution and Bylaws of Sattva Wellness Foundation, the following appointment is hereby made with effect from the date mentioned herein.</p>
+                <p>This is to certify that <span class="appointee-name">${member.name}</span>, S/o or D/o <strong>${member.fatherName}</strong>, has been duly appointed to the position of <span class="role-highlight">${member.role}</span> at Sattva Wellness Foundation, under the <strong>${member.department}</strong>.</p>
             </div>
             <div class="details-box">
                 <div class="detail-line"><span class="detail-label">Appointment Order No.</span><span class="detail-value">${member.order}</span></div>
+                <div class="detail-line"><span class="detail-label">Full Name</span><span class="detail-value">${member.name}</span></div>
                 <div class="detail-line"><span class="detail-label">Designation</span><span class="detail-value">${member.role}</span></div>
                 <div class="detail-line"><span class="detail-label">Department</span><span class="detail-value">${member.department}</span></div>
                 <div class="detail-line"><span class="detail-label">Effective Date</span><span class="detail-value">${formattedDate}</span></div>
+                <div class="detail-line"><span class="detail-label">Status</span><span class="detail-value">${member.status}</span></div>
+            </div>
+            <div class="terms-section">
+                <div class="terms-title">Terms, Conditions & Rules of Sattva Wellness Foundation:</div>
+                <ol class="terms-list">
+                    <li>The appointee shall abide by all policies, rules, and regulations of Sattva Wellness Foundation.</li>
+                    <li>The appointee shall discharge duties with integrity, dedication, and in the best interest of student mental health.</li>
+                    <li>All information accessed during service shall be treated as strictly confidential.</li>
+                    <li>The appointee shall uphold the core values of compassion, integrity, and excellence.</li>
+                    <li>This appointment is subject to the Constitution of Sattva Wellness Foundation and applicable laws of India.</li>
+                    <li>The appointee shall report to the Founder and Board of Directors as required.</li>
+                </ol>
             </div>
             <div class="body-content">
-                <p style="text-indent: 0; margin-top: 20px;">The appointee is expected to uphold the values and principles of Sattva Wellness Foundation and shall report to the Board of Directors.</p>
+                <p style="text-indent: 0; margin-top: 10px; font-size: 12px;">The appointee is expected to assume charge with immediate effect and contribute to the Foundation's mission of supporting student mental wellness across India.</p>
             </div>
             <div class="signature-area">
                 <div class="signature-block"><div class="signature-line"><div class="signature-name">${member.name}</div><div class="signature-title">Appointee</div></div></div>
-                <div class="seal-area"><div class="seal-circle"><div class="seal-text">SATTVA<br/>OFFICIAL<br/>SEAL</div></div></div>
-                <div class="signature-block"><div class="signature-line"><div class="signature-name">Sattva Wellness Foundation</div><div class="signature-title">Authorized Signatory</div></div></div>
+                <div class="seal-area"><div class="seal-circle"><div class="seal-text">SATTVA<br/>WELLNESS<br/>FOUNDATION</div></div></div>
+                <div class="signature-block"><div class="signature-line"><div class="signature-name">Witness</div><div class="signature-title">Signature</div></div></div>
+            </div>
+            <div class="founder-block">
+                <div class="founder-title">Issued by Authority of</div>
+                <div class="founder-name">Sumanth Emmanuel</div>
+                <div class="founder-designation">Founder & Supreme Head | Sattva Wellness Foundation</div>
             </div>
         </div>
-        <div class="footer">www.smha.co.in | contact@smha.co.in</div>
+        <div class="footer">This is an official document of Sattva Wellness Foundation | www.smha.co.in | contact@smha.co.in</div>
     </div>
     <script>window.onload = function() { window.print(); };</script>
 </body>
