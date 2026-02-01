@@ -6,44 +6,465 @@ import { TEAM_CREDENTIALS } from '../lib/teamCredentials';
 
 const ADMIN_PASSWORD = 'SattvaAdmin@2026';
 
-// Team Appointment Orders
+// Team Appointment Orders with full details for official documents
 const TEAM_APPOINTMENTS = [
     {
         order: 1,
+        orderNumber: 'SATTVA/APPT/2024/001',
         name: 'Sumanth Emmanuel',
+        fatherName: 'Mr. Emmanuel',
         role: 'Founder & Team Lead',
+        department: 'Executive Leadership',
         appointmentDate: '2024-01-15',
-        status: 'Active'
+        status: 'Active',
+        duties: [
+            'Lead and oversee all organizational operations',
+            'Strategic planning and vision implementation',
+            'Stakeholder relationship management',
+            'Final approval on all major decisions'
+        ]
     },
     {
         order: 2,
+        orderNumber: 'SATTVA/APPT/2024/002',
         name: 'Doddana Gouda Bavital',
+        fatherName: 'Mr. Bavital',
         role: 'Co-founder & Club and Content Head',
+        department: 'Content & Community',
         appointmentDate: '2024-01-15',
-        status: 'Active'
+        status: 'Active',
+        duties: [
+            'Establish and manage wellness clubs in schools',
+            'Create engaging mental health content',
+            'Student community building and engagement',
+            'Content quality assurance and editorial oversight'
+        ]
     },
     {
         order: 3,
+        orderNumber: 'SATTVA/APPT/2024/003',
         name: 'Sumant Nilavani',
+        fatherName: 'Mr. Nilavani',
         role: 'Co-founder & Research Head',
+        department: 'Research & Development',
         appointmentDate: '2024-01-15',
-        status: 'Active'
+        status: 'Active',
+        duties: [
+            'Lead research initiatives and methodology development',
+            'Ensure evidence-based assessment practices',
+            'Data analysis and interpretation',
+            'Academic collaboration and publications'
+        ]
     },
     {
         order: 4,
+        orderNumber: 'SATTVA/APPT/2024/004',
         name: 'Sunilkumar S Danawade',
+        fatherName: 'Mr. S Danawade',
         role: 'Co-founder & Legal Head',
+        department: 'Legal & Compliance',
         appointmentDate: '2024-01-15',
-        status: 'Active'
+        status: 'Active',
+        duties: [
+            'Ensure compliance with mental health regulations',
+            'Data protection and privacy law adherence',
+            'Draft and review organizational policies',
+            'Legal risk assessment and mitigation'
+        ]
     },
     {
         order: 5,
+        orderNumber: 'SATTVA/APPT/2024/005',
         name: 'Rajkumar',
+        fatherName: 'Mr. Rajkumar (Father)',
         role: 'Co-founder & Cultural and Outreach Head',
+        department: 'Cultural Affairs & Outreach',
         appointmentDate: '2024-01-15',
-        status: 'Active'
+        status: 'Active',
+        duties: [
+            'Bridge cultural understanding in mental health initiatives',
+            'Community outreach and awareness programs',
+            'Ensure cultural sensitivity in all communications',
+            'Develop partnerships with cultural organizations'
+        ]
     }
 ];
+
+// Generate official appointment order document
+const generateAppointmentOrder = (member: typeof TEAM_APPOINTMENTS[0]) => {
+    const formattedDate = new Date(member.appointmentDate).toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+    });
+
+    const currentDate = new Date().toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+    });
+
+    const htmlContent = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Order - ${member.name}</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #000;
+            background: #fff;
+            padding: 20mm;
+        }
+        
+        .document {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: #fff;
+            border: 3px double #1a365d;
+            padding: 15mm;
+            position: relative;
+        }
+        
+        .document::before {
+            content: '';
+            position: absolute;
+            top: 5mm;
+            left: 5mm;
+            right: 5mm;
+            bottom: 5mm;
+            border: 1px solid #1a365d;
+            pointer-events: none;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #1a365d;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .header-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a365d;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+        
+        .header-subtitle {
+            font-size: 14px;
+            color: #2d3748;
+            margin-bottom: 3px;
+        }
+        
+        .header-tagline {
+            font-size: 12px;
+            font-style: italic;
+            color: #4a5568;
+        }
+        
+        .order-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+        
+        .order-number {
+            font-weight: bold;
+        }
+        
+        .document-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: underline;
+            margin: 25px 0;
+            color: #1a365d;
+            letter-spacing: 2px;
+        }
+        
+        .content {
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+        
+        .content p {
+            margin-bottom: 15px;
+            text-indent: 40px;
+        }
+        
+        .appointee-details {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            width: 200px;
+            color: #2d3748;
+        }
+        
+        .detail-value {
+            flex: 1;
+        }
+        
+        .duties-section {
+            margin: 20px 0;
+        }
+        
+        .duties-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        
+        .duties-list {
+            list-style-type: lower-roman;
+            margin-left: 40px;
+        }
+        
+        .duties-list li {
+            margin-bottom: 5px;
+        }
+        
+        .terms-section {
+            margin: 20px 0;
+            font-size: 13px;
+        }
+        
+        .terms-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .terms-list {
+            list-style-type: decimal;
+            margin-left: 20px;
+        }
+        
+        .terms-list li {
+            margin-bottom: 5px;
+        }
+        
+        .signature-section {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .signature-block {
+            text-align: center;
+            width: 200px;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #000;
+            margin-top: 50px;
+            padding-top: 5px;
+        }
+        
+        .signature-name {
+            font-weight: bold;
+        }
+        
+        .signature-title {
+            font-size: 12px;
+            color: #4a5568;
+        }
+        
+        .seal-placeholder {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px dashed #a0aec0;
+            color: #718096;
+            font-size: 12px;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 11px;
+            color: #718096;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+        }
+        
+        .confidential {
+            text-align: center;
+            color: #c53030;
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+            }
+            .document {
+                border: none;
+                padding: 10mm;
+            }
+            .document::before {
+                border: 2px solid #1a365d;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="document">
+        <div class="confidential">— OFFICIAL DOCUMENT —</div>
+        
+        <div class="header">
+            <div class="header-title">SATTVA WELLNESS FOUNDATION</div>
+            <div class="header-subtitle">Student Mental Health Alliance (SMHA)</div>
+            <div class="header-subtitle">Registered under Section 8 of the Companies Act, 2013</div>
+            <div class="header-tagline">"Nurturing Minds, Building Futures"</div>
+        </div>
+        
+        <div class="order-info">
+            <div>
+                <div class="order-number">Order No.: ${member.orderNumber}</div>
+                <div>File No.: SATTVA/HR/2024</div>
+            </div>
+            <div style="text-align: right;">
+                <div>Date: ${formattedDate}</div>
+                <div>Place: Karnataka, India</div>
+            </div>
+        </div>
+        
+        <div class="document-title">APPOINTMENT ORDER</div>
+        
+        <div class="content">
+            <p>
+                In exercise of the powers conferred under the Constitution and Bylaws of Sattva Wellness Foundation, 
+                and in accordance with the resolutions passed by the Board of Directors, the following appointment 
+                is hereby made with immediate effect.
+            </p>
+        </div>
+        
+        <div class="appointee-details">
+            <div class="detail-row">
+                <span class="detail-label">Name of Appointee:</span>
+                <span class="detail-value"><strong>${member.name}</strong></span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">S/o or D/o:</span>
+                <span class="detail-value">${member.fatherName}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Designation:</span>
+                <span class="detail-value"><strong>${member.role}</strong></span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Department:</span>
+                <span class="detail-value">${member.department}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Appointment Order No.:</span>
+                <span class="detail-value">${member.order}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Date of Appointment:</span>
+                <span class="detail-value">${formattedDate}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Status:</span>
+                <span class="detail-value">${member.status}</span>
+            </div>
+        </div>
+        
+        <div class="duties-section">
+            <div class="duties-title">Principal Duties and Responsibilities:</div>
+            <ol class="duties-list">
+                ${member.duties.map(duty => `<li>${duty}</li>`).join('')}
+            </ol>
+        </div>
+        
+        <div class="terms-section">
+            <div class="terms-title">Terms and Conditions:</div>
+            <ol class="terms-list">
+                <li>This appointment is made in accordance with the organizational policies of Sattva Wellness Foundation.</li>
+                <li>The appointee shall discharge duties with integrity, dedication, and in the best interest of student mental health.</li>
+                <li>The appointee shall adhere to the Code of Conduct and Ethics as prescribed by the organization.</li>
+                <li>This appointment is voluntary and in service of the Foundation's mission to support student mental wellness.</li>
+                <li>The appointee shall maintain confidentiality of all sensitive information accessed during service.</li>
+                <li>This order is subject to the provisions of applicable laws of the Government of India.</li>
+            </ol>
+        </div>
+        
+        <div class="content">
+            <p>
+                The appointee is expected to assume charge with effect from the date of this order and 
+                shall report to the Board of Directors. This appointment order is issued with the authority 
+                of the Founding Board and carries the full backing of the organization.
+            </p>
+        </div>
+        
+        <div class="seal-placeholder">
+            [ OFFICIAL SEAL ]
+        </div>
+        
+        <div class="signature-section">
+            <div class="signature-block">
+                <div class="signature-line">
+                    <div class="signature-name">${member.name}</div>
+                    <div class="signature-title">Appointee's Signature</div>
+                </div>
+            </div>
+            <div class="signature-block">
+                <div class="signature-line">
+                    <div class="signature-name">For Sattva Wellness Foundation</div>
+                    <div class="signature-title">Authorized Signatory</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>This is a computer-generated document. Valid without physical signature when digitally authenticated.</p>
+            <p>Document Generated: ${currentDate} | Sattva Wellness Foundation</p>
+            <p>Website: www.smha.co.in | Email: contact@smha.co.in</p>
+        </div>
+    </div>
+    
+    <script>
+        window.onload = function() {
+            window.print();
+        };
+    </script>
+</body>
+</html>
+    `;
+
+    const printWindow = window.open('', '_blank');
+    if (printWindow) {
+        printWindow.document.write(htmlContent);
+        printWindow.document.close();
+    }
+};
+
 
 export default function TeamAdmin() {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -453,6 +874,7 @@ export default function TeamAdmin() {
                                             <th className="text-left p-4 text-gray-400 font-medium">Role/Designation</th>
                                             <th className="text-center p-4 text-gray-400 font-medium">Appointment Date</th>
                                             <th className="text-center p-4 text-gray-400 font-medium">Status</th>
+                                            <th className="text-center p-4 text-gray-400 font-medium">Actions</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -465,6 +887,7 @@ export default function TeamAdmin() {
                                                 </td>
                                                 <td className="p-4">
                                                     <p className="font-semibold text-white">{member.name}</p>
+                                                    <p className="text-xs text-gray-500">{member.orderNumber}</p>
                                                 </td>
                                                 <td className="p-4">
                                                     <span className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm">
@@ -485,6 +908,15 @@ export default function TeamAdmin() {
                                                         }`}>
                                                         {member.status}
                                                     </span>
+                                                </td>
+                                                <td className="p-4 text-center">
+                                                    <button
+                                                        onClick={() => generateAppointmentOrder(member)}
+                                                        className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg hover:from-amber-600 hover:to-orange-700 transition-all text-sm font-medium mx-auto"
+                                                    >
+                                                        <span className="material-icons text-sm">download</span>
+                                                        Download
+                                                    </button>
                                                 </td>
                                             </tr>
                                         ))}
