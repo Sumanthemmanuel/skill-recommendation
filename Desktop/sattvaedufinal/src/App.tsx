@@ -25,7 +25,10 @@ import TeamAssessment from './pages/TeamAssessment';
 import TeamResults from './pages/TeamResults';
 import TeamAdmin from './pages/TeamAdmin';
 import DocumentGenerator from './pages/DocumentGenerator';
+import CoFounderCertificates from './pages/CoFounderCertificates';
+import HeroDemo from './pages/HeroDemo';
 import LoadingScreen from './components/ui/LoadingScreen';
+import SattvaChatbot from './components/ui/SattvaChatbot';
 import './index.css';
 
 // Simple Routes Component (no page transitions)
@@ -67,7 +70,9 @@ function AppRoutes() {
       <Route path="/team-assessment" element={<TeamAssessment />} />
       <Route path="/team-results" element={<TeamResults />} />
       <Route path="/team-admin" element={<TeamAdmin />} />
+      <Route path="/hero-demo" element={<HeroDemo />} />
       <Route path="/document-generator" element={<DocumentGenerator />} />
+      <Route path="/cofounder-certificates" element={<CoFounderCertificates />} />
       {/* 404 Catch-all route */}
       <Route path="*" element={<Layout><NotFound /></Layout>} />
     </Routes>
@@ -102,6 +107,7 @@ function App() {
             <TeamAssessmentProvider>
               <Router>
                 <AppRoutes />
+                <SattvaChatbot />
               </Router>
             </TeamAssessmentProvider>
           </AssessmentProvider>
