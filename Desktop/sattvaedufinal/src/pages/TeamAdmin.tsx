@@ -1,10 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { subscribeToActiveSessions, type ActiveSession } from '../lib/teamPresenceService';
 import { getAllTeamAssessmentResults, type TeamAssessmentResult } from '../lib/teamAssessmentService';
 import { TEAM_CREDENTIALS } from '../lib/teamCredentials';
-
-const ADMIN_PASSWORD = 'SattvaAdmin@2026';
+import { ADMIN_EMAIL, isAdminEmail, sendAdminOTP, verifyAdminOTP, isAdminAuthenticated, adminLogout } from '../lib/adminAuthService';
 
 // Team Appointment Orders with full details for official documents
 const TEAM_APPOINTMENTS = [
@@ -217,13 +216,28 @@ const generateAppointmentOrder = (member: typeof TEAM_APPOINTMENTS[0]) => {
 
 
 export default function TeamAdmin() {
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
-    const [password, setPassword] = useState('');
+    const [isAuthenticated, setIsAuthenticated] = useState(isAdminAuthenticated());
+    const [email, setEmail] = useState('');
+    const [otp, setOtp] = useState(['', '', '', '', '', '']);
     const [error, setError] = useState('');
     const [firebaseError, setFirebaseError] = useState<string | null>(null);
     const [activeSessions, setActiveSessions] = useState<ActiveSession[]>([]);
     const [completedResults, setCompletedResults] = useState<(TeamAssessmentResult & { id: string })[]>([]);
     const [activeTab, setActiveTab] = useState<'live' | 'completed' | 'appointments'>('live');
+    const [loginStep, setLoginStep] = useState<'email' | 'otp' | 'success'>('email');
+    const [isLoading, setIsLoading] = useState(false);
+    const [otpData, setOtpData] = useState<{ hash: string; timestamp: number } | null>(null);
+    const [countdown, setCountdown] = useState(300); // 5 min
+    const [canResend, setCanResend] = useState(false);
+    const otpInputsRef = useRef<(HTMLInputElement | null)[]>([]);
+
+    // Countdown timer for OTP
+    useEffect(() => {
+        if (loginStep !== 'otp') return;
+        if (countdown <= 0) { setCanResend(true); return; }
+        const timer = setInterval(() => setCountdown(c => c - 1), 1000);
+        return () => clearInterval(timer);
+    }, [loginStep, countdown]);
 
     // Subscribe to active sessions
     useEffect(() => {
@@ -232,10 +246,9 @@ export default function TeamAdmin() {
         const unsubscribe = subscribeToActiveSessions(
             (sessions) => {
                 setActiveSessions(sessions);
-                setFirebaseError(null); // Clear error on success
+                setFirebaseError(null);
             },
             (error) => {
-                // Handle Firebase permission errors
                 if (error.message.includes('permission_denied') || error.message.includes('PERMISSION_DENIED')) {
                     setFirebaseError('Firebase permissions not configured. Please update Realtime Database Rules in Firebase Console.');
                 } else {
@@ -244,35 +257,84 @@ export default function TeamAdmin() {
             }
         );
 
-        // Load completed results
         getAllTeamAssessmentResults().then(setCompletedResults).catch((err) => {
             console.error('Error loading completed results:', err);
         });
 
-        return () => {
-            if (unsubscribe) unsubscribe();
-        };
+        return () => { if (unsubscribe) unsubscribe(); };
     }, [isAuthenticated]);
 
     // Refresh completed results periodically
     useEffect(() => {
         if (!isAuthenticated) return;
-
         const interval = setInterval(() => {
             getAllTeamAssessmentResults().then(setCompletedResults);
-        }, 30000); // Refresh every 30 seconds
-
+        }, 30000);
         return () => clearInterval(interval);
     }, [isAuthenticated]);
 
-    const handleLogin = (e: React.FormEvent) => {
+    const handleSendOTP = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (password === ADMIN_PASSWORD) {
-            setIsAuthenticated(true);
-            setError('');
-        } else {
-            setError('Invalid password');
+        setError('');
+        if (!isAdminEmail(email)) {
+            setError('⚠️ This email is not authorized for admin access.');
+            return;
         }
+        setIsLoading(true);
+        try {
+            const data = await sendAdminOTP(email);
+            setOtpData({ hash: data.hash, timestamp: data.timestamp });
+            setLoginStep('otp');
+            setCountdown(300);
+            setCanResend(false);
+            setTimeout(() => otpInputsRef.current[0]?.focus(), 300);
+        } catch (err: unknown) {
+            setError((err as Error).message || 'Failed to send security key.');
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const handleOtpChange = (index: number, value: string) => {
+        if (!/^\d*$/.test(value)) return;
+        const newOtp = [...otp];
+        newOtp[index] = value.slice(-1);
+        setOtp(newOtp);
+        if (value && index < 5) otpInputsRef.current[index + 1]?.focus();
+        // Auto-submit when all digits entered
+        if (newOtp.every(d => d) && newOtp.join('').length === 6) {
+            handleVerifyOTP(newOtp.join(''));
+        }
+    };
+
+    const handleOtpKeyDown = (index: number, e: React.KeyboardEvent) => {
+        if (e.key === 'Backspace' && !otp[index] && index > 0) {
+            otpInputsRef.current[index - 1]?.focus();
+        }
+    };
+
+    const handleVerifyOTP = async (otpCode?: string) => {
+        const code = otpCode || otp.join('');
+        if (code.length !== 6 || !otpData) return;
+        setError('');
+        setIsLoading(true);
+        try {
+            await verifyAdminOTP(code, otpData.hash, otpData.timestamp);
+            setLoginStep('success');
+            setTimeout(() => setIsAuthenticated(true), 1500);
+        } catch (err: unknown) {
+            setError((err as Error).message || 'Invalid security key.');
+            setOtp(['', '', '', '', '', '']);
+            otpInputsRef.current[0]?.focus();
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const handleResendOTP = async () => {
+        setOtp(['', '', '', '', '', '']);
+        setError('');
+        await handleSendOTP({ preventDefault: () => { } } as React.FormEvent);
     };
 
     const formatTime = (seconds: number) => {
@@ -286,41 +348,204 @@ export default function TeamAdmin() {
         return member?.name || username;
     };
 
+    const handleLogout = () => {
+        adminLogout();
+        setIsAuthenticated(false);
+        setLoginStep('email');
+        setEmail('');
+        setOtp(['', '', '', '', '', '']);
+        setOtpData(null);
+    };
+
     if (!isAuthenticated) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-gray-900 via-slate-900 to-gray-800 flex items-center justify-center px-4">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="bg-white/10 backdrop-blur-xl rounded-3xl p-8 max-w-md w-full border border-white/20 shadow-2xl"
-                >
-                    <div className="text-center mb-6">
-                        <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
-                            <span className="material-icons text-3xl text-white">admin_panel_settings</span>
-                        </div>
-                        <h1 className="text-2xl font-bold text-white mb-2">Admin Dashboard</h1>
-                        <p className="text-gray-400 text-sm">Enter admin password to access</p>
-                    </div>
+            <div className="min-h-screen relative flex items-center justify-center overflow-hidden" style={{ fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }}>
+                {/* Full-screen Royal Background */}
+                <img src="/admin-bg.png" alt="" className="absolute inset-0 w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-br from-black/40 via-emerald-950/30 to-black/50" />
 
-                    <form onSubmit={handleLogin} className="space-y-4">
-                        <input
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            placeholder="Enter admin password"
-                            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                {/* Floating gold particles effect */}
+                <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                    {[...Array(8)].map((_, i) => (
+                        <motion.div
+                            key={i}
+                            className={`absolute w-1.5 h-1.5 rounded-full ${i % 3 === 0 ? 'bg-emerald-400/30' : i % 3 === 1 ? 'bg-teal-300/25' : 'bg-amber-400/20'}`}
+                            style={{ left: `${10 + i * 11}%`, top: `${15 + (i % 4) * 20}%` }}
+                            animate={{ y: [0, -40, 0], opacity: [0.15, 0.5, 0.15], scale: [0.8, 1.2, 0.8] }}
+                            transition={{ duration: 4 + i * 0.6, repeat: Infinity, ease: 'easeInOut', delay: i * 0.5 }}
                         />
-                        {error && (
-                            <p className="text-red-400 text-sm text-center">{error}</p>
-                        )}
-                        <button
-                            type="submit"
-                            className="w-full py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold rounded-xl hover:from-amber-600 hover:to-orange-700 transition-all"
+                    ))}
+                </div>
+
+                <AnimatePresence mode="wait">
+                    {loginStep === 'email' && (
+                        <motion.div key="email-step"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -20 }}
+                            transition={{ duration: 0.5 }}
+                            className="relative z-10 w-full max-w-[420px] mx-4"
                         >
-                            Access Dashboard
-                        </button>
-                    </form>
-                </motion.div>
+                            {/* Card */}
+                            <div className="bg-[#0a1a14]/80 backdrop-blur-2xl rounded-2xl border border-emerald-500/10 p-10 shadow-[0_0_60px_rgba(0,0,0,0.5)]">
+                                {/* Personal Header */}
+                                <div className="text-center mb-8">
+                                    <motion.div
+                                        initial={{ scale: 0, rotate: -15 }}
+                                        animate={{ scale: 1, rotate: 0 }}
+                                        transition={{ type: 'spring', delay: 0.2, stiffness: 150 }}
+                                        className="w-16 h-16 mx-auto mb-5 rounded-full border-2 border-emerald-500/30 flex items-center justify-center bg-gradient-to-br from-emerald-500/10 to-teal-900/10"
+                                    >
+                                        <span className="text-3xl">🌿</span>
+                                    </motion.div>
+                                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
+                                        <p className="text-emerald-400/60 text-[10px] font-semibold uppercase tracking-[0.3em] mb-2">Admin's Dashboard</p>
+                                        <h1 className="text-[26px] font-bold text-white mb-1 leading-tight">Admin Dashboard</h1>
+                                        <p className="text-gray-500 text-[13px]">Sattva Wellness Foundation</p>
+                                    </motion.div>
+                                </div>
+
+                                {/* Divider */}
+                                <div className="h-px bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent mb-7" />
+
+                                <form onSubmit={handleSendOTP} className="space-y-5">
+                                    <div>
+                                        <label className="block text-[12px] text-gray-500 mb-1.5 font-medium uppercase tracking-wider">Verify Identity</label>
+                                        <input
+                                            type="email"
+                                            value={email}
+                                            onChange={(e) => { setEmail(e.target.value); setError(''); }}
+                                            placeholder="Enter your email address"
+                                            autoFocus
+                                            className="w-full px-4 py-3 bg-white/[0.03] border border-white/[0.06] rounded-lg text-white text-[15px] placeholder-gray-600 focus:outline-none focus:border-emerald-500/30 transition-all duration-200"
+                                        />
+                                    </div>
+
+                                    {error && (
+                                        <motion.div
+                                            initial={{ opacity: 0, y: -4 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            className="text-red-400 text-[13px] bg-red-500/[0.05] border border-red-500/10 rounded-lg px-3 py-2.5 flex items-center gap-2"
+                                        >
+                                            <span className="material-icons text-sm">error_outline</span>
+                                            {error}
+                                        </motion.div>
+                                    )}
+
+                                    <button
+                                        type="submit"
+                                        disabled={isLoading || !email}
+                                        className="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-semibold text-[14px] rounded-lg hover:from-emerald-500 hover:to-teal-400 transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/10"
+                                    >
+                                        {isLoading ? (
+                                            <><span className="w-4 h-4 border-2 border-black/20 border-t-black rounded-full animate-spin" /> Sending...</>
+                                        ) : (
+                                            <><span className="material-icons text-[18px]">vpn_key</span> Send Security Key</>
+                                        )}
+                                    </button>
+                                </form>
+
+                                <p className="text-gray-600 text-[11px] mt-6 text-center">
+                                    A one-time key will be sent to the registered email
+                                </p>
+                            </div>
+
+                            {/* Bottom branding */}
+                            <p className="text-center text-gray-600 text-[11px] mt-6">Sattva Wellness Foundation · Admin Dashboard</p>
+                        </motion.div>
+                    )}
+
+                    {loginStep === 'otp' && (
+                        <motion.div key="otp-step"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -20 }}
+                            transition={{ duration: 0.5 }}
+                            className="relative z-10 w-full max-w-[420px] mx-4"
+                        >
+                            <div className="bg-[#0a1a14]/80 backdrop-blur-2xl rounded-2xl border border-emerald-500/10 p-10 shadow-[0_0_60px_rgba(0,0,0,0.5)]">
+                                <button
+                                    onClick={() => { setLoginStep('email'); setError(''); setOtp(['', '', '', '', '', '']); }}
+                                    className="flex items-center gap-1 text-gray-500 hover:text-emerald-400 text-[13px] mb-6 transition-colors"
+                                >
+                                    <span className="material-icons text-[16px]">arrow_back</span> Back
+                                </button>
+
+                                <div className="text-center mb-7">
+                                    <div className="w-14 h-14 mx-auto mb-4 rounded-full border-2 border-emerald-500/20 flex items-center justify-center bg-emerald-500/5">
+                                        <span className="material-icons text-2xl text-emerald-400">mail_lock</span>
+                                    </div>
+                                    <h1 className="text-[22px] font-bold text-white mb-1">Enter Security Key</h1>
+                                    <p className="text-gray-500 text-[13px]">Sent to <span className="text-emerald-400/80">{ADMIN_EMAIL}</span></p>
+                                </div>
+
+                                <div className="flex gap-2 mb-5 justify-center">
+                                    {otp.map((digit, i) => (
+                                        <input
+                                            key={i}
+                                            ref={(el) => { otpInputsRef.current[i] = el; }}
+                                            type="text"
+                                            inputMode="numeric"
+                                            maxLength={1}
+                                            value={digit}
+                                            onChange={(e) => handleOtpChange(i, e.target.value)}
+                                            onKeyDown={(e) => handleOtpKeyDown(i, e)}
+                                            className="w-[50px] h-[56px] text-center text-xl font-bold text-emerald-400 bg-white/[0.03] border border-white/[0.08] rounded-lg focus:outline-none focus:border-emerald-500/40 focus:bg-emerald-500/[0.03] transition-all duration-200"
+                                        />
+                                    ))}
+                                </div>
+
+                                <div className="flex items-center justify-between mb-5 text-[12px]">
+                                    <span className="text-gray-600">
+                                        Expires in <span className={`font-mono ${countdown <= 60 ? 'text-red-400' : 'text-emerald-400/70'}`}>{formatTime(countdown)}</span>
+                                    </span>
+                                    <button onClick={handleResendOTP} disabled={!canResend && countdown > 0}
+                                        className="text-emerald-500/60 hover:text-emerald-400 transition-colors disabled:text-gray-700 disabled:cursor-not-allowed">
+                                        Resend
+                                    </button>
+                                </div>
+
+                                {error && (
+                                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1, x: [0, -5, 5, -5, 0] }} transition={{ x: { duration: 0.35 } }}
+                                        className="text-red-400 text-[13px] bg-red-500/[0.05] border border-red-500/10 rounded-lg px-3 py-2.5 mb-4 flex items-center gap-2">
+                                        <span className="material-icons text-sm">error_outline</span> {error}
+                                    </motion.div>
+                                )}
+
+                                <button onClick={() => handleVerifyOTP()} disabled={isLoading || otp.join('').length !== 6}
+                                    className="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-semibold text-[14px] rounded-lg hover:from-emerald-500 hover:to-teal-400 transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/10">
+                                    {isLoading ? (
+                                        <><span className="w-4 h-4 border-2 border-black/20 border-t-black rounded-full animate-spin" /> Verifying...</>
+                                    ) : (
+                                        <><span className="material-icons text-[18px]">verified_user</span> Verify & Enter</>
+                                    )}
+                                </button>
+                            </div>
+                        </motion.div>
+                    )}
+
+                    {loginStep === 'success' && (
+                        <motion.div key="success-step"
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.5 }}
+                            className="relative z-10 text-center"
+                        >
+                            <motion.div
+                                initial={{ scale: 0 }}
+                                animate={{ scale: 1 }}
+                                transition={{ type: 'spring', delay: 0.15, stiffness: 150 }}
+                                className="w-20 h-20 mx-auto mb-5 rounded-full border-2 border-emerald-500/30 flex items-center justify-center bg-emerald-500/5"
+                            >
+                                <span className="text-4xl">🌿</span>
+                            </motion.div>
+                            <motion.h2 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
+                                className="text-2xl font-bold text-white mb-1">Welcome, Admin</motion.h2>
+                            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}
+                                className="text-emerald-400/60 text-sm">Entering your command center...</motion.p>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </div>
         );
     }
@@ -352,7 +577,7 @@ export default function TeamAdmin() {
                             Document Generator
                         </a>
                         <button
-                            onClick={() => setIsAuthenticated(false)}
+                            onClick={handleLogout}
                             className="px-4 py-2 bg-white/10 rounded-lg hover:bg-white/20 transition-colors text-sm"
                         >
                             Logout
