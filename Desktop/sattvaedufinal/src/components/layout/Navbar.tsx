@@ -20,6 +20,7 @@ export default function Navbar() {
     // Dynamic nav items with translations
     const navItems = [
         { label: t('nav.assessment'), href: '/assessment-dashboard' },
+        { label: 'IQ Test ✨', href: '/iq-disclaimer' },
         { label: t('nav.mission'), href: '/mission' },
         { label: t('nav.aboutUs'), href: '/about' },
         { label: t('nav.contact'), href: '/contact' }

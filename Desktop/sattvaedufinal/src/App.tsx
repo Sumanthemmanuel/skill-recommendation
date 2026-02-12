@@ -27,6 +27,10 @@ import TeamAdmin from './pages/TeamAdmin';
 import DocumentGenerator from './pages/DocumentGenerator';
 import CoFounderCertificates from './pages/CoFounderCertificates';
 import HeroDemo from './pages/HeroDemo';
+import IQDisclaimer from './pages/IQDisclaimer';
+import IQTest from './pages/IQTest';
+import IQResults from './pages/IQResults';
+import { IQTestProvider } from './context/IQTestContext';
 import LoadingScreen from './components/ui/LoadingScreen';
 import SattvaChatbot from './components/ui/SattvaChatbot';
 import './index.css';
@@ -73,6 +77,10 @@ function AppRoutes() {
       <Route path="/hero-demo" element={<HeroDemo />} />
       <Route path="/document-generator" element={<DocumentGenerator />} />
       <Route path="/cofounder-certificates" element={<CoFounderCertificates />} />
+      {/* IQ Test Routes */}
+      <Route path="/iq-disclaimer" element={<IQDisclaimer />} />
+      <Route path="/iq-test" element={<IQTest />} />
+      <Route path="/iq-results" element={<IQResults />} />
       {/* 404 Catch-all route */}
       <Route path="*" element={<Layout><NotFound /></Layout>} />
     </Routes>
@@ -105,10 +113,12 @@ function App() {
         <AuthProvider>
           <AssessmentProvider>
             <TeamAssessmentProvider>
-              <Router>
-                <AppRoutes />
-                <SattvaChatbot />
-              </Router>
+              <IQTestProvider>
+                <Router>
+                  <AppRoutes />
+                  <SattvaChatbot />
+                </Router>
+              </IQTestProvider>
             </TeamAssessmentProvider>
           </AssessmentProvider>
         </AuthProvider>
