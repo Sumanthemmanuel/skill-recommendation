@@ -1,8 +1,11 @@
 import { createContext, useContext, useReducer, useCallback, type ReactNode } from 'react';
-import { IQ_QUESTIONS, type IQQuestion } from '../lib/iqQuestions';
+import { generateRandomQuestions, type IQQuestion, TOTAL_IQ_QUESTIONS } from '../lib/iqQuestions';
 import { calculateIQResult, type IQAnswer, type IQResult } from '../lib/iqScoring';
+import { saveIQTestResult } from '../lib/iqService';
+import { useAuth } from './AuthContext';
 
 interface IQTestState {
+    questions: IQQuestion[];
     currentQuestionIndex: number;
     answers: IQAnswer[];
     isComplete: boolean;
@@ -12,14 +15,15 @@ interface IQTestState {
 }
 
 type IQTestAction =
-    | { type: 'START_TEST' }
+    | { type: 'START_TEST'; questions: IQQuestion[] }
     | { type: 'START_QUESTION' }
     | { type: 'ANSWER_QUESTION'; questionId: string; selectedOptionId: string | null; isCorrect: boolean; timeTaken: number; timedOut: boolean }
     | { type: 'NEXT_QUESTION' }
-    | { type: 'COMPLETE_TEST' }
+    | { type: 'COMPLETE_TEST'; result: IQResult }
     | { type: 'RESET_TEST' };
 
 const initialState: IQTestState = {
+    questions: [],
     currentQuestionIndex: 0,
     answers: [],
     isComplete: false,
@@ -33,14 +37,12 @@ function iqTestReducer(state: IQTestState, action: IQTestAction): IQTestState {
         case 'START_TEST':
             return {
                 ...initialState,
+                questions: action.questions,
                 startedAt: new Date(),
                 questionStartedAt: new Date(),
             };
         case 'START_QUESTION':
-            return {
-                ...state,
-                questionStartedAt: new Date(),
-            };
+            return { ...state, questionStartedAt: new Date() };
         case 'ANSWER_QUESTION': {
             const newAnswers = [...state.answers, {
                 questionId: action.questionId,
@@ -53,20 +55,14 @@ function iqTestReducer(state: IQTestState, action: IQTestAction): IQTestState {
         }
         case 'NEXT_QUESTION': {
             const nextIndex = state.currentQuestionIndex + 1;
-            if (nextIndex >= IQ_QUESTIONS.length) {
+            if (nextIndex >= state.questions.length) {
                 const result = calculateIQResult(state.answers);
                 return { ...state, isComplete: true, result };
             }
-            return {
-                ...state,
-                currentQuestionIndex: nextIndex,
-                questionStartedAt: new Date(),
-            };
+            return { ...state, currentQuestionIndex: nextIndex, questionStartedAt: new Date() };
         }
-        case 'COMPLETE_TEST': {
-            const result = calculateIQResult(state.answers);
-            return { ...state, isComplete: true, result };
-        }
+        case 'COMPLETE_TEST':
+            return { ...state, isComplete: true, result: action.result };
         case 'RESET_TEST':
             return initialState;
         default:
@@ -89,12 +85,17 @@ const IQTestContext = createContext<IQTestContextType | undefined>(undefined);
 
 export function IQTestProvider({ children }: { children: ReactNode }) {
     const [state, dispatch] = useReducer(iqTestReducer, initialState);
+    const { user } = useAuth();
 
-    const currentQuestion = IQ_QUESTIONS[state.currentQuestionIndex] || null;
-    const progress = ((state.currentQuestionIndex) / IQ_QUESTIONS.length) * 100;
+    const currentQuestion =
+        state.questions.length > 0 ? state.questions[state.currentQuestionIndex] || null : null;
+    const progress = state.questions.length > 0
+        ? (state.currentQuestionIndex / state.questions.length) * 100
+        : 0;
 
     const startTest = useCallback(() => {
-        dispatch({ type: 'START_TEST' });
+        const questions = generateRandomQuestions();
+        dispatch({ type: 'START_TEST', questions });
     }, []);
 
     const answerQuestion = useCallback(
@@ -109,8 +110,12 @@ export function IQTestProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const completeTest = useCallback(() => {
-        dispatch({ type: 'COMPLETE_TEST' });
-    }, []);
+        const result = calculateIQResult(state.answers);
+        // Save to Firebase
+        saveIQTestResult(user?.uid || 'anonymous', user?.email || 'anonymous', result)
+            .catch(err => console.warn('Failed to save IQ result:', err));
+        dispatch({ type: 'COMPLETE_TEST', result });
+    }, [state.answers, user]);
 
     const resetTest = useCallback(() => {
         dispatch({ type: 'RESET_TEST' });
@@ -118,16 +123,7 @@ export function IQTestProvider({ children }: { children: ReactNode }) {
 
     return (
         <IQTestContext.Provider
-            value={{
-                state,
-                currentQuestion,
-                progress,
-                startTest,
-                answerQuestion,
-                nextQuestion,
-                completeTest,
-                resetTest,
-            }}
+            value={{ state, currentQuestion, progress, startTest, answerQuestion, nextQuestion, completeTest, resetTest }}
         >
             {children}
         </IQTestContext.Provider>
@@ -136,8 +132,6 @@ export function IQTestProvider({ children }: { children: ReactNode }) {
 
 export function useIQTest() {
     const context = useContext(IQTestContext);
-    if (!context) {
-        throw new Error('useIQTest must be used within an IQTestProvider');
-    }
+    if (!context) throw new Error('useIQTest must be used within an IQTestProvider');
     return context;
 }

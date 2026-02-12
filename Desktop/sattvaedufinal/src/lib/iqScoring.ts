@@ -104,19 +104,21 @@ export function calculateIQResult(answers: IQAnswer[]): IQResult {
         'verbal_intelligence'
     ];
 
-    // Group answers by domain (based on question ID pattern)
-    // q1-3 = pattern, q4-6 = logical, q7-9 = numerical, q10-12 = spatial, q13-15 = verbal
-    const domainRanges: Record<IQDomain, string[]> = {
-        pattern_recognition: ['iq1', 'iq2', 'iq3'],
-        logical_reasoning: ['iq4', 'iq5', 'iq6'],
-        numerical_ability: ['iq7', 'iq8', 'iq9'],
-        spatial_reasoning: ['iq10', 'iq11', 'iq12'],
-        verbal_intelligence: ['iq13', 'iq14', 'iq15'],
+    // Group answers by domain using question ID prefix
+    // pr = pattern_recognition, lr = logical_reasoning, na = numerical_ability,
+    // sr = spatial_reasoning, vi = verbal_intelligence
+    const domainPrefixes: Record<IQDomain, string> = {
+        pattern_recognition: 'pr',
+        logical_reasoning: 'lr',
+        numerical_ability: 'na',
+        spatial_reasoning: 'sr',
+        verbal_intelligence: 'vi',
     };
 
     for (const domain of domains) {
+        const prefix = domainPrefixes[domain];
         const domainAnswers = answers.filter(a =>
-            domainRanges[domain].includes(a.questionId)
+            a.questionId.startsWith(prefix)
         );
         domainMap.set(domain, domainAnswers);
     }
