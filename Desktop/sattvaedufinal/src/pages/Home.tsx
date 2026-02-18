@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useState, useRef } from 'react';
 import ScrollCardStack from '../components/ui/ScrollCardStack';
-import VisitorCounter from '../components/ui/VisitorCounter';
+
 import TherapeuticHero3D from '../components/ui/TherapeuticHero3D';
 
 // Quote images
@@ -161,8 +161,7 @@ export default function Home() {
                         </Link>
                     </div>
 
-                    {/* Visitor Counter */}
-                    <VisitorCounter />
+
                 </div>
             </div>
 
