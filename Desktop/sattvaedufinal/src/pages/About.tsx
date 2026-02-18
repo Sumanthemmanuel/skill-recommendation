@@ -8,7 +8,7 @@ import teamLeadImg from '../assets/team-lead.jpeg';
 import outreachLeadImg from '../assets/outreach-lead.jpeg';
 import researchLeadImg from '../assets/research-lead.jpeg';
 import legalLeadImg from '../assets/leaga-lead.jpeg';
-import culturalLeadImg from '../assets/outreach lead.jpg';
+import culturalLeadImg from '../assets/cultural lead.jpeg';
 
 interface TeamMember {
     image: string;
