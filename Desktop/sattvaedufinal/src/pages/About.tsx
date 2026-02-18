@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 // Import team member images
 import teamLeadImg from '../assets/team-lead.jpeg';
-import outreachLeadImg from '../assets/outreach-lead.jpeg';
+import outreachLeadImg from '../assets/outreach lead.jpg';
 import researchLeadImg from '../assets/research-lead.jpeg';
 import legalLeadImg from '../assets/leaga-lead.jpeg';
 import culturalLeadImg from '../assets/cultural-lead.jpeg';
