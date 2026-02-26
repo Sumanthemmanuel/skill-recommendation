@@ -7,6 +7,15 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     host: true, // Allow access from network
-    port: 5173
+    port: 5173,
+    proxy: {
+      // Proxy /api requests to the local chat server during development
+      // In production (Vercel), /api is handled natively by serverless functions
+      '/api/chat': {
+        target: 'http://localhost:3001',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      }
+    }
   }
 })
