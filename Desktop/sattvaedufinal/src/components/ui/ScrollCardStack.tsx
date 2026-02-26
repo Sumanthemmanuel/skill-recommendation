@@ -100,21 +100,41 @@ function SingleCard({ card, index, totalCards, progress }: SingleCardProps) {
     const end = (index + 1) * seg;
     const mid = (start + end) / 2;
 
+    // First card starts fully visible; others fade in
+    const isFirst = index === 0;
+    const isLast = index === totalCards - 1;
+
     const opacity = useTransform(progress,
-        [start, start + seg * 0.2, mid, end - seg * 0.2, end],
-        [0, 1, 1, 1, 0]
+        isFirst
+            ? [0, mid, end - seg * 0.15, end]
+            : isLast
+                ? [start, start + seg * 0.15, mid, 1]
+                : [start, start + seg * 0.15, mid, end - seg * 0.15, end],
+        isFirst
+            ? [1, 1, 1, 0]
+            : isLast
+                ? [0, 1, 1, 1]
+                : [0, 1, 1, 1, 0]
     );
     const scale = useTransform(progress,
-        [start, start + seg * 0.25, mid, end - seg * 0.25, end],
-        [0.82, 1, 1, 1, 0.85]
+        isFirst
+            ? [0, mid, end]
+            : [start, start + seg * 0.2, mid, end - seg * 0.2, end],
+        isFirst
+            ? [1, 1, 0.9]
+            : [0.85, 1, 1, 1, 0.85]
     );
     const y = useTransform(progress,
-        [start, start + seg * 0.3, mid, end - seg * 0.3, end],
-        [80, 0, 0, 0, -80]
+        isFirst
+            ? [0, mid, end]
+            : [start, start + seg * 0.25, mid, end - seg * 0.25, end],
+        isFirst
+            ? [0, 0, -60]
+            : [60, 0, 0, 0, -60]
     );
     const rotateY = useTransform(progress,
-        [start, start + seg * 0.3, mid, end - seg * 0.3, end],
-        [-4, 0, 0, 0, 4]
+        [start, mid, end],
+        [-3, 0, 3]
     );
     const zIndex = useTransform(progress, (p) =>
         Math.abs(p - mid) < seg * 0.5 ? 10 : 1
