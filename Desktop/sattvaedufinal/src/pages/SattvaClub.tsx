@@ -14,6 +14,13 @@ import SattvaClubChat from '../components/ui/SattvaClubChat';
 
 const SattvaClub: React.FC = () => {
     const [view, setView] = useState<'home' | 'chat'>('home');
+    const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+        if (typeof window !== 'undefined') {
+            return (localStorage.getItem('sattva-club-theme') as 'dark' | 'light') || 'dark';
+        }
+        return 'dark';
+    });
+    const isDark = theme === 'dark';
     const [membership, setMembership] = useState<RegistrationDraft | null>(null);
     const [loading, setLoading] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -54,6 +61,12 @@ const SattvaClub: React.FC = () => {
         checkStatus();
     }, []);
 
+    const toggleTheme = () => {
+        const next = isDark ? 'light' : 'dark';
+        setTheme(next);
+        localStorage.setItem('sattva-club-theme', next);
+    };
+
     const navPillItems = [
         { label: 'Chat', icon: 'chat_bubble_outline', action: () => setView('chat') },
         { label: 'Journal', icon: 'auto_stories', action: () => { } },
@@ -61,7 +74,10 @@ const SattvaClub: React.FC = () => {
     ];
 
     return (
-        <div ref={containerRef} className="min-h-screen relative overflow-x-hidden bg-calm-mesh selection:bg-emerald-200 selection:text-emerald-900 sattva-club-scope">
+        <div ref={containerRef} className={`min-h-screen relative overflow-x-hidden selection:text-emerald-900 sattva-club-scope transition-colors duration-500 ${isDark
+            ? 'bg-slate-950 selection:bg-emerald-900'
+            : 'bg-calm-mesh selection:bg-emerald-200'
+            }`}>
 
             {/* Background Aurora Effect */}
             <motion.div
@@ -70,8 +86,10 @@ const SattvaClub: React.FC = () => {
                 }}
                 className="fixed inset-0 pointer-events-none"
             >
-                <div className="absolute top-[10%] left-[10%] w-[500px] h-[500px] bg-sky-200/30 rounded-full blur-[120px] animate-pulse" />
-                <div className="absolute bottom-[20%] right-[10%] w-[600px] h-[600px] bg-purple-200/20 rounded-full blur-[140px]" />
+                <div className={`absolute top-[10%] left-[10%] w-[500px] h-[500px] rounded-full blur-[120px] animate-pulse ${isDark ? 'bg-emerald-900/20' : 'bg-sky-200/30'
+                    }`} />
+                <div className={`absolute bottom-[20%] right-[10%] w-[600px] h-[600px] rounded-full blur-[140px] ${isDark ? 'bg-purple-900/15' : 'bg-purple-200/20'
+                    }`} />
             </motion.div>
 
             <AnimatePresence mode="wait">
@@ -84,25 +102,46 @@ const SattvaClub: React.FC = () => {
                         className="relative z-10 flex flex-col"
                     >
                         {/* Header/Navbar */}
-                        <header className="sticky top-0 z-50 glass-calm px-6 sm:px-12 py-4 flex justify-between items-center glass-header-mask">
+                        <header className={`sticky top-0 z-50 px-6 sm:px-12 py-4 flex justify-between items-center glass-header-mask transition-colors duration-500 ${isDark ? 'bg-slate-900/80 backdrop-blur-xl border-b border-white/5' : 'glass-calm'
+                            }`}>
                             <Link to="/" className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl glass-calm flex items-center justify-center p-2 bg-white/40">
+                                <div className={`w-10 h-10 rounded-xl flex items-center justify-center p-2 ${isDark ? 'bg-white/10' : 'glass-calm bg-white/40'
+                                    }`}>
                                     <img src="/logo.png" alt="Sattva" className="w-full h-full object-contain" />
                                 </div>
-                                <span className="text-xl font-bold text-slate-700 tracking-tight flex flex-col">
-                                    <span className="leading-none text-emerald-600">SATTVA</span>
-                                    <span className="text-[10px] uppercase tracking-widest text-slate-500 font-black">Circle</span>
+                                <span className={`text-xl font-bold tracking-tight flex flex-col ${isDark ? 'text-white' : 'text-slate-700'
+                                    }`}>
+                                    <span className="leading-none text-emerald-500">SATTVA</span>
+                                    <span className={`text-[10px] uppercase tracking-widest font-black ${isDark ? 'text-gray-500' : 'text-slate-500'
+                                        }`}>Circle</span>
                                 </span>
                             </Link>
 
-                            <div className="flex items-center gap-6">
-                                <div className="hidden md:flex gap-8 text-[11px] uppercase tracking-[0.2em] font-black text-slate-500">
-                                    <a href="#setup" className="hover:text-emerald-600 transition-colors">Setup</a>
-                                    <a href="#framework" className="hover:text-emerald-600 transition-colors">Ritual</a>
+                            <div className="flex items-center gap-4 sm:gap-6">
+                                {/* Theme toggle */}
+                                <button
+                                    onClick={toggleTheme}
+                                    className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 ${isDark ? 'bg-white/10 text-amber-400 hover:bg-white/20' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                                        }`}
+                                    aria-label="Toggle theme"
+                                    title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                                >
+                                    <span className="material-icons text-xl">
+                                        {isDark ? 'light_mode' : 'dark_mode'}
+                                    </span>
+                                </button>
+
+                                <div className={`hidden md:flex gap-8 text-[11px] uppercase tracking-[0.2em] font-black ${isDark ? 'text-gray-500' : 'text-slate-500'
+                                    }`}>
+                                    <a href="#setup" className="hover:text-emerald-500 transition-colors">Setup</a>
+                                    <a href="#framework" className="hover:text-emerald-500 transition-colors">Ritual</a>
                                 </div>
                                 <Link
                                     to="/register-hub"
-                                    className="px-6 py-2 glass-calm-pill bg-white/60 text-slate-700 font-bold text-xs uppercase tracking-widest hover:bg-white/90 transition-all shadow-sm"
+                                    className={`px-6 py-2 font-bold text-xs uppercase tracking-widest transition-all shadow-sm ${isDark
+                                        ? 'bg-emerald-600 text-white rounded-full hover:bg-emerald-500'
+                                        : 'glass-calm-pill bg-white/60 text-slate-700 hover:bg-white/90'
+                                        }`}
                                 >
                                     Start Hub
                                 </Link>
@@ -116,20 +155,24 @@ const SattvaClub: React.FC = () => {
                                 initial={{ scale: 0.9, opacity: 0 }}
                                 animate={{ scale: 1, opacity: 1 }}
                                 transition={{ duration: 0.6 }}
-                                className="w-full max-w-2xl glass-calm p-10 sm:p-20 rounded-[40px] sm:rounded-[60px] shadow-2xl relative"
+                                className={`w-full max-w-2xl p-10 sm:p-20 rounded-[40px] sm:rounded-[60px] shadow-2xl relative transition-colors duration-500 ${isDark ? 'bg-slate-900/60 backdrop-blur-xl border border-white/5' : 'glass-calm'
+                                    }`}
                             >
-                                <div className="w-20 h-20 bg-emerald-100/50 rounded-full flex items-center justify-center mb-10 mx-auto animate-breathing">
+                                <div className={`w-20 h-20 rounded-full flex items-center justify-center mb-10 mx-auto animate-breathing ${isDark ? 'bg-emerald-500/20' : 'bg-emerald-100/50'
+                                    }`}>
                                     <span className="material-icons text-emerald-500 text-4xl">psychology</span>
                                 </div>
 
-                                <h1 className="text-4xl sm:text-6xl font-black text-slate-800 mb-6 leading-tight tracking-tighter uppercase italic">
+                                <h1 className={`text-4xl sm:text-6xl font-black mb-6 leading-tight tracking-tighter uppercase italic ${isDark ? 'text-white' : 'text-slate-800'
+                                    }`}>
                                     BEYOND <br />
-                                    <span className="text-emerald-600">PRESSURE.</span>
+                                    <span className="text-emerald-500">PRESSURE.</span>
                                 </h1>
 
-                                <p className="text-base sm:text-xl text-slate-500 mb-8 sm:mb-12 leading-relaxed font-medium">
+                                <p className={`text-base sm:text-xl mb-8 sm:mb-12 leading-relaxed font-medium ${isDark ? 'text-gray-400' : 'text-slate-500'
+                                    }`}>
                                     Take a deep breath. A weightless space for <br className="hidden md:block" />
-                                    <span className="text-emerald-600 font-bold">inner presence</span>. Built for the future.
+                                    <span className="text-emerald-500 font-bold">inner presence</span>. Built for the future.
                                 </p>
 
                                 <div className="flex flex-col sm:flex-row gap-6 justify-center">
@@ -137,13 +180,17 @@ const SattvaClub: React.FC = () => {
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.98 }}
                                         onClick={() => setView('chat')}
-                                        className="px-10 py-5 glass-calm-pill btn-chat-vibrant transition-all flex items-center justify-center gap-3 group relative z-10"
+                                        className={`px-10 py-5 transition-all flex items-center justify-center gap-3 group relative z-10 rounded-full font-bold ${isDark
+                                            ? 'bg-emerald-600 text-white hover:bg-emerald-500 shadow-lg shadow-emerald-500/25'
+                                            : 'glass-calm-pill btn-chat-vibrant'
+                                            }`}
                                     >
                                         Start Chatting
                                         <span className="material-icons transition-transform group-hover:translate-x-1">arrow_forward</span>
                                     </motion.button>
 
-                                    <div className="flex items-center gap-4 p-4 glass-calm rounded-3xl bg-white/20">
+                                    <div className={`flex items-center gap-4 p-4 rounded-3xl ${isDark ? 'bg-white/5 border border-white/10' : 'glass-calm bg-white/20'
+                                        }`}>
                                         <div className="flex -space-x-3">
                                             {[1, 2, 3].map(i => (
                                                 <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
@@ -151,7 +198,8 @@ const SattvaClub: React.FC = () => {
                                                 </div>
                                             ))}
                                         </div>
-                                        <span className="text-[10px] uppercase tracking-widest text-slate-500 font-black">Joining the movement</span>
+                                        <span className={`text-[10px] uppercase tracking-widest font-black ${isDark ? 'text-gray-500' : 'text-slate-500'
+                                            }`}>Joining the movement</span>
                                     </div>
                                 </div>
 
@@ -190,18 +238,20 @@ const SattvaClub: React.FC = () => {
                                             <div className="w-10 h-[1px] bg-emerald-500" />
                                             <span className="text-emerald-500 font-black tracking-[0.4em] uppercase text-[10px]">Phase 01</span>
                                         </div>
-                                        <h2 className="text-5xl sm:text-7xl font-black text-slate-800 mb-8 tracking-tighter uppercase italic">THE <br /><span className="text-slate-400">SETUP.</span></h2>
-                                        <p className="text-slate-500 text-xl leading-relaxed mb-12 font-medium">
+                                        <h2 className={`text-5xl sm:text-7xl font-black mb-8 tracking-tighter uppercase italic ${isDark ? 'text-white' : 'text-slate-800'}`}>THE <br /><span className={isDark ? 'text-gray-600' : 'text-slate-400'}>SETUP.</span></h2>
+                                        <p className={`text-xl leading-relaxed mb-12 font-medium ${isDark ? 'text-gray-400' : 'text-slate-500'}`}>
                                             No complex tiers. No academic pressure. <br /> Just zero-cost, high-impact student energy.
                                         </p>
 
                                         <div className="grid gap-4">
                                             {registrationChecklist.map((item, idx) => (
-                                                <div key={idx} className="flex items-center gap-6 p-6 glass-calm rounded-[2rem] hover:bg-white/40 transition-all group">
-                                                    <div className="w-10 h-10 rounded-xl bg-white/50 flex items-center justify-center text-emerald-500 shadow-sm group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                                                <div key={idx} className={`flex items-center gap-6 p-6 rounded-[2rem] transition-all group ${isDark ? 'bg-white/5 hover:bg-white/10 border border-white/5' : 'glass-calm hover:bg-white/40'
+                                                    }`}>
+                                                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-emerald-500 shadow-sm group-hover:bg-emerald-500 group-hover:text-white transition-all ${isDark ? 'bg-white/10' : 'bg-white/50'
+                                                        }`}>
                                                         <span className="material-icons text-xl">verified_user</span>
                                                     </div>
-                                                    <span className="text-slate-600 font-bold text-xs uppercase tracking-widest">{item}</span>
+                                                    <span className={`font-bold text-xs uppercase tracking-widest ${isDark ? 'text-gray-300' : 'text-slate-600'}`}>{item}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -212,22 +262,24 @@ const SattvaClub: React.FC = () => {
                                         whileInView={{ opacity: 1, y: 0, scale: 1 }}
                                         viewport={{ once: true, margin: "-100px" }}
                                         transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                                        className="glass-calm p-10 sm:p-16 rounded-[3rem] sm:rounded-[4rem] shadow-xl relative overflow-hidden"
+                                        className={`p-10 sm:p-16 rounded-[3rem] sm:rounded-[4rem] shadow-xl relative overflow-hidden transition-colors duration-500 ${isDark ? 'bg-slate-900/60 backdrop-blur-xl border border-white/5' : 'glass-calm'
+                                            }`}
                                     >
                                         <div className="absolute top-0 right-0 p-8 opacity-[0.05]">
-                                            <span className="material-icons text-9xl text-slate-900 rotate-12">architecture</span>
+                                            <span className={`material-icons text-9xl rotate-12 ${isDark ? 'text-white' : 'text-slate-900'}`}>architecture</span>
                                         </div>
-                                        <h3 className="text-2xl font-black mb-12 tracking-tight text-slate-800 uppercase italic">Core Structure</h3>
+                                        <h3 className={`text-2xl font-black mb-12 tracking-tight uppercase italic ${isDark ? 'text-white' : 'text-slate-800'}`}>Core Structure</h3>
                                         <div className="space-y-10">
                                             {clubStructure.map((role, idx) => (
                                                 <div key={idx} className="relative pl-6 border-l-2 border-emerald-500/20 hover:border-emerald-500 transition-colors">
                                                     <div className="flex flex-col sm:flex-row justify-between sm:items-center mb-3 gap-2">
-                                                        <h4 className="text-lg font-black text-slate-800 uppercase tracking-tight">{role.role}</h4>
-                                                        <span className="w-fit text-[8px] font-black text-slate-400 uppercase tracking-widest border border-slate-200 px-3 py-1 rounded-full bg-white/50">
+                                                        <h4 className={`text-lg font-black uppercase tracking-tight ${isDark ? 'text-white' : 'text-slate-800'}`}>{role.role}</h4>
+                                                        <span className={`w-fit text-[8px] font-black uppercase tracking-widest border px-3 py-1 rounded-full ${isDark ? 'text-gray-400 border-gray-700 bg-white/5' : 'text-slate-400 border-slate-200 bg-white/50'
+                                                            }`}>
                                                             {role.selection}
                                                         </span>
                                                     </div>
-                                                    <p className="text-sm text-slate-500 leading-relaxed font-medium">{role.responsibility}</p>
+                                                    <p className={`text-sm leading-relaxed font-medium ${isDark ? 'text-gray-400' : 'text-slate-500'}`}>{role.responsibility}</p>
                                                 </div>
                                             ))}
                                         </div>
@@ -237,7 +289,7 @@ const SattvaClub: React.FC = () => {
                         </section>
 
                         {/* Phase 02: THE RITUAL */}
-                        <section id="framework" className="py-32 px-6 bg-slate-50/20">
+                        <section id="framework" className={`py-32 px-6 ${isDark ? 'bg-slate-900/30' : 'bg-slate-50/20'}`}>
                             <div className="max-w-[90rem] mx-auto">
                                 <motion.div
                                     initial={{ opacity: 0, y: 30 }}
@@ -246,10 +298,10 @@ const SattvaClub: React.FC = () => {
                                     className="text-center mb-24"
                                 >
                                     <span className="text-emerald-500 font-black tracking-[0.5em] uppercase text-[10px] mb-4 block">Phase 02</span>
-                                    <h2 className="text-6xl sm:text-8xl font-black text-slate-800 tracking-tighter uppercase italic leading-none">
+                                    <h2 className={`text-6xl sm:text-8xl font-black tracking-tighter uppercase italic leading-none ${isDark ? 'text-white' : 'text-slate-800'}`}>
                                         THE <span className="text-emerald-500">RITUAL.</span>
                                     </h2>
-                                    <p className="mt-8 text-slate-400 text-lg sm:text-xl font-bold uppercase tracking-[0.2em] max-w-2xl mx-auto">
+                                    <p className={`mt-8 text-lg sm:text-xl font-bold uppercase tracking-[0.2em] max-w-2xl mx-auto ${isDark ? 'text-gray-500' : 'text-slate-400'}`}>
                                         Precision engineered for absolute decompression.
                                     </p>
                                 </motion.div>
@@ -262,32 +314,36 @@ const SattvaClub: React.FC = () => {
                                             whileInView={{ opacity: 1, y: 0 }}
                                             viewport={{ once: true }}
                                             transition={{ delay: idx * 0.1 }}
-                                            className="p-10 aspect-square flex flex-col justify-end glass-calm group rounded-[3rem] sm:rounded-[4rem] hover:bg-emerald-50/30 transition-all border border-white/50"
+                                            className={`p-10 aspect-square flex flex-col justify-end group rounded-[3rem] sm:rounded-[4rem] transition-all border ${isDark
+                                                    ? 'bg-white/5 border-white/5 hover:bg-emerald-500/10'
+                                                    : 'glass-calm border-white/50 hover:bg-emerald-50/30'
+                                                }`}
                                         >
                                             <div className="mb-6">
-                                                <span className="text-emerald-600 font-black text-2xl tracking-tighter">{session.time}</span>
+                                                <span className="text-emerald-500 font-black text-2xl tracking-tighter">{session.time}</span>
                                             </div>
-                                            <h3 className="text-2xl font-black mb-4 text-slate-800 uppercase tracking-tighter leading-none group-hover:-translate-y-1 transition-transform">{session.segment}</h3>
-                                            <p className="text-slate-500 text-xs leading-relaxed font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500">{session.detail}</p>
+                                            <h3 className={`text-2xl font-black mb-4 uppercase tracking-tighter leading-none group-hover:-translate-y-1 transition-transform ${isDark ? 'text-white' : 'text-slate-800'}`}>{session.segment}</h3>
+                                            <p className={`text-xs leading-relaxed font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${isDark ? 'text-gray-400' : 'text-slate-500'}`}>{session.detail}</p>
                                         </motion.div>
                                     ))}
                                 </div>
 
                                 {/* Ground Protocol */}
-                                <div className="max-w-5xl mx-auto glass-calm rounded-[4rem] p-12 sm:p-24 shadow-2xl relative overflow-hidden backdrop-blur-3xl border border-white/40">
+                                <div className={`max-w-5xl mx-auto rounded-[4rem] p-12 sm:p-24 shadow-2xl relative overflow-hidden backdrop-blur-3xl border transition-colors duration-500 ${isDark ? 'bg-slate-900/40 border-white/5' : 'glass-calm border-white/40'
+                                    }`}>
                                     <div className="grid md:grid-cols-2 gap-16 items-center">
                                         <div>
                                             <div className="flex items-center gap-6 mb-12">
                                                 <div className="w-14 h-14 rounded-2xl bg-emerald-500 flex items-center justify-center text-white shadow-lg">
                                                     <span className="material-icons text-3xl">verified_user</span>
                                                 </div>
-                                                <h3 className="text-3xl font-black text-slate-800 tracking-tight uppercase italic">The Ground Protocol</h3>
+                                                <h3 className={`text-3xl font-black tracking-tight uppercase italic ${isDark ? 'text-white' : 'text-slate-800'}`}>The Ground Protocol</h3>
                                             </div>
                                             <div className="space-y-6">
                                                 {groundRules.map((rule, idx) => (
                                                     <div key={idx} className="flex gap-6 group">
-                                                        <span className="text-2xl font-black text-emerald-100 group-hover:text-emerald-500 transition-colors italic">0{idx + 1}</span>
-                                                        <span className="text-lg text-slate-600 font-black uppercase tracking-tight group-hover:text-slate-900 transition-colors">{rule}</span>
+                                                        <span className={`text-2xl font-black italic transition-colors ${isDark ? 'text-gray-700 group-hover:text-emerald-500' : 'text-emerald-100 group-hover:text-emerald-500'}`}>0{idx + 1}</span>
+                                                        <span className={`text-lg font-black uppercase tracking-tight transition-colors ${isDark ? 'text-gray-300 group-hover:text-white' : 'text-slate-600 group-hover:text-slate-900'}`}>{rule}</span>
                                                     </div>
                                                 ))}
                                             </div>
@@ -318,24 +374,25 @@ const SattvaClub: React.FC = () => {
                         </section>
 
                         {/* Footer */}
-                        <footer className="py-24 px-6 border-t border-slate-200 relative overflow-hidden">
+                        <footer className={`py-24 px-6 border-t relative overflow-hidden ${isDark ? 'border-gray-800' : 'border-slate-200'}`}>
                             <div className="max-w-[90rem] mx-auto relative z-10">
                                 <div className="flex flex-col md:flex-row justify-between items-start gap-20">
                                     <div className="max-w-xl">
                                         <div className="flex items-center gap-4 mb-12">
-                                            <div className="w-10 h-10 rounded-xl glass-calm flex items-center justify-center p-2 bg-white">
+                                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center p-2 ${isDark ? 'bg-white/10' : 'glass-calm bg-white'}`}>
                                                 <img src="/logo.png" className="w-full h-full object-contain" alt="logo" />
                                             </div>
-                                            <div className="text-2xl font-black text-slate-800 tracking-tighter uppercase italic">Sattva <span className="text-emerald-500">Hub.</span></div>
+                                            <div className={`text-2xl font-black tracking-tighter uppercase italic ${isDark ? 'text-white' : 'text-slate-800'}`}>Sattva <span className="text-emerald-500">Hub.</span></div>
                                         </div>
-                                        <p className="text-slate-500 text-3xl leading-snug mb-16 font-medium tracking-tight">
+                                        <p className={`text-3xl leading-snug mb-16 font-medium tracking-tight ${isDark ? 'text-gray-500' : 'text-slate-500'}`}>
                                             We are not just a club. We are a <br />
-                                            <span className="text-slate-900 italic">manifesto for mental freedom.</span>
+                                            <span className={isDark ? 'text-white italic' : 'text-slate-900 italic'}>manifesto for mental freedom.</span>
                                         </p>
                                         <div className="flex gap-12">
                                             <div>
-                                                <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.4em] mb-4">Connect</h4>
-                                                <a href="mailto:contact@smha.co.in" className="text-lg font-black text-slate-700 hover:text-emerald-600 border-b border-slate-200 pb-1">contact@smha.co.in</a>
+                                                <h4 className={`text-[10px] font-black uppercase tracking-[0.4em] mb-4 ${isDark ? 'text-gray-600' : 'text-slate-400'}`}>Connect</h4>
+                                                <a href="mailto:contact@smha.co.in" className={`text-lg font-black border-b pb-1 hover:text-emerald-500 transition-colors ${isDark ? 'text-gray-300 border-gray-700' : 'text-slate-700 border-slate-200'
+                                                    }`}>contact@smha.co.in</a>
                                             </div>
                                         </div>
                                     </div>
@@ -367,12 +424,14 @@ const SattvaClub: React.FC = () => {
 
                         {/* Navigation Pill Dock */}
                         <div className="fixed bottom-10 left-1/2 -translate-x-1/2 z-[200] scale-90 sm:scale-100">
-                            <div className="glass-calm-pill px-8 py-4 flex items-center gap-10 shadow-2xl border border-white/60">
+                            <div className={`px-8 py-4 flex items-center gap-10 shadow-2xl border rounded-full ${isDark ? 'bg-slate-900/90 backdrop-blur-xl border-white/10' : 'glass-calm-pill border-white/60'
+                                }`}>
                                 {navPillItems.map((item, idx) => (
                                     <button
                                         key={idx}
                                         onClick={item.action}
-                                        className="flex flex-col items-center gap-1.5 transition-all text-slate-400 hover:text-emerald-600 group"
+                                        className={`flex flex-col items-center gap-1.5 transition-all hover:text-emerald-500 group ${isDark ? 'text-gray-500' : 'text-slate-400'
+                                            }`}
                                     >
                                         <span className="material-icons text-2xl group-hover:scale-110 transition-transform">{item.icon}</span>
                                         <span className="text-[9px] uppercase tracking-[0.3em] font-black leading-none">{item.label}</span>
