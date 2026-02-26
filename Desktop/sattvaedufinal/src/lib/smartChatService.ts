@@ -324,12 +324,73 @@ const KNOWLEDGE_BASE = {
     }
 };
 
-// Default response when no pattern matches
-const DEFAULT_RESPONSES = {
-    en: "I appreciate you reaching out! 💚 Here's what I can help you with:\n\n• 🧠 **Mental health support** — anxiety, stress, sleep, focus, anger, relationships\n• 📚 **Study tips** — exam stress, concentration, academic pressure\n• 📋 **Our assessment** — how it works, privacy\n• 👥 **About Sattva** — our mission, team\n• 🧘 **Mindfulness** — meditation, breathing exercises\n• 💪 **Motivation** — inspiring quotes and encouragement\n• 🆘 **Crisis resources** — helpline numbers\n\nWhat would you like to know more about? I'm here to listen. 🌿",
-    hi: "मैं मानसिक स्वास्थ्य, परीक्षा तनाव, रिश्ते, और सत्त्व के बारे में मदद कर सकता हूं। क्या जानना चाहेंगे? 💚",
-    kn: "ನಾನು ಮಾನಸಿಕ ಆರೋಗ್ಯ, ಪರೀಕ್ಷೆ ಒತ್ತಡ, ಸಂಬಂಧಗಳು, ಮತ್ತು ಸತ್ವದ ಬಗ್ಗೆ ಸಹಾಯ ಮಾಡಬಲ್ಲೆ. ಏನು ತಿಳಿಯಬೇಕು? 💚"
+// ── Response Variations (multiple responses per topic for variety) ──────────
+// Maps topic name → array of alternative English responses
+const RESPONSE_VARIATIONS: Record<string, string[]> = {
+    greetings: [
+        "Hello! 👋 I'm Sattva AI, your mental wellness companion. How can I help you today?\n\n• Mental health support\n• Our assessment\n• About Sattva\n• Coping strategies\n\n💚 Remember, you're not alone!",
+        "Hey there! 🌿 Welcome to Sattva AI. I'm here to listen and support you. What's on your mind today?\n\nYou can ask me about anxiety, stress, our assessment, or just chat! 💚",
+        "Hi! 😊 Great to see you here. I'm Sattva AI — your safe space to talk about mental health.\n\nFeel free to ask me anything. No judgment, just support! 🌱"
+    ],
+    sattva: [
+        "**Sattva** (meaning 'balance' in Sanskrit) is a student-led mental health initiative for Indian students! 🌿\n\n**Our Mission:**\n• Break the stigma around mental health\n• Provide early identification through assessments\n• Empower students with knowledge\n\n**Our Tagline:** \"We Care Your Cure\"\n\nWe offer a free, confidential 15-question assessment. Would you like to try it? 🌟",
+        "Great question! **Sattva** means 'balance' in Sanskrit. 🌿\n\nWe're a student-built platform that provides:\n• 📋 Free mental health assessments\n• 🌍 Support in English, Hindi & Kannada\n• 🔒 100% confidential & private\n• 📚 Evidence-based resources\n\nFounded by Sumanth Emmanuel and a passionate team of students who believe every student deserves mental health support. 💚"
+    ],
+    anxiety: [
+        "Anxiety can feel overwhelming, but you're not alone. Here's what might help right now:\n\n🌬️ **Deep breathing:** In for 4, hold for 4, out for 4\n🧊 **Grounding:** Name 5 things you see, 4 you touch, 3 you hear\n🚶 **Movement:** A short walk helps\n\nAnxiety is common — this feeling will pass. 💚\n\n✨ *\"Courage is not the absence of fear, but the triumph over it.\"*",
+        "I hear you — anxiety is tough. Let's try something together right now:\n\n1. Place your feet flat on the floor\n2. Take 3 slow, deep breaths\n3. Notice 3 things you can see around you\n\nThis simple grounding technique can help calm your nervous system. 🌿\n\nWould you like to take our assessment to understand your anxiety patterns better? 💚",
+        "Feeling anxious is completely valid. Many students experience this. Here are quick tips:\n\n• 🎵 Listen to calming music for 5 min\n• 📝 Write down what's worrying you\n• 🧘 Try progressive muscle relaxation\n• 🗣️ Talk to someone you trust\n\nRemember: you've gotten through difficult moments before, and you can do it again! 💪"
+    ],
+    stress: [
+        "Stress is so common for students — you're definitely not alone! 💚\n\n**Quick stress-busters:**\n• 📝 Focus on one thing at a time\n• ⏰ Take short breaks\n• 🎵 Listen to music for 5 min\n• 💤 Prioritize sleep\n\n✨ *\"You don't have to see the whole staircase, just take the first step.\"* - MLK Jr.",
+        "I understand — being stressed can feel exhausting. Here's what might help:\n\n• 🚶 Step outside for fresh air\n• 🧘 Try box breathing (in 4, hold 4, out 4, hold 4)\n• 📱 Put your phone on silent for 30 min\n• 🍵 Make yourself a warm drink\n\nProgress, not perfection. You're doing better than you think! 🌱",
+        "Feeling overwhelmed? That's okay — let's break it down:\n\n1. Write down everything stressing you\n2. Circle what you CAN control\n3. Pick just ONE small thing to do right now\n\nSmall steps add up! And remember — it's okay to ask for help. 💚"
+    ],
+    sad: [
+        "Thank you for sharing. Feeling sad takes courage to express. 💚\n\n• 🌱 Be kind to yourself\n• ☀️ Get some sunlight if possible\n• 🤝 Reach out to someone you trust\n• 📝 Try journaling your thoughts\n\n✨ *\"Even the darkest night will end and the sun will rise.\"* - Victor Hugo",
+        "I'm sorry you're feeling this way. Your feelings are completely valid. 💚\n\n**Things that might help:**\n• 🎵 Listen to a song that makes you feel good\n• 🚶 Go for a short walk\n• 🍵 Make yourself something warm to drink\n• 📞 Call a friend, even for 5 minutes\n\nYou matter more than you know. 🌿",
+        "Sadness is a natural emotion — it means you care deeply. Here are some gentle suggestions:\n\n• 😊 Watch something that makes you smile\n• 🐾 Spend time with a pet if you can\n• 🙏 Write 3 things you're grateful for\n• 💤 Rest — sometimes your mind needs a break\n\nIf this feeling persists, consider talking to a counselor. You deserve support. 💚"
+    ],
+    motivation: [
+        "Here's some inspiration! 🌟\n\n✨ *\"You are braver than you believe, stronger than you seem, and smarter than you think.\"* - A.A. Milne\n\n💪 *\"The only way out is through. You've got this!\"*\n\n🌈 *\"After every storm comes a rainbow. Keep going.\"*\n\nYou are worthy. You are capable. You matter. 💚",
+        "Need a boost? Here you go! 🔥\n\n🌱 *\"Every expert was once a beginner.\"*\n\n💫 *\"You don't have to be perfect to be amazing.\"*\n\n🦋 *\"What lies behind us and what lies before us are tiny matters compared to what lies within us.\"* - Emerson\n\nKeep going — your future self will thank you! 💚",
+        "You asked for motivation — here it is! ⚡\n\n🌟 *\"It does not matter how slowly you go as long as you do not stop.\"* - Confucius\n\n🔥 *\"Your potential is endless. Don't let today's struggles stop tomorrow's success.\"*\n\n🌈 *\"The best time to plant a tree was 20 years ago. The second best time is now.\"*\n\nBelieve in yourself — I believe in you! 💚"
+    ],
+    sleep: [
+        "Sleep troubles affect so many students. Here are tips:\n\n• 📱 No screens 1 hour before bed\n• ☕ No caffeine after 2 PM\n• 🛏️ Consistent sleep schedule\n• 🧘 Try breathing exercises\n\n✨ *\"Rest when you're weary. Refresh and renew yourself.\"* 💚",
+        "Having trouble sleeping? Try this tonight:\n\n1. 🌡️ Keep your room cool and dark\n2. 🛀 Take a warm shower before bed\n3. 📖 Read something calming (not your phone!)\n4. 🌬️ Try the 4-7-8 breathing: inhale 4s, hold 7s, exhale 8s\n\nIf this persists for 2+ weeks, consider seeing a doctor. 💚"
+    ],
+    exams: [
+        "Exam stress is so common! 📚 Here are smart study strategies:\n\n• ⏱️ Pomodoro: 25 min study, 5 min break\n• 💤 Sleep well — your brain processes info while sleeping\n• 🍎 Eat healthy, stay hydrated\n• 🚫 Don't cram — spaced repetition works better\n\nYour worth is NOT defined by your marks! 💚",
+        "Exams can feel overwhelming, but you've got this! 💪\n\n**Quick tips:**\n• 📅 Break material into small daily chunks\n• 🏃 Exercise boosts memory and focus\n• 📝 Teach concepts to an imaginary student (it works!)\n• 🎵 Try lo-fi music while studying\n\n✨ *\"Success is not final, failure is not fatal.\"* - Churchill 💚"
+    ],
+    howAreYou: [
+        "I'm doing great, thanks for asking! 💚 More importantly — how are YOU feeling today?\n\nI'm here to listen, whether you want to talk about:\n• 🧠 How you're feeling\n• 📚 Academic stress\n• 💚 Mental health tips\n\nWhat's on your mind?",
+        "I'm always ready to help! 😊 But the real question is — how are you doing?\n\nTell me what's going on, and I'll do my best to support you. No topic is too small or too big. 💚"
+    ],
+    assessment: [
+        "**Our Mental Health Assessment** 📋\n\n• **15 questions** covering emotional wellbeing, anxiety, sleep & more\n• Takes **10-15 minutes**\n• **100% confidential** — data stays on your device\n• Available in **English, Hindi, and Kannada**\n\n⚠️ This is for self-awareness, not a medical diagnosis.\n\nReady? Click 'Start Assessment' on our homepage! 🚀",
+        "Our assessment is designed specifically for Indian students! 📋\n\n**How it works:**\n1. Answer 15 simple questions honestly\n2. Takes only 10-15 minutes\n3. Get personalized insights & recommendations\n4. Completely private — nothing is shared\n\nIt's a great first step toward understanding yourself better. 💚"
+    ],
+    relationships: [
+        "Relationships bring joy but also challenges. It's normal to feel confused sometimes. 💚\n\n• 🗣️ Communicate openly\n• 👂 Listen actively\n• 🤝 Set healthy boundaries\n• 💚 Love yourself first\n\n✨ *\"The most important relationship is the one you have with yourself.\"*",
+        "Relationship struggles are tough. Here's what might help:\n\n• 📝 Write down how you feel before having a conversation\n• 🕐 Give yourself time to process emotions\n• 🤝 Focus on what you can control\n• 🗣️ Use \"I feel\" statements instead of blaming\n\nYou deserve healthy, supportive relationships. 💚"
+    ]
 };
+
+// Default responses when no pattern matches (array for variety)
+const DEFAULT_RESPONSES_EN = [
+    "I appreciate you reaching out! 💚 Here's what I can help with:\n\n• 🧠 **Mental health** — anxiety, stress, sleep, anger\n• 📚 **Study tips** — exam stress, focus\n• 📋 **Assessment** — our 15-question check\n• 🧘 **Mindfulness** — breathing, meditation\n• 💪 **Motivation** — quotes & encouragement\n\nWhat would you like to know? 🌿",
+    "I'd love to help! 💚 Try asking me about:\n\n• How to deal with **anxiety or stress**\n• **Study tips** and exam strategies\n• Our free **mental health assessment**\n• **Breathing exercises** and mindfulness\n• About **Sattva** and our team\n\nJust type what's on your mind! 🌿",
+    "I'm not sure I understood that, but I'm here for you! 💚\n\nHere are some things I can help with:\n• Tell me how you're **feeling** (anxious, stressed, sad)\n• Ask about our **assessment** or **Sattva**\n• Request **motivation** or **coping tips**\n• Say **help** for crisis resources\n\nTry rephrasing your question! 🌿"
+];
+const DEFAULT_RESPONSES_HI = "मैं मानसिक स्वास्थ्य, परीक्षा तनाव, रिश्ते, और सत्त्व के बारे में मदद कर सकता हूं। क्या जानना चाहेंगे? 💚";
+const DEFAULT_RESPONSES_KN = "ನಾನು ಮಾನಸಿಕ ಆರೋಗ್ಯ, ಪರೀಕ್ಷೆ ಒತ್ತಡ, ಸಂಬಂಧಗಳು, ಮತ್ತು ಸತ್ವದ ಬಗ್ಗೆ ಸಹಾಯ ಮಾಡಬಲ್ಲೆ. ಏನು ತಿಳಿಯಬೇಕು? 💚";
+
+/** Pick a random item from an array */
+function pickRandom<T>(arr: T[]): T {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
 
 /**
  * Find the best matching response for a user message using fuzzy matching.
@@ -368,29 +429,23 @@ export interface ChatResponse {
 }
 
 /**
- * Get a response from the smart chatbot (with fuzzy matching)
+ * Get a response from the smart chatbot (with fuzzy matching + varied responses)
+ * 100% browser-based — no API keys needed.
  */
 export async function getSmartResponse(userMessage: string): Promise<ChatResponse> {
-    // Step 1: Check for crisis keywords first (before any preprocessing)
+    // Step 1: Check for crisis keywords first
     if (containsCrisisKeyword(userMessage)) {
         const lang = detectLanguage(userMessage);
-        return {
-            content: CRISIS_RESPONSE[lang],
-            isCrisis: true
-        };
+        return { content: CRISIS_RESPONSE[lang], isCrisis: true };
     }
 
     // Step 2: Preprocess and correct spelling
     const correctedMessage = preprocessMessage(userMessage);
-    console.log(`[SmartChat] Original: "${userMessage}" → Corrected: "${correctedMessage}"`);
 
-    // Also check crisis keywords on corrected message
+    // Also check crisis on corrected message
     if (containsCrisisKeyword(correctedMessage)) {
         const lang = detectLanguage(userMessage);
-        return {
-            content: CRISIS_RESPONSE[lang],
-            isCrisis: true
-        };
+        return { content: CRISIS_RESPONSE[lang], isCrisis: true };
     }
 
     // Step 3: Detect language
@@ -399,20 +454,25 @@ export async function getSmartResponse(userMessage: string): Promise<ChatRespons
     // Step 4: Find matching topic using BOTH original and corrected messages
     const matchOriginal = findBestMatch(userMessage);
     const matchCorrected = findBestMatch(correctedMessage);
-
-    // Use whichever match has a better score (corrected usually wins)
     const match = matchCorrected || matchOriginal;
 
     if (match) {
-        return {
-            content: match.responses[lang] || match.responses.en,
-            isCrisis: false
-        };
+        let content: string;
+        if (lang === 'en' && RESPONSE_VARIATIONS[match.topic]) {
+            // Pick a random variation for English
+            content = pickRandom(RESPONSE_VARIATIONS[match.topic]);
+        } else {
+            // Use the base response for Hindi/Kannada or topics without variations
+            content = match.responses[lang] || match.responses.en;
+        }
+        return { content, isCrisis: false };
     }
 
-    // Return default response
-    return {
-        content: DEFAULT_RESPONSES[lang] || DEFAULT_RESPONSES.en,
-        isCrisis: false
-    };
+    // Default response (random variation)
+    let defaultContent: string;
+    if (lang === 'hi') defaultContent = DEFAULT_RESPONSES_HI;
+    else if (lang === 'kn') defaultContent = DEFAULT_RESPONSES_KN;
+    else defaultContent = pickRandom(DEFAULT_RESPONSES_EN);
+
+    return { content: defaultContent, isCrisis: false };
 }

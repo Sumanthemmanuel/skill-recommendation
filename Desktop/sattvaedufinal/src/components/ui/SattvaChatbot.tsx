@@ -1,15 +1,15 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { getAIResponse, type Message } from '../../lib/aiChatService';
 import { getSmartResponse } from '../../lib/smartChatService';
 import { WELCOME_MESSAGES, QUICK_REPLIES, type ChatMessage } from '../../lib/chatbotConfig';
 
 /**
  * SattvaChatbot
  * 
- * A floating AI chatbot widget powered by Google Gemini.
+ * A floating AI chatbot widget powered by smart rule-based responses.
  * Provides mental health support and Sattva information.
- * Understands context and handles spelling mistakes.
+ * Understands context, handles spelling mistakes, and gives varied responses.
+ * 100% browser-based — no API keys needed.
  */
 const SattvaChatbot = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -61,28 +61,8 @@ const SattvaChatbot = () => {
         setIsLoading(true);
 
         try {
-            // Build message history for context
-            const messageHistory: Message[] = messages.map(m => ({
-                role: m.role,
-                content: m.content
-            }));
-
-            // Get response from AI with 8-second timeout
-            // If API is slow/unavailable, fall back to smart rule-based responses
-            const timeoutPromise = new Promise<never>((_, reject) =>
-                setTimeout(() => reject(new Error('API_TIMEOUT')), 8000)
-            );
-
-            let response;
-            try {
-                response = await Promise.race([
-                    getAIResponse(messageHistory, userMessage),
-                    timeoutPromise
-                ]);
-            } catch (timeoutError) {
-                console.log('API timed out, using smart fallback');
-                response = await getSmartResponse(userMessage);
-            }
+            // Get response from smart service (100% browser-based, no API)
+            const response = await getSmartResponse(userMessage);
 
             // Add assistant response
             const assistantMessage: ChatMessage = {
