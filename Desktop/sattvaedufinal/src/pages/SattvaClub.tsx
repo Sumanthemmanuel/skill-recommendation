@@ -1,0 +1,433 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import {
+    clubStructure,
+    registrationChecklist,
+    sessionStructure,
+    groundRules
+} from '../data/sattvaClubData';
+import { db } from '../lib/firebase';
+import { doc, getDoc } from 'firebase/firestore';
+import { type RegistrationDraft } from '../lib/registrationService';
+import SattvaClubChat from '../components/ui/SattvaClubChat';
+
+const SattvaClub: React.FC = () => {
+    const [view, setView] = useState<'home' | 'chat'>('home');
+    const [membership, setMembership] = useState<RegistrationDraft | null>(null);
+    const [loading, setLoading] = useState(false);
+    const containerRef = useRef<HTMLDivElement>(null);
+
+    // Scroll-linked animations for the "soo good" experience
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ["start start", "end end"]
+    });
+
+    // Hero Shrink & Fade
+    const heroScale = useTransform(scrollYProgress, [0, 0.15], [1, 0.85]);
+    const heroOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
+    const heroY = useTransform(scrollYProgress, [0, 0.15], [0, -100]);
+
+    // Background mesh shift logic
+    const meshHue = useTransform(scrollYProgress, [0, 1], [0, 30]);
+    const meshSaturate = useTransform(scrollYProgress, [0, 0.5, 1], [100, 150, 100]);
+
+    useEffect(() => {
+        const checkStatus = async () => {
+            const lastRegId = localStorage.getItem('last_registration_id');
+            if (lastRegId && db) {
+                setLoading(true);
+                try {
+                    const docRef = doc(db, 'club_registrations', lastRegId);
+                    const docSnap = await getDoc(docRef);
+                    if (docSnap.exists()) {
+                        setMembership(docSnap.data() as RegistrationDraft);
+                    }
+                } catch (err) {
+                    console.error("Error fetching membership status", err);
+                } finally {
+                    setLoading(false);
+                }
+            }
+        };
+        checkStatus();
+    }, []);
+
+    const navPillItems = [
+        { label: 'Chat', icon: 'chat_bubble_outline', action: () => setView('chat') },
+        { label: 'Journal', icon: 'auto_stories', action: () => { } },
+        { label: 'Resources', icon: 'local_hospital', action: () => { } }
+    ];
+
+    return (
+        <div ref={containerRef} className="min-h-screen relative overflow-x-hidden bg-calm-mesh selection:bg-emerald-200 selection:text-emerald-900 sattva-club-scope">
+
+            {/* Background Aurora Effect */}
+            <motion.div
+                style={{
+                    filter: `hue-rotate(${meshHue.get()}deg) saturate(${meshSaturate.get()}%)`
+                }}
+                className="fixed inset-0 pointer-events-none"
+            >
+                <div className="absolute top-[10%] left-[10%] w-[500px] h-[500px] bg-sky-200/30 rounded-full blur-[120px] animate-pulse" />
+                <div className="absolute bottom-[20%] right-[10%] w-[600px] h-[600px] bg-purple-200/20 rounded-full blur-[140px]" />
+            </motion.div>
+
+            <AnimatePresence mode="wait">
+                {view === 'home' ? (
+                    <motion.div
+                        key="home"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="relative z-10 flex flex-col"
+                    >
+                        {/* Header/Navbar */}
+                        <header className="sticky top-0 z-50 glass-calm px-6 sm:px-12 py-4 flex justify-between items-center glass-header-mask">
+                            <Link to="/" className="flex items-center gap-3">
+                                <div className="w-10 h-10 rounded-xl glass-calm flex items-center justify-center p-2 bg-white/40">
+                                    <img src="/logo.png" alt="Sattva" className="w-full h-full object-contain" />
+                                </div>
+                                <span className="text-xl font-bold text-slate-700 tracking-tight flex flex-col">
+                                    <span className="leading-none text-emerald-600">SATTVA</span>
+                                    <span className="text-[10px] uppercase tracking-widest text-slate-500 font-black">Circle</span>
+                                </span>
+                            </Link>
+
+                            <div className="flex items-center gap-6">
+                                <div className="hidden md:flex gap-8 text-[11px] uppercase tracking-[0.2em] font-black text-slate-500">
+                                    <a href="#setup" className="hover:text-emerald-600 transition-colors">Setup</a>
+                                    <a href="#framework" className="hover:text-emerald-600 transition-colors">Ritual</a>
+                                </div>
+                                <Link
+                                    to="/register-hub"
+                                    className="px-6 py-2 glass-calm-pill bg-white/60 text-slate-700 font-bold text-xs uppercase tracking-widest hover:bg-white/90 transition-all shadow-sm"
+                                >
+                                    Start Hub
+                                </Link>
+                            </div>
+                        </header>
+
+                        {/* Hero Section */}
+                        <section className="min-h-[85vh] sm:min-h-[90vh] flex flex-col items-center justify-center px-6 py-12 sm:pt-20 text-center relative">
+                            <motion.div
+                                style={{ scale: heroScale, opacity: heroOpacity, y: heroY }}
+                                initial={{ scale: 0.9, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                                transition={{ duration: 0.6 }}
+                                className="w-full max-w-2xl glass-calm p-10 sm:p-20 rounded-[40px] sm:rounded-[60px] shadow-2xl relative"
+                            >
+                                <div className="w-20 h-20 bg-emerald-100/50 rounded-full flex items-center justify-center mb-10 mx-auto animate-breathing">
+                                    <span className="material-icons text-emerald-500 text-4xl">psychology</span>
+                                </div>
+
+                                <h1 className="text-4xl sm:text-6xl font-black text-slate-800 mb-6 leading-tight tracking-tighter uppercase italic">
+                                    BEYOND <br />
+                                    <span className="text-emerald-600">PRESSURE.</span>
+                                </h1>
+
+                                <p className="text-base sm:text-xl text-slate-500 mb-8 sm:mb-12 leading-relaxed font-medium">
+                                    Take a deep breath. A weightless space for <br className="hidden md:block" />
+                                    <span className="text-emerald-600 font-bold">inner presence</span>. Built for the future.
+                                </p>
+
+                                <div className="flex flex-col sm:flex-row gap-6 justify-center">
+                                    <motion.button
+                                        whileHover={{ scale: 1.05 }}
+                                        whileTap={{ scale: 0.98 }}
+                                        onClick={() => setView('chat')}
+                                        className="px-10 py-5 glass-calm-pill btn-chat-vibrant transition-all flex items-center justify-center gap-3 group relative z-10"
+                                    >
+                                        Start Chatting
+                                        <span className="material-icons transition-transform group-hover:translate-x-1">arrow_forward</span>
+                                    </motion.button>
+
+                                    <div className="flex items-center gap-4 p-4 glass-calm rounded-3xl bg-white/20">
+                                        <div className="flex -space-x-3">
+                                            {[1, 2, 3].map(i => (
+                                                <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+                                                    <img src={`https://i.pravatar.cc/100?u=${i + 20}`} alt="User" />
+                                                </div>
+                                            ))}
+                                        </div>
+                                        <span className="text-[10px] uppercase tracking-widest text-slate-500 font-black">Joining the movement</span>
+                                    </div>
+                                </div>
+
+                                {/* Membership Badge */}
+                                <AnimatePresence>
+                                    {membership && (
+                                        <motion.div
+                                            initial={{ opacity: 0, y: 10 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            className="mt-12 inline-flex items-center gap-4 px-6 py-3 glass-calm-pill bg-white/30"
+                                        >
+                                            <div className={`w-2 h-2 rounded-full ${membership.status === 'approved' ? 'bg-green-500 animate-pulse' : 'bg-amber-500 animate-pulse'}`} />
+                                            <div className="text-left">
+                                                <p className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 leading-none mb-1">Status</p>
+                                                <p className="text-xs font-black uppercase text-slate-700 leading-none">
+                                                    {membership.status === 'approved' ? 'Membership Granted' : 'Processing Approvals...'}
+                                                </p>
+                                            </div>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </motion.div>
+                        </section>
+
+                        {/* Phase 01: THE SETUP */}
+                        <section id="setup" className="py-32 px-6">
+                            <div className="max-w-7xl mx-auto">
+                                <div className="grid lg:grid-cols-2 gap-20 items-center">
+                                    <motion.div
+                                        initial={{ opacity: 0, x: -50 }}
+                                        whileInView={{ opacity: 1, x: 0 }}
+                                        viewport={{ once: true, margin: "-100px" }}
+                                        transition={{ duration: 0.8, ease: "easeOut" }}
+                                    >
+                                        <div className="flex items-center gap-4 mb-6">
+                                            <div className="w-10 h-[1px] bg-emerald-500" />
+                                            <span className="text-emerald-500 font-black tracking-[0.4em] uppercase text-[10px]">Phase 01</span>
+                                        </div>
+                                        <h2 className="text-5xl sm:text-7xl font-black text-slate-800 mb-8 tracking-tighter uppercase italic">THE <br /><span className="text-slate-400">SETUP.</span></h2>
+                                        <p className="text-slate-500 text-xl leading-relaxed mb-12 font-medium">
+                                            No complex tiers. No academic pressure. <br /> Just zero-cost, high-impact student energy.
+                                        </p>
+
+                                        <div className="grid gap-4">
+                                            {registrationChecklist.map((item, idx) => (
+                                                <div key={idx} className="flex items-center gap-6 p-6 glass-calm rounded-[2rem] hover:bg-white/40 transition-all group">
+                                                    <div className="w-10 h-10 rounded-xl bg-white/50 flex items-center justify-center text-emerald-500 shadow-sm group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                                                        <span className="material-icons text-xl">verified_user</span>
+                                                    </div>
+                                                    <span className="text-slate-600 font-bold text-xs uppercase tracking-widest">{item}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </motion.div>
+
+                                    <motion.div
+                                        initial={{ opacity: 0, y: 50, scale: 0.9 }}
+                                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                                        viewport={{ once: true, margin: "-100px" }}
+                                        transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+                                        className="glass-calm p-10 sm:p-16 rounded-[3rem] sm:rounded-[4rem] shadow-xl relative overflow-hidden"
+                                    >
+                                        <div className="absolute top-0 right-0 p-8 opacity-[0.05]">
+                                            <span className="material-icons text-9xl text-slate-900 rotate-12">architecture</span>
+                                        </div>
+                                        <h3 className="text-2xl font-black mb-12 tracking-tight text-slate-800 uppercase italic">Core Structure</h3>
+                                        <div className="space-y-10">
+                                            {clubStructure.map((role, idx) => (
+                                                <div key={idx} className="relative pl-6 border-l-2 border-emerald-500/20 hover:border-emerald-500 transition-colors">
+                                                    <div className="flex flex-col sm:flex-row justify-between sm:items-center mb-3 gap-2">
+                                                        <h4 className="text-lg font-black text-slate-800 uppercase tracking-tight">{role.role}</h4>
+                                                        <span className="w-fit text-[8px] font-black text-slate-400 uppercase tracking-widest border border-slate-200 px-3 py-1 rounded-full bg-white/50">
+                                                            {role.selection}
+                                                        </span>
+                                                    </div>
+                                                    <p className="text-sm text-slate-500 leading-relaxed font-medium">{role.responsibility}</p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </motion.div>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Phase 02: THE RITUAL */}
+                        <section id="framework" className="py-32 px-6 bg-slate-50/20">
+                            <div className="max-w-[90rem] mx-auto">
+                                <motion.div
+                                    initial={{ opacity: 0, y: 30 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    className="text-center mb-24"
+                                >
+                                    <span className="text-emerald-500 font-black tracking-[0.5em] uppercase text-[10px] mb-4 block">Phase 02</span>
+                                    <h2 className="text-6xl sm:text-8xl font-black text-slate-800 tracking-tighter uppercase italic leading-none">
+                                        THE <span className="text-emerald-500">RITUAL.</span>
+                                    </h2>
+                                    <p className="mt-8 text-slate-400 text-lg sm:text-xl font-bold uppercase tracking-[0.2em] max-w-2xl mx-auto">
+                                        Precision engineered for absolute decompression.
+                                    </p>
+                                </motion.div>
+
+                                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-32">
+                                    {sessionStructure.map((session, idx) => (
+                                        <motion.div
+                                            key={idx}
+                                            initial={{ opacity: 0, y: 20 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
+                                            viewport={{ once: true }}
+                                            transition={{ delay: idx * 0.1 }}
+                                            className="p-10 aspect-square flex flex-col justify-end glass-calm group rounded-[3rem] sm:rounded-[4rem] hover:bg-emerald-50/30 transition-all border border-white/50"
+                                        >
+                                            <div className="mb-6">
+                                                <span className="text-emerald-600 font-black text-2xl tracking-tighter">{session.time}</span>
+                                            </div>
+                                            <h3 className="text-2xl font-black mb-4 text-slate-800 uppercase tracking-tighter leading-none group-hover:-translate-y-1 transition-transform">{session.segment}</h3>
+                                            <p className="text-slate-500 text-xs leading-relaxed font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500">{session.detail}</p>
+                                        </motion.div>
+                                    ))}
+                                </div>
+
+                                {/* Ground Protocol */}
+                                <div className="max-w-5xl mx-auto glass-calm rounded-[4rem] p-12 sm:p-24 shadow-2xl relative overflow-hidden backdrop-blur-3xl border border-white/40">
+                                    <div className="grid md:grid-cols-2 gap-16 items-center">
+                                        <div>
+                                            <div className="flex items-center gap-6 mb-12">
+                                                <div className="w-14 h-14 rounded-2xl bg-emerald-500 flex items-center justify-center text-white shadow-lg">
+                                                    <span className="material-icons text-3xl">verified_user</span>
+                                                </div>
+                                                <h3 className="text-3xl font-black text-slate-800 tracking-tight uppercase italic">The Ground Protocol</h3>
+                                            </div>
+                                            <div className="space-y-6">
+                                                {groundRules.map((rule, idx) => (
+                                                    <div key={idx} className="flex gap-6 group">
+                                                        <span className="text-2xl font-black text-emerald-100 group-hover:text-emerald-500 transition-colors italic">0{idx + 1}</span>
+                                                        <span className="text-lg text-slate-600 font-black uppercase tracking-tight group-hover:text-slate-900 transition-colors">{rule}</span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                        <div className="relative group/card scale-110">
+                                            <div className="aspect-[4/5] rounded-[3rem] bg-slate-900 p-12 flex flex-col justify-between relative overflow-hidden transition-all duration-700 hover:scale-105 shadow-2xl">
+                                                <div className="flex justify-between items-start">
+                                                    <img src="/logo.png" className="w-12 brightness-200" alt="logo" />
+                                                    <span className="text-[8px] font-black tracking-[0.6em] uppercase text-emerald-500/50 vertical-text rotate-180">Sattva Hub Certificate</span>
+                                                </div>
+                                                <div>
+                                                    <p className="text-4xl font-black text-white leading-none tracking-tighter mb-6 italic uppercase">
+                                                        LIGHTER. <br />
+                                                        CALMER. <br />
+                                                        <span className="text-emerald-500">REBORN.</span>
+                                                    </p>
+                                                    <p className="text-slate-500 uppercase font-bold text-[8px] tracking-[0.5em] flex items-center gap-3">
+                                                        <span className="w-8 h-[1px] bg-slate-700" />
+                                                        THE CIRCLE RITUAL
+                                                    </p>
+                                                </div>
+                                                <div className="absolute top-0 right-[-20%] w-[100%] h-[100%] bg-emerald-500/10 blur-[100px] rounded-full" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Footer */}
+                        <footer className="py-24 px-6 border-t border-slate-200 relative overflow-hidden">
+                            <div className="max-w-[90rem] mx-auto relative z-10">
+                                <div className="flex flex-col md:flex-row justify-between items-start gap-20">
+                                    <div className="max-w-xl">
+                                        <div className="flex items-center gap-4 mb-12">
+                                            <div className="w-10 h-10 rounded-xl glass-calm flex items-center justify-center p-2 bg-white">
+                                                <img src="/logo.png" className="w-full h-full object-contain" alt="logo" />
+                                            </div>
+                                            <div className="text-2xl font-black text-slate-800 tracking-tighter uppercase italic">Sattva <span className="text-emerald-500">Hub.</span></div>
+                                        </div>
+                                        <p className="text-slate-500 text-3xl leading-snug mb-16 font-medium tracking-tight">
+                                            We are not just a club. We are a <br />
+                                            <span className="text-slate-900 italic">manifesto for mental freedom.</span>
+                                        </p>
+                                        <div className="flex gap-12">
+                                            <div>
+                                                <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.4em] mb-4">Connect</h4>
+                                                <a href="mailto:contact@smha.co.in" className="text-lg font-black text-slate-700 hover:text-emerald-600 border-b border-slate-200 pb-1">contact@smha.co.in</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-24">
+                                        <div>
+                                            <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.4em] mb-8">Location</h4>
+                                            <p className="text-sm font-black uppercase tracking-widest leading-loose text-slate-600">Karnataka, India</p>
+                                        </div>
+                                        <div>
+                                            <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.4em] mb-8">Explore</h4>
+                                            <ul className="space-y-4 text-xs font-black uppercase tracking-widest text-slate-500">
+                                                <li className="hover:text-emerald-600 cursor-pointer">Academy</li>
+                                                <li className="hover:text-emerald-600 cursor-pointer">Support</li>
+                                                <li className="hover:text-emerald-600 cursor-pointer">Privacy</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="mt-40 pt-10 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-10">
+                                    <div className="text-[80px] sm:text-[120px] font-black text-slate-900/5 leading-none select-none tracking-[-0.05em] uppercase hidden lg:block">
+                                        SATTVA CIRCLE
+                                    </div>
+                                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.6em]">
+                                        © 2026 SATTVA EDUCATIONAL FOUNDATION.
+                                    </p>
+                                </div>
+                            </div>
+                        </footer>
+
+                        {/* Navigation Pill Dock */}
+                        <div className="fixed bottom-10 left-1/2 -translate-x-1/2 z-[200] scale-90 sm:scale-100">
+                            <div className="glass-calm-pill px-8 py-4 flex items-center gap-10 shadow-2xl border border-white/60">
+                                {navPillItems.map((item, idx) => (
+                                    <button
+                                        key={idx}
+                                        onClick={item.action}
+                                        className="flex flex-col items-center gap-1.5 transition-all text-slate-400 hover:text-emerald-600 group"
+                                    >
+                                        <span className="material-icons text-2xl group-hover:scale-110 transition-transform">{item.icon}</span>
+                                        <span className="text-[9px] uppercase tracking-[0.3em] font-black leading-none">{item.label}</span>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    </motion.div>
+                ) : (
+                    <motion.div
+                        key="chat"
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -20 }}
+                        className="fixed inset-0 z-[200] bg-calm-mesh"
+                    >
+                        <SattvaClubChat onBack={() => setView('home')} />
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+                
+                body {
+                    margin: 0;
+                    padding: 0;
+                    overflow-x: hidden;
+                    background-color: #f8fafc;
+                }
+
+                * {
+                    font-family: 'Outfit', sans-serif !important;
+                    scroll-behavior: smooth;
+                }
+
+                .vertical-text {
+                    writing-mode: vertical-rl;
+                }
+
+                ::-webkit-scrollbar {
+                    width: 6px;
+                }
+
+                ::-webkit-scrollbar-track {
+                    background: transparent;
+                }
+
+                ::-webkit-scrollbar-thumb {
+                    background: #e2e8f0;
+                    border-radius: 10px;
+                }
+            `}</style>
+        </div>
+    );
+};
+
+export default SattvaClub;

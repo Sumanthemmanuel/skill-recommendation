@@ -14,16 +14,14 @@ export default function ScrollCardStack({ cards }: ScrollCardStackProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     const totalCards = cards.length;
 
-    // Track scroll progress within the container
     const { scrollYProgress } = useScroll({
         target: containerRef,
         offset: ["start start", "end end"]
     });
 
-    // Smooth the scroll progress for luxurious feel
     const smoothProgress = useSpring(scrollYProgress, {
-        stiffness: 100,
-        damping: 30,
+        stiffness: 80,
+        damping: 25,
         restDelta: 0.001
     });
 
@@ -33,22 +31,19 @@ export default function ScrollCardStack({ cards }: ScrollCardStackProps) {
             className="relative bg-gradient-to-b from-black via-gray-900 to-black"
             style={{ height: `${(totalCards + 1) * 100}vh` }}
         >
-            {/* Sticky container for cards */}
             <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
-                {/* Ambient glow background */}
+                {/* Ambient glow */}
                 <div className="absolute inset-0 pointer-events-none">
-                    <motion.div
-                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
-                        style={{
-                            background: 'radial-gradient(circle, rgba(20, 184, 166, 0.15) 0%, transparent 70%)',
-                        }}
+                    <div
+                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full"
+                        style={{ background: 'radial-gradient(circle, rgba(20,184,166,0.15) 0%, transparent 70%)' }}
                     />
                 </div>
 
-                {/* Card stack */}
-                <div className="relative w-full max-w-lg aspect-[3/4] mx-auto px-6">
+                {/* Cards — one visible at a time */}
+                <div className="relative w-full max-w-sm sm:max-w-md mx-auto px-6" style={{ aspectRatio: '3/4' }}>
                     {cards.map((card, index) => (
-                        <ScrollCard
+                        <SingleCard
                             key={index}
                             card={card}
                             index={index}
@@ -58,10 +53,10 @@ export default function ScrollCardStack({ cards }: ScrollCardStackProps) {
                     ))}
                 </div>
 
-                {/* Scroll indicator */}
+                {/* Scroll hint */}
                 <motion.div
                     className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-                    style={{ opacity: useTransform(smoothProgress, [0, 0.2], [1, 0]) }}
+                    style={{ opacity: useTransform(smoothProgress, [0, 0.15], [1, 0]) }}
                 >
                     <span className="text-white/50 text-sm tracking-widest uppercase">Scroll</span>
                     <motion.div
@@ -78,107 +73,71 @@ export default function ScrollCardStack({ cards }: ScrollCardStackProps) {
                 </motion.div>
 
                 {/* Progress dots */}
-                <div className="absolute right-8 top-1/2 -translate-y-1/2 flex flex-col gap-3">
+                <div className="absolute right-6 sm:right-8 top-1/2 -translate-y-1/2 flex flex-col gap-3">
                     {cards.map((_, index) => (
-                        <ProgressDot
-                            key={index}
-                            index={index}
-                            totalCards={totalCards}
-                            progress={smoothProgress}
-                        />
+                        <ProgressDot key={index} index={index} totalCards={totalCards} progress={smoothProgress} />
                     ))}
                 </div>
+
+                {/* Card counter */}
+                <CardCounter progress={smoothProgress} totalCards={totalCards} />
             </div>
         </section>
     );
 }
 
-interface ScrollCardProps {
+/* ---------- Single Card ---------- */
+interface SingleCardProps {
     card: CardData;
     index: number;
     totalCards: number;
     progress: ReturnType<typeof useSpring>;
 }
 
-function ScrollCard({ card, index, totalCards, progress }: ScrollCardProps) {
-    // Calculate the scroll range for this card
-    const cardStart = index / totalCards;
-    const cardEnd = (index + 1) / totalCards;
-    const cardMid = (cardStart + cardEnd) / 2;
+function SingleCard({ card, index, totalCards, progress }: SingleCardProps) {
+    const seg = 1 / totalCards;
+    const start = index * seg;
+    const end = (index + 1) * seg;
+    const mid = (start + end) / 2;
 
-    // Scale: starts small (0.7), becomes full (1) when active, then shrinks slightly as it exits
-    const scale = useTransform(
-        progress,
-        [cardStart - 0.1, cardStart, cardMid, cardEnd, cardEnd + 0.1],
-        [0.7, 0.85, 1, 0.95, 0.8]
+    const opacity = useTransform(progress,
+        [start, start + seg * 0.2, mid, end - seg * 0.2, end],
+        [0, 1, 1, 1, 0]
     );
-
-    // Y position: starts below, comes to center, then moves up
-    const y = useTransform(
-        progress,
-        [cardStart - 0.1, cardStart, cardMid, cardEnd, cardEnd + 0.1],
-        [150, 50, 0, -50, -150]
+    const scale = useTransform(progress,
+        [start, start + seg * 0.25, mid, end - seg * 0.25, end],
+        [0.82, 1, 1, 1, 0.85]
     );
-
-    // Opacity: faded when inactive, full when active
-    const opacity = useTransform(
-        progress,
-        [cardStart - 0.1, cardStart, cardMid, cardEnd, cardEnd + 0.1],
-        [0.3, 0.6, 1, 0.6, 0.3]
+    const y = useTransform(progress,
+        [start, start + seg * 0.3, mid, end - seg * 0.3, end],
+        [80, 0, 0, 0, -80]
     );
-
-    // Z-index simulation via brightness and blur
-    const blur = useTransform(
-        progress,
-        [cardStart, cardMid, cardEnd],
-        [4, 0, 4]
+    const rotateY = useTransform(progress,
+        [start, start + seg * 0.3, mid, end - seg * 0.3, end],
+        [-4, 0, 0, 0, 4]
     );
-
-    // rotateX for 3D depth effect
-    const rotateX = useTransform(
-        progress,
-        [cardStart - 0.1, cardStart, cardMid, cardEnd, cardEnd + 0.1],
-        [15, 8, 0, -8, -15]
+    const zIndex = useTransform(progress, (p) =>
+        Math.abs(p - mid) < seg * 0.5 ? 10 : 1
     );
-
-    // Dynamic z-index based on how close to active
-    const zIndex = useTransform(progress, (p) => {
-        const distance = Math.abs(p - cardMid);
-        return Math.round((1 - distance) * 10);
-    });
 
     return (
         <motion.div
             className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl"
-            style={{
-                scale,
-                y,
-                opacity,
-                rotateX,
-                zIndex,
-                filter: useTransform(blur, (b) => `blur(${b}px)`),
-                transformPerspective: 1200,
-                transformStyle: 'preserve-3d',
-            }}
+            style={{ opacity, scale, y, rotateY, zIndex, transformPerspective: 1200 }}
         >
-            {/* Card content */}
-            <div className="relative w-full h-full">
-                <img
-                    src={card.src}
-                    alt={card.alt}
-                    className="w-full h-full object-cover"
-                />
-
-                {/* Gradient overlay for depth */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
-
-                {/* Glowing border effect */}
-                <div className="absolute inset-0 rounded-3xl ring-1 ring-white/20 ring-inset" />
+            <img src={card.src} alt={card.alt} className="w-full h-full object-cover" loading="lazy" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
+            <div className="absolute inset-0 rounded-3xl ring-1 ring-white/20 ring-inset" />
+            <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+                <p className="text-white/90 text-sm sm:text-base font-medium leading-relaxed drop-shadow-lg">
+                    {card.alt}
+                </p>
             </div>
         </motion.div>
     );
 }
 
+/* ---------- Progress Dot ---------- */
 interface ProgressDotProps {
     index: number;
     totalCards: number;
@@ -186,33 +145,41 @@ interface ProgressDotProps {
 }
 
 function ProgressDot({ index, totalCards, progress }: ProgressDotProps) {
-    const cardMid = (index + 0.5) / totalCards;
+    const mid = (index + 0.5) / totalCards;
+    const threshold = 1 / (totalCards * 2);
 
-    const isActive = useTransform(progress, (p) => {
-        const distance = Math.abs(p - cardMid);
-        return distance < 0.15;
-    });
-
-    const scale = useTransform(progress, (p) => {
-        const distance = Math.abs(p - cardMid);
-        return distance < 0.15 ? 1.5 : 1;
-    });
-
-    const opacity = useTransform(progress, (p) => {
-        const distance = Math.abs(p - cardMid);
-        return distance < 0.15 ? 1 : 0.4;
-    });
+    const dotScale = useTransform(progress, (p) => Math.abs(p - mid) < threshold ? 1.8 : 1);
+    const dotOpacity = useTransform(progress, (p) => Math.abs(p - mid) < threshold ? 1 : 0.3);
+    const bgColor = useTransform(progress, (p) =>
+        Math.abs(p - mid) < threshold ? 'rgb(45,212,191)' : 'rgba(255,255,255,0.3)'
+    );
 
     return (
         <motion.div
-            className="w-2.5 h-2.5 rounded-full bg-teal-400 transition-colors duration-300"
-            style={{
-                scale,
-                opacity,
-                backgroundColor: useTransform(isActive, (active) =>
-                    active ? 'rgb(45, 212, 191)' : 'rgba(255, 255, 255, 0.3)'
-                ),
-            }}
+            className="w-2.5 h-2.5 rounded-full"
+            style={{ scale: dotScale, opacity: dotOpacity, backgroundColor: bgColor }}
         />
+    );
+}
+
+/* ---------- Card Counter ---------- */
+interface CardCounterProps {
+    progress: ReturnType<typeof useSpring>;
+    totalCards: number;
+}
+
+function CardCounter({ progress, totalCards }: CardCounterProps) {
+    const currentCard = useTransform(progress, (p) =>
+        Math.min(Math.max(Math.round(p * totalCards), 1), totalCards)
+    );
+
+    return (
+        <motion.div
+            className="absolute bottom-8 right-6 sm:right-8 text-white/40 font-mono text-sm tracking-widest"
+            style={{ opacity: useTransform(progress, [0, 0.05], [0, 1]) }}
+        >
+            <motion.span className="text-teal-400 font-bold">{currentCard}</motion.span>
+            <span> / {totalCards}</span>
+        </motion.div>
     );
 }
