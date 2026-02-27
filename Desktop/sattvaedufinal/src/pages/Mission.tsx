@@ -69,7 +69,7 @@ export default function Mission() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                     >
-                        <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 text-primary text-sm font-bold uppercase tracking-widest rounded-full mb-6">
+                        <span className="inline-flex items-center gap-2 px-5 py-2 liquid-glass text-primary text-sm font-bold uppercase tracking-widest rounded-full mb-6 shadow-lg">
                             <span className="material-icons text-sm">flag</span>
                             {t('mission.badge')}
                         </span>
@@ -96,7 +96,7 @@ export default function Mission() {
                         viewport={{ once: true }}
                         className="text-center mb-16"
                     >
-                        <span className="inline-block py-1 px-3 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 text-sm font-semibold mb-4 border border-purple-200 dark:border-purple-800">
+                        <span className="inline-block py-1.5 px-4 rounded-full liquid-glass text-purple-600 dark:text-purple-300 text-sm font-semibold mb-4">
                             Research & Reality
                         </span>
                         <h2 className="font-display text-3xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">
@@ -123,7 +123,7 @@ export default function Mission() {
                                             'from-emerald-400 to-teal-500'
                                     } rounded-2xl opacity-10 group-hover:opacity-20 transition-opacity duration-300 blur-xl`} />
 
-                                <div className="relative h-full p-8 bg-white/60 dark:bg-gray-800/60 backdrop-blur-xl border border-white/20 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                                <div className="relative h-full p-8 liquid-glass liquid-glass-shine rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
                                     <div className={`text-5xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-br ${index === 0 ? 'from-orange-400 to-pink-600' :
                                         index === 1 ? 'from-purple-400 to-indigo-600' :
                                             index === 2 ? 'from-cyan-400 to-blue-600' :
@@ -164,7 +164,7 @@ export default function Mission() {
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
-                                className="flex gap-6 p-6 bg-white/80 dark:bg-surface-dark/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-white/40 dark:border-white/10"
+                                className="flex gap-6 p-6 liquid-glass liquid-glass-shine rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
                             >
                                 <div className="w-14 h-14 rounded-full bg-gradient-to-br from-violet-500 to-primary flex items-center justify-center text-white flex-shrink-0 shadow-lg">
                                     <span className="material-icons text-2xl text-white">{point.icon}</span>
@@ -194,7 +194,7 @@ export default function Mission() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="max-w-4xl mx-auto text-center relative z-10"
+                    className="max-w-4xl mx-auto text-center relative z-10 p-12 liquid-glass liquid-glass-shine rounded-[2rem]"
                 >
                     <span className="material-icons text-6xl text-primary/30 mb-6">format_quote</span>
                     <blockquote className="font-display text-2xl md:text-3xl text-gray-800 dark:text-white italic mb-6">
@@ -223,13 +223,13 @@ export default function Mission() {
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Link
                             to="/assessment"
-                            className="px-8 py-3 rounded-full bg-primary text-white hover:bg-teal-700 font-bold transition-all"
+                            className="px-8 py-3 rounded-full bg-primary text-white hover:bg-teal-700 font-bold transition-all shadow-lg hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-1"
                         >
                             {t('mission.ctaStart')}
                         </Link>
                         <Link
                             to="/about"
-                            className="px-8 py-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold transition-all"
+                            className="px-8 py-3 rounded-full liquid-glass-btn text-primary font-bold"
                         >
                             {t('mission.ctaLearn')}
                         </Link>

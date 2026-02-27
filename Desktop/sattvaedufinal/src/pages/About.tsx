@@ -92,7 +92,7 @@ export default function About() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                     >
-                        <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 text-primary text-sm font-bold uppercase tracking-widest rounded-full mb-6">
+                        <span className="inline-flex items-center gap-2 px-5 py-2 liquid-glass text-primary text-sm font-bold uppercase tracking-widest rounded-full mb-6 shadow-lg">
                             <span className="material-icons text-sm">info</span>
                             {t('about.badge')}
                         </span>
@@ -132,7 +132,7 @@ export default function About() {
                         </div>
                         <div className="relative">
                             <div className="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-2xl opacity-20 blur-xl animate-pulse" />
-                            <div className="aspect-square rounded-2xl overflow-hidden shadow-xl relative">
+                            <div className="aspect-square rounded-2xl overflow-hidden shadow-xl relative liquid-glass-border">
                                 <img
                                     src="/our-story.jpg"
                                     alt="Hands reaching out with light"
@@ -203,7 +203,7 @@ export default function About() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
-                                className={`flex gap-6 p-8 rounded-3xl ${value.bg} backdrop-blur-xl shadow-lg hover:shadow-2xl transition-all duration-500 border border-white/40 dark:border-white/10 hover:-translate-y-2 group`}
+                                className={`flex gap-6 p-8 rounded-3xl liquid-glass liquid-glass-shine shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 group`}
                             >
                                 <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${value.gradient} flex items-center justify-center text-white flex-shrink-0 shadow-lg group-hover:rotate-6 transition-transform duration-300`}>
                                     <span className="material-icons text-3xl">{value.icon}</span>
@@ -259,7 +259,7 @@ export default function About() {
                         >
                             <div className="absolute inset-0 bg-gradient-to-b from-yellow-400/20 via-primary/10 to-transparent rounded-3xl transform group-hover:translate-y-2 transition-transform duration-300 -z-10" />
                             <div className="absolute -inset-1 bg-gradient-to-r from-yellow-400 via-primary to-purple-500 rounded-3xl opacity-30 blur-lg group-hover:opacity-50 transition-opacity duration-300 -z-10 animate-pulse" />
-                            <div className="flex flex-col items-center text-center p-8 rounded-3xl bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border-2 border-yellow-400/50 dark:border-yellow-400/30 hover:border-yellow-400 dark:hover:border-yellow-400">
+                            <div className="flex flex-col items-center text-center p-8 rounded-3xl liquid-glass liquid-glass-shine shadow-2xl hover:shadow-3xl transition-all duration-300 border-2 border-yellow-400/50 dark:border-yellow-400/30 hover:border-yellow-400 dark:hover:border-yellow-400">
                                 {/* Crown Icon */}
                                 <div className="absolute -top-4 bg-gradient-to-r from-yellow-400 to-amber-500 rounded-full p-2 shadow-lg">
                                     <span className="material-icons text-white text-xl">stars</span>
@@ -302,7 +302,7 @@ export default function About() {
                                 onClick={() => setSelectedMember(member)}
                             >
                                 <div className="absolute inset-0 bg-gradient-to-b from-transparent to-primary/5 rounded-2xl transform group-hover:translate-y-2 transition-transform duration-300 -z-10" />
-                                <div className="flex flex-col items-center text-center p-5 rounded-2xl bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100/50 dark:border-gray-700/50 hover:border-violet-200 dark:hover:border-violet-700">
+                                <div className="flex flex-col items-center text-center p-5 rounded-2xl liquid-glass liquid-glass-shine shadow-lg hover:shadow-2xl transition-all duration-300 hover:border-violet-200 dark:hover:border-violet-700">
                                     <div className="w-18 h-18 mb-3 rounded-full overflow-hidden transform group-hover:scale-110 transition-transform duration-300 shadow-lg ring-4 ring-primary/20 group-hover:ring-primary/50" style={{ width: '72px', height: '72px' }}>
                                         <img
                                             src={member.image}
@@ -330,7 +330,7 @@ export default function About() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.4 }}
-                        className="mt-24 text-center max-w-3xl mx-auto p-8 rounded-3xl bg-gray-50 dark:bg-gray-800/50 border border-dashed border-gray-300 dark:border-gray-700"
+                        className="mt-24 text-center max-w-3xl mx-auto p-8 rounded-3xl liquid-glass liquid-glass-shine border border-dashed border-white/30 dark:border-white/10"
                     >
                         <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-8 uppercase tracking-widest">
                             {t('about.voiceCredits')}
@@ -376,13 +376,13 @@ export default function About() {
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Link
                             to="/assessment"
-                            className="px-8 py-3 rounded-full bg-primary text-white hover:bg-teal-700 font-bold transition-all"
+                            className="px-8 py-3 rounded-full bg-primary text-white hover:bg-teal-700 font-bold transition-all shadow-lg hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-1"
                         >
                             {t('about.ctaTakeAssessment')}
                         </Link>
                         <Link
                             to="/contact"
-                            className="px-8 py-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold transition-all"
+                            className="px-8 py-3 rounded-full liquid-glass-btn text-primary font-bold"
                         >
                             {t('about.ctaPartner')}
                         </Link>
@@ -474,7 +474,7 @@ export default function About() {
                                 stiffness: 300,
                                 mass: 0.8
                             }}
-                            className="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl relative overflow-hidden"
+                            className="liquid-glass liquid-glass-shine rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl relative overflow-hidden"
                             onClick={(e) => e.stopPropagation()}
                         >
                             {/* Animated Aurora Background */}

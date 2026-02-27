@@ -8,11 +8,11 @@ export default function Terms() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-8 md:p-12"
+                    className="liquid-glass liquid-glass-shine rounded-3xl shadow-xl p-8 md:p-12"
                 >
                     {/* Header */}
                     <div className="text-center mb-10">
-                        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                        <div className="w-16 h-16 rounded-full liquid-glass flex items-center justify-center mx-auto mb-4">
                             <span className="material-icons text-3xl text-primary">description</span>
                         </div>
                         <h1 className="text-3xl md:text-4xl font-display font-bold text-gray-800 dark:text-white mb-2">

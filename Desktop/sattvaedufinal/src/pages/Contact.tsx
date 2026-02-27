@@ -120,7 +120,7 @@ export default function Contact() {
                     animate={{ opacity: 1, y: 0 }}
                     className="text-center mb-12"
                 >
-                    <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 text-primary text-sm font-bold uppercase tracking-widest rounded-full mb-6">
+                    <span className="inline-flex items-center gap-2 px-5 py-2 liquid-glass text-primary text-sm font-bold uppercase tracking-widest rounded-full mb-6 shadow-lg">
                         <span className="material-icons text-sm">mail</span>
                         {t('contact.badge')}
                     </span>
@@ -140,7 +140,7 @@ export default function Contact() {
                         className="lg:col-span-2 relative group"
                     >
                         <div className="absolute -inset-1 bg-gradient-to-r from-teal-300 via-primary to-purple-400 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-500 group-hover:duration-200" />
-                        <div className="relative bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl rounded-2xl shadow-xl p-8 border border-white/40 dark:border-white/10">
+                        <div className="relative liquid-glass liquid-glass-shine rounded-2xl shadow-xl p-8">
                             {isSubmitted ? (
                                 <div className="text-center py-12">
                                     <div className="w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mx-auto mb-6 text-green-600 dark:text-green-400">
@@ -285,7 +285,7 @@ export default function Contact() {
                         className="space-y-6"
                     >
                         {/* Quick Contact */}
-                        <div className="relative overflow-hidden bg-gradient-to-br from-violet-50/60 to-blue-50/60 dark:from-violet-900/30 dark:to-blue-900/30 backdrop-blur-sm rounded-2xl shadow-lg border border-violet-100/50 dark:border-violet-800/50 p-6 group transition-all hover:shadow-xl hover:shadow-violet-200/30 dark:hover:shadow-violet-900/20">
+                        <div className="relative overflow-hidden liquid-glass liquid-glass-shine rounded-2xl shadow-lg p-6 group transition-all hover:shadow-xl">
                             <div className="absolute top-0 right-0 w-32 h-32 bg-violet-200/50 dark:bg-violet-800/20 rounded-full blur-2xl -mr-16 -mt-16 transition-all group-hover:scale-150" />
                             <h3 className="relative font-bold text-lg text-gray-800 dark:text-white mb-4 flex items-center gap-2">
                                 <span className="p-2 rounded-lg bg-violet-100 dark:bg-violet-800 text-violet-600 dark:text-violet-300">
@@ -305,7 +305,7 @@ export default function Contact() {
                         </div>
 
                         {/* Crisis Resources */}
-                        <div className="relative overflow-hidden bg-red-50/50 dark:bg-red-900/20 backdrop-blur-sm rounded-2xl shadow-lg border border-red-100 dark:border-red-800 p-6 group transition-all hover:shadow-xl">
+                        <div className="relative overflow-hidden liquid-glass rounded-2xl shadow-lg border border-red-200/50 dark:border-red-800/30 p-6 group transition-all hover:shadow-xl">
                             <div className="absolute bottom-0 left-0 w-32 h-32 bg-red-100/50 dark:bg-red-800/20 rounded-full blur-2xl -ml-16 -mb-16 transition-all group-hover:scale-150" />
                             <h3 className="relative font-bold text-lg text-gray-800 dark:text-white mb-4 flex items-center gap-2">
                                 <span className="p-2 rounded-lg bg-red-100 dark:bg-red-800 text-red-600 dark:text-red-300">
@@ -335,7 +335,7 @@ export default function Contact() {
                         </div>
 
                         {/* Social Links */}
-                        <div className="relative overflow-hidden bg-gradient-to-br from-violet-50/60 to-pink-50/60 dark:from-violet-900/30 dark:to-pink-900/30 backdrop-blur-sm rounded-2xl shadow-lg border border-violet-100/50 dark:border-violet-800/50 p-6 group transition-all hover:shadow-xl hover:shadow-violet-200/30 dark:hover:shadow-violet-900/20">
+                        <div className="relative overflow-hidden liquid-glass liquid-glass-shine rounded-2xl shadow-lg p-6 group transition-all hover:shadow-xl">
                             <div className="absolute top-1/2 left-1/2 w-40 h-40 bg-violet-200/50 dark:bg-violet-800/20 rounded-full blur-2xl -translate-x-1/2 -translate-y-1/2 transition-all group-hover:scale-150" />
                             <h3 className="relative font-bold text-lg text-gray-800 dark:text-white mb-4 flex items-center gap-2">
                                 <span className="p-2 rounded-lg bg-violet-100 dark:bg-violet-800 text-violet-600 dark:text-violet-300">

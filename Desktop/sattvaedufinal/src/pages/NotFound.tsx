@@ -133,7 +133,7 @@ export default function NotFound() {
                     transition={{ delay: 0.5 }}
                 >
                     <motion.div
-                        className="inline-flex items-center justify-center w-32 h-32 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 backdrop-blur-sm"
+                        className="inline-flex items-center justify-center w-32 h-32 rounded-full liquid-glass"
                         animate={{
                             y: [0, -15, 0],
                             rotate: [0, 5, -5, 0],
@@ -176,7 +176,7 @@ export default function NotFound() {
                     </Link>
                     <Link
                         to="/disclaimer"
-                        className="group px-8 py-4 border-2 border-primary/50 text-primary hover:bg-primary/10 font-bold rounded-full transition-all duration-300 hover:-translate-y-1 inline-flex items-center justify-center gap-3"
+                        className="group px-8 py-4 liquid-glass-btn text-primary font-bold rounded-full inline-flex items-center justify-center gap-3"
                     >
                         <span className="material-icons">psychology</span>
                         Start Assessment
@@ -188,7 +188,7 @@ export default function NotFound() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1 }}
-                    className="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl p-4 inline-block"
+                    className="liquid-glass liquid-glass-shine rounded-2xl p-4 inline-block"
                 >
                     <p className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2">
                         <span className="material-icons text-lg text-primary">lightbulb</span>

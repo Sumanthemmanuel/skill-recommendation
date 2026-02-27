@@ -22,7 +22,7 @@ export default function Disclaimer() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden"
+                    className="liquid-glass liquid-glass-shine rounded-3xl shadow-2xl overflow-hidden"
                 >
                     {/* Header */}
                     <div className="bg-gradient-to-r from-primary to-secondary p-6 text-white">
@@ -141,7 +141,7 @@ export default function Disclaimer() {
                         <div className="flex flex-col sm:flex-row gap-4 pt-2">
                             <button
                                 onClick={() => navigate('/')}
-                                className="flex-1 py-3 px-6 rounded-full border-2 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                                className="flex-1 py-3 px-6 rounded-full liquid-glass-btn text-gray-600 dark:text-gray-300 font-medium"
                             >
                                 <span className="flex items-center justify-center gap-2">
                                     <span className="material-icons">arrow_back</span>

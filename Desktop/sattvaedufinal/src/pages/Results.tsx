@@ -83,7 +83,7 @@ export default function Results() {
                 <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="max-w-2xl mx-auto text-center p-6 sm:p-10 bg-white dark:bg-gray-800 rounded-2xl sm:rounded-3xl shadow-xl border border-primary/20"
+                    className="max-w-2xl mx-auto text-center p-6 sm:p-10 liquid-glass liquid-glass-shine rounded-2xl sm:rounded-3xl shadow-xl border border-primary/20"
                 >
                     <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-4 sm:mb-6 text-primary">
                         <span className="material-icons text-3xl sm:text-4xl">visibility</span>
@@ -121,7 +121,7 @@ export default function Results() {
                     animate={{ opacity: 1, y: 0 }}
                     className="text-center mb-8 sm:mb-12"
                 >
-                    <span className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 sm:py-1.5 bg-primary/10 text-primary text-xs sm:text-sm font-bold uppercase tracking-widest rounded-full mb-3 sm:mb-4">
+                    <span className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 sm:py-1.5 liquid-glass text-primary text-xs sm:text-sm font-bold uppercase tracking-widest rounded-full mb-3 sm:mb-4">
                         <span className="material-icons text-xs sm:text-sm">check_circle</span>
                         {t('results.assessmentComplete')}
                     </span>
@@ -138,7 +138,7 @@ export default function Results() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 }}
-                    className="bg-white dark:bg-surface-dark rounded-2xl sm:rounded-3xl shadow-xl p-5 sm:p-8 md:p-12 mb-6 sm:mb-8 relative overflow-hidden"
+                    className="liquid-glass liquid-glass-shine rounded-2xl sm:rounded-3xl shadow-xl p-5 sm:p-8 md:p-12 mb-6 sm:mb-8 relative overflow-hidden"
                 >
                     {/* Background decoration */}
                     <div className="hidden sm:block absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-32 -mt-32" />
@@ -275,7 +275,7 @@ export default function Results() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
-                    className="bg-white dark:bg-surface-dark rounded-2xl sm:rounded-3xl shadow-xl p-5 sm:p-8 mb-6 sm:mb-8"
+                    className="liquid-glass liquid-glass-shine rounded-2xl sm:rounded-3xl shadow-xl p-5 sm:p-8 mb-6 sm:mb-8"
                 >
                     <h3 className="text-lg sm:text-2xl font-bold text-gray-800 dark:text-white mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3">
                         <span className="material-icons text-primary text-xl sm:text-2xl">insights</span>
@@ -359,7 +359,7 @@ export default function Results() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 }}
-                    className="bg-white dark:bg-surface-dark rounded-2xl sm:rounded-3xl shadow-xl p-5 sm:p-8 mb-6 sm:mb-8"
+                    className="liquid-glass liquid-glass-shine rounded-2xl sm:rounded-3xl shadow-xl p-5 sm:p-8 mb-6 sm:mb-8"
                 >
                     <h3 className="text-lg sm:text-2xl font-bold text-gray-800 dark:text-white mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3">
                         <span className="material-icons text-assessment-secondary text-xl sm:text-2xl">lightbulb</span>
@@ -445,7 +445,7 @@ export default function Results() {
                 >
                     <button
                         onClick={handleRetake}
-                        className="w-full sm:w-auto px-6 sm:px-8 py-2.5 sm:py-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold transition-all shadow-sm hover:shadow-md text-sm sm:text-base"
+                        className="w-full sm:w-auto px-6 sm:px-8 py-2.5 sm:py-3 rounded-full liquid-glass-btn text-primary font-semibold text-sm sm:text-base"
                     >
                         <span className="material-icons align-middle mr-1.5 sm:mr-2 text-sm sm:text-base">refresh</span>
                         {t('results.retakeAssessment')}
