@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface CardData {
     src: string;
@@ -11,195 +11,173 @@ interface ScrollCardStackProps {
 }
 
 export default function ScrollCardStack({ cards }: ScrollCardStackProps) {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const totalCards = cards.length;
+    const [active, setActive] = useState(0);
+    const [direction, setDirection] = useState(1); // 1 = forward, -1 = back
+    const total = cards.length;
 
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start start", "end end"]
-    });
+    // Auto-advance every 4 seconds
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setDirection(1);
+            setActive((prev) => (prev + 1) % total);
+        }, 4000);
+        return () => clearInterval(timer);
+    }, [total]);
 
-    const smoothProgress = useSpring(scrollYProgress, {
-        stiffness: 80,
-        damping: 25,
-        restDelta: 0.001
-    });
+    const goTo = useCallback((idx: number) => {
+        setDirection(idx > active ? 1 : -1);
+        setActive(idx);
+    }, [active]);
+
+    const goNext = useCallback(() => {
+        setDirection(1);
+        setActive((prev) => (prev + 1) % total);
+    }, [total]);
+
+    const goPrev = useCallback(() => {
+        setDirection(-1);
+        setActive((prev) => (prev - 1 + total) % total);
+    }, [total]);
+
+    // Slide animation variants
+    const slideVariants = {
+        enter: (dir: number) => ({
+            x: dir > 0 ? 300 : -300,
+            opacity: 0,
+            scale: 0.92,
+            rotateY: dir > 0 ? 8 : -8,
+        }),
+        center: {
+            x: 0,
+            opacity: 1,
+            scale: 1,
+            rotateY: 0,
+        },
+        exit: (dir: number) => ({
+            x: dir > 0 ? -300 : 300,
+            opacity: 0,
+            scale: 0.92,
+            rotateY: dir > 0 ? -8 : 8,
+        }),
+    };
 
     return (
-        <section
-            ref={containerRef}
-            className="relative bg-gradient-to-b from-black via-gray-900 to-black"
-            style={{ height: `${(totalCards + 1) * 100}vh` }}
-        >
-            <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
-                {/* Ambient glow */}
-                <div className="absolute inset-0 pointer-events-none">
-                    <div
-                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full"
-                        style={{ background: 'radial-gradient(circle, rgba(20,184,166,0.15) 0%, transparent 70%)' }}
-                    />
-                </div>
+        <section className="relative py-16 sm:py-24 bg-gradient-to-b from-black via-gray-950 to-gray-950 overflow-hidden">
+            {/* Ambient liquid glow */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-teal-500/8 blur-[120px]" />
+                <div className="absolute top-1/4 right-1/4 w-[300px] h-[300px] rounded-full bg-purple-500/5 blur-[100px]" />
+            </div>
 
-                {/* Cards — one visible at a time */}
-                <div className="relative w-full max-w-sm sm:max-w-md mx-auto px-6" style={{ aspectRatio: '3/4' }}>
-                    {cards.map((card, index) => (
-                        <SingleCard
-                            key={index}
-                            card={card}
-                            index={index}
-                            totalCards={totalCards}
-                            progress={smoothProgress}
-                        />
-                    ))}
-                </div>
+            {/* Section header */}
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="text-center mb-12 sm:mb-16 relative z-10 px-6"
+            >
+                <span className="text-teal-400/60 text-xs font-black tracking-[0.4em] uppercase">Healing Words</span>
+                <h2 className="text-3xl sm:text-5xl font-black text-white mt-3 tracking-tight">
+                    Words That <span className="bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">Heal</span>
+                </h2>
+            </motion.div>
 
-                {/* Scroll hint */}
-                <motion.div
-                    className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-                    style={{ opacity: useTransform(smoothProgress, [0, 0.15], [1, 0]) }}
+            {/* Carousel Container */}
+            <div className="relative z-10 max-w-lg mx-auto px-6">
+                {/* Main card with liquid glass frame */}
+                <div className="relative aspect-[3/4] rounded-[2rem] overflow-hidden"
+                    style={{ perspective: 1200 }}
                 >
-                    <span className="text-white/50 text-sm tracking-widest uppercase">Scroll</span>
-                    <motion.div
-                        className="w-6 h-10 rounded-full border-2 border-white/30 flex items-start justify-center p-2"
-                        animate={{ opacity: [0.5, 1, 0.5] }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                    >
-                        <motion.div
-                            className="w-1.5 h-1.5 bg-teal-400 rounded-full"
-                            animate={{ y: [0, 12, 0] }}
-                            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                        />
-                    </motion.div>
-                </motion.div>
+                    {/* Liquid glass border */}
+                    <div className="absolute -inset-[1px] rounded-[2rem] bg-gradient-to-br from-white/20 via-white/5 to-white/15 z-20 pointer-events-none" />
+                    <div className="absolute inset-0 rounded-[2rem] shadow-[0_0_60px_rgba(20,184,166,0.12)] z-20 pointer-events-none" />
 
-                {/* Progress dots */}
-                <div className="absolute right-6 sm:right-8 top-1/2 -translate-y-1/2 flex flex-col gap-3">
-                    {cards.map((_, index) => (
-                        <ProgressDot key={index} index={index} totalCards={totalCards} progress={smoothProgress} />
+                    <AnimatePresence initial={false} custom={direction} mode="popLayout">
+                        <motion.div
+                            key={active}
+                            custom={direction}
+                            variants={slideVariants}
+                            initial="enter"
+                            animate="center"
+                            exit="exit"
+                            transition={{
+                                x: { type: "spring", stiffness: 250, damping: 30 },
+                                opacity: { duration: 0.35 },
+                                scale: { duration: 0.4 },
+                                rotateY: { duration: 0.5 },
+                            }}
+                            className="absolute inset-0"
+                            style={{ transformStyle: 'preserve-3d' }}
+                        >
+                            <img
+                                src={cards[active].src}
+                                alt={cards[active].alt}
+                                className="w-full h-full object-cover"
+                                draggable={false}
+                            />
+
+                            {/* Gradient overlays for glass depth */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-transparent" />
+
+                            {/* Inner glass reflection */}
+                            <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-white/8 to-transparent" />
+
+                            {/* Quote text */}
+                            <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+                                <motion.p
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: 0.3, duration: 0.5 }}
+                                    className="text-white text-base sm:text-lg font-semibold leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
+                                >
+                                    "{cards[active].alt}"
+                                </motion.p>
+                            </div>
+                        </motion.div>
+                    </AnimatePresence>
+
+                    {/* Nav arrows — liquid glass buttons */}
+                    <button
+                        onClick={goPrev}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/80 hover:bg-white/20 hover:text-white transition-all duration-300 shadow-lg"
+                        aria-label="Previous"
+                    >
+                        <span className="material-icons text-lg">chevron_left</span>
+                    </button>
+                    <button
+                        onClick={goNext}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/80 hover:bg-white/20 hover:text-white transition-all duration-300 shadow-lg"
+                        aria-label="Next"
+                    >
+                        <span className="material-icons text-lg">chevron_right</span>
+                    </button>
+                </div>
+
+                {/* Liquid Glass Dots */}
+                <div className="flex justify-center gap-2.5 mt-6">
+                    {cards.map((_, idx) => (
+                        <button
+                            key={idx}
+                            onClick={() => goTo(idx)}
+                            className={`transition-all duration-500 rounded-full ${idx === active
+                                    ? 'w-8 h-2.5 bg-gradient-to-r from-teal-400 to-emerald-400 shadow-[0_0_12px_rgba(20,184,166,0.5)]'
+                                    : 'w-2.5 h-2.5 bg-white/20 hover:bg-white/40 backdrop-blur-sm'
+                                }`}
+                            aria-label={`Go to slide ${idx + 1}`}
+                        />
                     ))}
                 </div>
 
                 {/* Card counter */}
-                <CardCounter progress={smoothProgress} totalCards={totalCards} />
+                <div className="flex justify-center mt-4">
+                    <span className="text-xs font-mono text-white/30 tracking-widest">
+                        <span className="text-teal-400/70 font-bold">{String(active + 1).padStart(2, '0')}</span>
+                        {' / '}
+                        {String(total).padStart(2, '0')}
+                    </span>
+                </div>
             </div>
         </section>
-    );
-}
-
-/* ---------- Single Card ---------- */
-interface SingleCardProps {
-    card: CardData;
-    index: number;
-    totalCards: number;
-    progress: ReturnType<typeof useSpring>;
-}
-
-function SingleCard({ card, index, totalCards, progress }: SingleCardProps) {
-    const seg = 1 / totalCards;
-    const start = index * seg;
-    const end = (index + 1) * seg;
-    const mid = (start + end) / 2;
-
-    // First card starts fully visible; others fade in
-    const isFirst = index === 0;
-    const isLast = index === totalCards - 1;
-
-    const opacity = useTransform(progress,
-        isFirst
-            ? [0, mid, end - seg * 0.15, end]
-            : isLast
-                ? [start, start + seg * 0.15, mid, 1]
-                : [start, start + seg * 0.15, mid, end - seg * 0.15, end],
-        isFirst
-            ? [1, 1, 1, 0]
-            : isLast
-                ? [0, 1, 1, 1]
-                : [0, 1, 1, 1, 0]
-    );
-    const scale = useTransform(progress,
-        isFirst
-            ? [0, mid, end]
-            : [start, start + seg * 0.2, mid, end - seg * 0.2, end],
-        isFirst
-            ? [1, 1, 0.9]
-            : [0.85, 1, 1, 1, 0.85]
-    );
-    const y = useTransform(progress,
-        isFirst
-            ? [0, mid, end]
-            : [start, start + seg * 0.25, mid, end - seg * 0.25, end],
-        isFirst
-            ? [0, 0, -60]
-            : [60, 0, 0, 0, -60]
-    );
-    const rotateY = useTransform(progress,
-        [start, mid, end],
-        [-3, 0, 3]
-    );
-    const zIndex = useTransform(progress, (p) =>
-        Math.abs(p - mid) < seg * 0.5 ? 10 : 1
-    );
-
-    return (
-        <motion.div
-            className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl"
-            style={{ opacity, scale, y, rotateY, zIndex, transformPerspective: 1200 }}
-        >
-            <img src={card.src} alt={card.alt} className="w-full h-full object-cover" loading="lazy" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
-            <div className="absolute inset-0 rounded-3xl ring-1 ring-white/20 ring-inset" />
-            <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                <p className="text-white/90 text-sm sm:text-base font-medium leading-relaxed drop-shadow-lg">
-                    {card.alt}
-                </p>
-            </div>
-        </motion.div>
-    );
-}
-
-/* ---------- Progress Dot ---------- */
-interface ProgressDotProps {
-    index: number;
-    totalCards: number;
-    progress: ReturnType<typeof useSpring>;
-}
-
-function ProgressDot({ index, totalCards, progress }: ProgressDotProps) {
-    const mid = (index + 0.5) / totalCards;
-    const threshold = 1 / (totalCards * 2);
-
-    const dotScale = useTransform(progress, (p) => Math.abs(p - mid) < threshold ? 1.8 : 1);
-    const dotOpacity = useTransform(progress, (p) => Math.abs(p - mid) < threshold ? 1 : 0.3);
-    const bgColor = useTransform(progress, (p) =>
-        Math.abs(p - mid) < threshold ? 'rgb(45,212,191)' : 'rgba(255,255,255,0.3)'
-    );
-
-    return (
-        <motion.div
-            className="w-2.5 h-2.5 rounded-full"
-            style={{ scale: dotScale, opacity: dotOpacity, backgroundColor: bgColor }}
-        />
-    );
-}
-
-/* ---------- Card Counter ---------- */
-interface CardCounterProps {
-    progress: ReturnType<typeof useSpring>;
-    totalCards: number;
-}
-
-function CardCounter({ progress, totalCards }: CardCounterProps) {
-    const currentCard = useTransform(progress, (p) =>
-        Math.min(Math.max(Math.round(p * totalCards), 1), totalCards)
-    );
-
-    return (
-        <motion.div
-            className="absolute bottom-8 right-6 sm:right-8 text-white/40 font-mono text-sm tracking-widest"
-            style={{ opacity: useTransform(progress, [0, 0.05], [0, 1]) }}
-        >
-            <motion.span className="text-teal-400 font-bold">{currentCard}</motion.span>
-            <span> / {totalCards}</span>
-        </motion.div>
     );
 }

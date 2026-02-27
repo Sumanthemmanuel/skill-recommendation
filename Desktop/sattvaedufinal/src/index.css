@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
 
 /* Enable dark mode using class selector */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -32,6 +35,7 @@
 
   /* Calming Accent Colors - Soothing, composed palette */
   --color-lavender: #A78BFA;
+  --color-silver: #C0C0C0;
   --color-lavender-light: #C4B5FD;
   --color-mint: #6EE7B7;
   --color-mint-light: #A7F3D0;
@@ -1445,4 +1449,304 @@ select {
   .team-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* =========================================
+   CALM GLASSMORPHISM DESIGN SYSTEM
+   Apple-inspired liquid glass aesthetics
+   ========================================= */
+
+@keyframes mesh-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-calm-mesh {
+  background: linear-gradient(-45deg,
+      #98ddca,
+      /* Vibrant Mint */
+      #d5e0ff,
+      /* Rich Baby Blue */
+      #e8dbff,
+      /* Soft Purple */
+      #ffedd5
+      /* Warm Peach */
+    );
+  background-size: 400% 400%;
+  animation: mesh-gradient 20s ease infinite;
+}
+
+/* Global Font Overrides for Sattva Club Scope */
+.sattva-club-scope *:not(.material-icons):not(.material-icons-outlined) {
+  font-family: 'Outfit', sans-serif !important;
+}
+
+/* Ensure Material Icons are NEVER overridden */
+.material-icons,
+.material-icons-outlined,
+.material-icons-sharp,
+.material-icons-round {
+  font-family: 'Material Icons' !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  word-wrap: normal !important;
+  white-space: nowrap !important;
+  direction: ltr !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'liga';
+}
+
+/* Standard Material Icons rule - ensure it's not buried */
+.material-icons,
+.material-icons-outlined {
+  font-family: 'Material Icons' !important;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* Hide global chatbot when in Sattva Club scope using standard class selector if possible */
+.hide-global-chatbot {
+  display: none !important;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+}
+
+.glass-calm {
+  background: rgba(255, 255, 255, 0.05);
+  /* Extremely transparent */
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+}
+
+.glass-calm-pill {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(25px) saturate(200%);
+  -webkit-backdrop-filter: blur(25px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 9999px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.06);
+}
+
+/* Specific Chat Button: Solid & Vibrant for absolute visibility */
+.btn-chat-vibrant {
+  background: #10b981 !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 30px -5px rgba(16, 185, 129, 0.6) !important;
+  border: none !important;
+  font-weight: 800 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-chat-vibrant:hover {
+  background: #059669 !important;
+  transform: translateY(-2px);
+}
+
+/* Chat Specific Glass */
+.glass-bubble-bot {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px 20px 20px 4px;
+  color: #334155;
+  /* Muted slate gray */
+}
+
+.glass-bubble-user {
+  background: rgba(186, 230, 253, 0.4);
+  /* Soft blue tint */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px 20px 4px 20px;
+  color: #1e293b;
+}
+
+.glass-input-capsule {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+}
+
+/* Fluid Typing Indicator */
+.typing-orb {
+  width: 8px;
+  height: 8px;
+  margin: 0 3px;
+  background: rgba(100, 116, 139, 0.5);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+@keyframes merge-orbs {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+}
+
+.typing-orb:nth-child(1) {
+  animation: merge-orbs 1.2s infinite 0s;
+}
+
+.typing-orb:nth-child(2) {
+  animation: merge-orbs 1.2s infinite 0.2s;
+}
+
+.typing-orb:nth-child(3) {
+  animation: merge-orbs 1.2s infinite 0.4s;
+}
+
+/* Scroll Mask for Glass Header */
+.glass-header-mask {
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+/* Crisis Banner */
+.glass-crisis-banner {
+  background: rgba(254, 226, 226, 0.6);
+  /* Warm red tint */
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+/* ═══════════════════════════════════════════════════════
+   Apple Liquid Glass Design System
+   ═══════════════════════════════════════════════════════ */
+
+/* Base Liquid Glass */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Dark variant */
+.liquid-glass-dark {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Card with hover effect */
+.liquid-glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.liquid-glass-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.12),
+    0 0 40px rgba(20, 184, 166, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: translateY(-4px);
+}
+
+/* Animated gradient border */
+.liquid-glass-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.3),
+      rgba(255, 255, 255, 0.05),
+      rgba(20, 184, 166, 0.2),
+      rgba(255, 255, 255, 0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Liquid glass button */
+.liquid-glass-btn {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.liquid-glass-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Inner glass reflection highlight */
+.liquid-glass-shine {
+  position: relative;
+}
+
+.liquid-glass-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.12),
+      transparent);
+  border-radius: inherit;
+  pointer-events: none;
 }

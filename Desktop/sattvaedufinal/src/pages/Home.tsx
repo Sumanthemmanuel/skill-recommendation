@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import ScrollCardStack from '../components/ui/ScrollCardStack';
 
 import TherapeuticHero3D from '../components/ui/TherapeuticHero3D';
@@ -12,6 +12,8 @@ import quote2 from '../assets/quote-2.jpg';
 import quote3 from '../assets/quote-3.jpg';
 import quote4 from '../assets/quote-4.jpg';
 
+import whiskGif from '../assets/Whisk_qwo4udn1gtnjhzyj1iymbjytazmjrtlmnmmj1yy.gif';
+
 // Card data for scroll animation
 const quoteCards = [
     { src: quote1, alt: "Don't give a thousand thoughts to one single worry" },
@@ -20,10 +22,67 @@ const quoteCards = [
     { src: quote4, alt: "Your calm mind is the ultimate weapon against your challenges" },
 ];
 
+const MagneticButton: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className }) => {
+    const ref = useRef<HTMLDivElement>(null);
+    const [position, setPosition] = useState({ x: 0, y: 0 });
+
+    const handleMouse = (e: React.MouseEvent) => {
+        const { clientX, clientY } = e;
+        const { height, width, left, top } = ref.current!.getBoundingClientRect();
+        const middleX = clientX - (left + width / 2);
+        const middleY = clientY - (top + height / 2);
+        setPosition({ x: middleX * 0.3, y: middleY * 0.3 });
+    };
+
+    const reset = () => setPosition({ x: 0, y: 0 });
+
+    const { x, y } = position;
+
+    return (
+        <motion.div
+            ref={ref}
+            onMouseMove={handleMouse}
+            onMouseLeave={reset}
+            animate={{ x, y }}
+            transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
+            className={className}
+        >
+            {children}
+        </motion.div>
+    );
+};
+
 export default function Home() {
     const { t } = useTranslation();
     const videoRef = useRef<HTMLVideoElement>(null);
+    const sectionRef = useRef<HTMLElement>(null);
+    const heroRef = useRef<HTMLDivElement>(null);
     const [isMuted, setIsMuted] = useState(true);
+
+    // Main Hero Parallax
+    const { scrollYProgress: heroScroll } = useScroll({
+        target: heroRef,
+        offset: ["start start", "end start"]
+    });
+
+    const heroScale = useTransform(heroScroll, [0, 1], [1, 0.85]);
+    const heroOpacity = useTransform(heroScroll, [0, 0.85], [1, 0]);
+    const heroContentY = useTransform(heroScroll, [0, 1], [0, 150]);
+    const videoScale = useTransform(heroScroll, [0, 1], [1, 1.15]);
+
+    // Multi-layered parallax factors
+    const layer1Y = useTransform(heroScroll, [0, 1], [0, -50]);
+    const layer2Y = useTransform(heroScroll, [0, 1], [0, -120]);
+    const layer3Y = useTransform(heroScroll, [0, 1], [0, -200]);
+
+    // Scrolling animation for whisk gif
+    const { scrollYProgress } = useScroll({
+        target: sectionRef,
+        offset: ["start end", "end start"]
+    });
+
+    const rotate = useTransform(scrollYProgress, [0, 1], [0, 360]);
+    const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.8, 1.1, 0.8]);
 
     // Handle video ended - force replay as backup for loop
     const handleVideoEnded = () => {
@@ -59,12 +118,26 @@ export default function Home() {
         }
     };
 
+    const { scrollYProgress: smoothProgress } = useScroll();
+    const scaleX = useSpring(smoothProgress, {
+        stiffness: 100,
+        damping: 30,
+        restDelta: 0.001
+    });
+
     return (
-        <div className="min-h-screen">
+        <div className="min-h-screen bg-white dark:bg-gray-950 overflow-x-hidden">
+            {/* Ultra-Premium Scroll Progress */}
+            <motion.div
+                className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary via-emerald-400 to-teal-500 z-[100] origin-left"
+                style={{ scaleX }}
+            />
+
             {/* Hero Section with Video Background */}
-            <div className="min-h-screen flex flex-col items-center justify-center px-6 relative overflow-hidden">
+            <div ref={heroRef} className="min-h-screen flex flex-col items-center justify-center px-6 relative overflow-hidden">
                 {/* Video Background - Infinite Loop with Audio */}
-                <video
+                <motion.video
+                    style={{ scale: videoScale }}
                     ref={videoRef}
                     autoPlay
                     loop
@@ -75,30 +148,36 @@ export default function Home() {
                     className="absolute inset-0 w-full h-full object-cover"
                     onEnded={handleVideoEnded}
                     onTimeUpdate={handleTimeUpdate}
-                    style={{
-                        willChange: 'transform',
-                        backfaceVisibility: 'hidden'
-                    }}
                 >
                     <source src="/hero-video.mp4" type="video/mp4" />
-                </video>
+                </motion.video>
                 {/* Fallback Image for browsers that don't support video */}
                 <div
                     className="absolute inset-0 bg-cover bg-center bg-no-repeat -z-10"
                     style={{ backgroundImage: "url('/hero-mountain-lake-new.jpg')" }}
                 />
-                {/* 3D Therapeutic Animation Layer */}
-                <TherapeuticHero3D />
+                {/* 3D Therapeutic Animation Layer with Parallax */}
+                <motion.div style={{ y: layer1Y }} className="absolute inset-0 pointer-events-none">
+                    <TherapeuticHero3D />
+                </motion.div>
+
+                {/* Parallax Orbs */}
+                <motion.div style={{ y: layer2Y }} className="absolute inset-0 pointer-events-none">
+                    <div className="absolute top-[20%] left-[15%] w-64 h-64 bg-primary/20 rounded-full blur-[100px] animate-pulse" />
+                    <div className="absolute bottom-[25%] right-[10%] w-80 h-80 bg-teal-500/10 rounded-full blur-[120px]" />
+                </motion.div>
+
                 {/* Dark Overlay for better text readability */}
-                <div className="absolute inset-0 bg-black/40" />
+                <div className="absolute inset-0 bg-black/45" />
+
                 {/* Watermark Cover - Bottom Left */}
                 <div className="absolute bottom-0 left-0 w-64 h-32 bg-gradient-to-tr from-black/90 via-black/60 to-transparent" />
                 {/* Watermark Cover - Bottom Right */}
                 <div className="absolute bottom-0 right-0 w-64 h-32 bg-gradient-to-tl from-black/90 via-black/60 to-transparent" />
                 {/* Gradient overlay for smooth transition */}
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80" />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/90" />
                 {/* Top gradient for natural blend */}
-                <div className="absolute inset-0 bg-gradient-to-t from-transparent via-transparent to-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-transparent via-transparent to-black/40" />
 
                 {/* Sound Toggle Button */}
                 <motion.button
@@ -106,7 +185,7 @@ export default function Home() {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 1, duration: 0.5 }}
-                    className="absolute bottom-6 right-6 z-20 flex items-center gap-2 px-4 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white hover:bg-white/20 transition-all duration-300 shadow-lg"
+                    className="absolute bottom-10 right-10 z-30 flex items-center gap-2 px-4 py-3 liquid-glass-btn rounded-full text-white shadow-lg"
                     aria-label={isMuted ? "Unmute video" : "Mute video"}
                 >
                     <span className="material-icons text-xl">
@@ -118,7 +197,10 @@ export default function Home() {
                 </motion.button>
 
 
-                <div className="relative z-10 text-center max-w-4xl mx-auto">
+                <motion.div
+                    style={{ scale: heroScale, opacity: heroOpacity, y: heroContentY }}
+                    className="relative z-10 text-center max-w-4xl mx-auto"
+                >
                     {/* Logo */}
                     <div>
                         <img
@@ -144,209 +226,262 @@ export default function Home() {
                     </p>
 
                     {/* CTA Buttons */}
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 1.2, duration: 0.8 }}
+                        className="flex flex-col sm:flex-row items-center justify-center gap-6"
+                    >
+                        <MagneticButton>
+                            <Link
+                                to="/disclaimer"
+                                className="group px-10 py-5 bg-primary hover:bg-primary/95 text-white font-bold rounded-2xl shadow-2xl shadow-primary/40 flex items-center gap-3 transition-all duration-300"
+                            >
+                                <span className="material-icons text-2xl">psychology</span>
+                                <span className="text-lg uppercase tracking-widest">{t('home.takeAssessment')}</span>
+                                <motion.span
+                                    className="material-icons text-2xl"
+                                    animate={{ x: [0, 5, 0] }}
+                                    transition={{ repeat: Infinity, duration: 1.5 }}
+                                >
+                                    arrow_forward
+                                </motion.span>
+                            </Link>
+                        </MagneticButton>
+                        <MagneticButton>
+                            <Link
+                                to="/about"
+                                className="px-10 py-5 border-2 border-white/30 text-white hover:bg-white/10 font-bold rounded-2xl backdrop-blur-md transition-all duration-300 uppercase tracking-widest text-lg"
+                            >
+                                {t('home.learnMore')}
+                            </Link>
+                        </MagneticButton>
+                    </motion.div>
+                </motion.div>
+
+                {/* Glass Navigation Dock */}
+                <motion.div
+                    initial={{ opacity: 0, y: 50 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.5, duration: 1, type: "spring" }}
+                    className="absolute bottom-12 left-1/2 -translate-x-1/2 z-40 hidden md:block"
+                >
+                    <div className="flex items-center gap-2 p-2 liquid-glass-dark liquid-glass-shine rounded-[2rem] shadow-2xl shadow-black/50">
+                        {['Framework', 'Impact', 'Mission'].map((item, i) => (
+                            <button
+                                key={item}
+                                onClick={() => {
+                                    const el = document.getElementById(item.toLowerCase());
+                                    el?.scrollIntoView({ behavior: 'smooth' });
+                                }}
+                                className="px-6 py-3 text-xs font-black text-white/60 hover:text-white uppercase tracking-[0.2em] transition-colors rounded-full hover:bg-white/5"
+                            >
+                                {item}
+                            </button>
+                        ))}
+                        <div className="w-[1px] h-4 bg-white/10 mx-2" />
                         <Link
-                            to="/disclaimer"
-                            className="group px-8 py-4 bg-primary hover:bg-primary/90 text-white font-bold rounded-full shadow-lg hover:shadow-xl shadow-primary/40 flex items-center gap-2 transition-all duration-300"
+                            to="/sattva-club"
+                            className="px-6 py-3 text-xs font-black text-primary uppercase tracking-[0.2em] transition-all rounded-full hover:bg-primary/10"
                         >
-                            <span className="material-icons">psychology</span>
-                            {t('home.takeAssessment')}
-                            <span className="material-icons">arrow_forward</span>
-                        </Link>
-                        <Link
-                            to="/about"
-                            className="px-8 py-4 border-2 border-white/50 text-white hover:bg-white/20 font-bold rounded-full backdrop-blur-sm transition-all duration-300"
-                        >
-                            {t('home.learnMore')}
+                            Sattva Club
                         </Link>
                     </div>
-
-
-                </div>
+                </motion.div>
             </div>
 
 
             {/* Heroic Quote Section */}
-            <section className="min-h-screen relative bg-gradient-to-b from-gray-900 via-gray-800 to-black overflow-hidden flex items-center justify-center">
-                {/* Animated Background Particles */}
-                <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    {[...Array(20)].map((_, i) => (
+            <section id="impact" className="min-h-screen relative bg-gradient-to-b from-gray-900 via-gray-800 to-black overflow-hidden flex items-center justify-center py-24">
+                {/* Reveal Wrap */}
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 0.8 }}
+                    className="relative z-10 w-full"
+                >
+                    {/* Animated Background Particles */}
+                    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                        {[...Array(20)].map((_, i) => (
+                            <motion.div
+                                key={i}
+                                className="absolute w-2 h-2 bg-primary/20 rounded-full"
+                                style={{
+                                    left: `${Math.random() * 100}%`,
+                                    top: `${Math.random() * 100}%`,
+                                }}
+                                animate={{
+                                    y: [0, -30, 0],
+                                    opacity: [0.2, 0.8, 0.2],
+                                    scale: [1, 1.5, 1],
+                                }}
+                                transition={{
+                                    duration: 3 + Math.random() * 2,
+                                    repeat: Infinity,
+                                    delay: Math.random() * 2,
+                                    ease: "easeInOut"
+                                }}
+                            />
+                        ))}
+                    </div>
+
+                    {/* Glowing orbs background */}
+                    <div className="absolute inset-0 pointer-events-none">
                         <motion.div
-                            key={i}
-                            className="absolute w-2 h-2 bg-primary/20 rounded-full"
-                            style={{
-                                left: `${Math.random() * 100}%`,
-                                top: `${Math.random() * 100}%`,
-                            }}
+                            className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
                             animate={{
-                                y: [0, -30, 0],
-                                opacity: [0.2, 0.8, 0.2],
-                                scale: [1, 1.5, 1],
+                                scale: [1, 1.2, 1],
+                                opacity: [0.3, 0.5, 0.3],
                             }}
-                            transition={{
-                                duration: 3 + Math.random() * 2,
-                                repeat: Infinity,
-                                delay: Math.random() * 2,
-                                ease: "easeInOut"
-                            }}
+                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                         />
-                    ))}
-                </div>
+                        <motion.div
+                            className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-secondary/10 rounded-full blur-3xl"
+                            animate={{
+                                scale: [1.2, 1, 1.2],
+                                opacity: [0.4, 0.2, 0.4],
+                            }}
+                            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                        />
+                    </div>
 
-                {/* Glowing orbs background */}
-                <div className="absolute inset-0 pointer-events-none">
-                    <motion.div
-                        className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
-                        animate={{
-                            scale: [1, 1.2, 1],
-                            opacity: [0.3, 0.5, 0.3],
-                        }}
-                        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                    />
-                    <motion.div
-                        className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-secondary/10 rounded-full blur-3xl"
-                        animate={{
-                            scale: [1.2, 1, 1.2],
-                            opacity: [0.4, 0.2, 0.4],
-                        }}
-                        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                    />
-                </div>
-
-                {/* Quote Content */}
-                <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-                    {/* Decorative Quote Mark */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, ease: "backOut" }}
-                        className="mb-8"
-                    >
-                        <span className="text-8xl md:text-9xl text-primary/30 font-serif">"</span>
-                    </motion.div>
-
-                    {/* Main Quote */}
-                    <motion.h2
-                        initial={{ opacity: 0, y: 50 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
-                        className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-8"
-                    >
-                        <motion.span
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: 0.5 }}
-                            className="text-gray-300"
-                        >
-                            {t('home.heroQuote.line1')}
-                        </motion.span>
-                        <br />
-                        <motion.span
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: 0.9 }}
-                            className="text-primary"
-                        >
-                            {t('home.heroQuote.line2')}
-                        </motion.span>
-                        <motion.span
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: 1.3 }}
-                            className="text-white"
-                        >
-                            {" "}—{" "}
-                        </motion.span>
-                        <br />
-                        <motion.span
-                            initial={{ opacity: 0, scale: 0.8 }}
+                    {/* Quote Content */}
+                    <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
+                        {/* Decorative Quote Mark */}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 1, delay: 1.6, type: "spring", bounce: 0.3 }}
-                            className="bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent"
+                            transition={{ duration: 0.8, ease: "backOut" }}
+                            className="mb-8"
                         >
-                            {t('home.heroQuote.line3')}
-                        </motion.span>
-                    </motion.h2>
+                            <span className="text-8xl md:text-9xl text-primary/30 font-serif">"</span>
+                        </motion.div>
 
-                    {/* Glowing Line Divider */}
-                    <motion.div
-                        initial={{ width: 0, opacity: 0 }}
-                        whileInView={{ width: "200px", opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1.2, delay: 2, ease: "easeOut" }}
-                        className="h-1 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto mb-8"
-                    />
-
-                    {/* Subtitle */}
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, delay: 2.3 }}
-                        className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto"
-                    >
-                        {t('home.heroQuote.subtitle')}
-                    </motion.p>
-
-                    {/* CTA Button */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, delay: 2.6 }}
-                        className="mt-12"
-                    >
-                        <Link
-                            to="/disclaimer"
-                            className="group relative inline-flex items-center gap-4 px-10 py-5 bg-gradient-to-r from-primary via-primary/90 to-secondary hover:from-primary/90 hover:via-secondary hover:to-secondary text-white font-bold text-lg rounded-full shadow-2xl shadow-primary/40 hover:shadow-secondary/60 transition-all duration-500 hover:-translate-y-1 overflow-hidden"
+                        {/* Main Quote */}
+                        <motion.h2
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
+                            className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-8"
                         >
-                            {/* Glossy shine overlay */}
-                            <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
-
-                            {/* Icon with glass container */}
                             <motion.span
-                                className="relative flex items-center justify-center w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm shadow-inner border border-white/30 group-hover:bg-white/30 transition-all duration-300"
-                                animate={{ scale: [1, 1.05, 1] }}
-                                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                                initial={{ opacity: 0 }}
+                                whileInView={{ opacity: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.8, delay: 0.5 }}
+                                className="text-gray-300"
                             >
-                                <span className="material-icons text-xl drop-shadow-lg">favorite</span>
+                                {t('home.heroQuote.line1')}
                             </motion.span>
-
-                            <span className="relative z-10 drop-shadow-md">{t('home.heroQuote.cta')}</span>
-
-                            {/* Arrow icon with glass container */}
+                            <br />
                             <motion.span
-                                className="relative flex items-center justify-center w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm shadow-inner border border-white/30 group-hover:bg-white/30 transition-all duration-300"
-                                animate={{ x: [0, 4, 0] }}
-                                transition={{ duration: 1.5, repeat: Infinity }}
+                                initial={{ opacity: 0 }}
+                                whileInView={{ opacity: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.8, delay: 0.9 }}
+                                className="text-primary"
                             >
-                                <span className="material-icons text-xl drop-shadow-lg">arrow_forward</span>
+                                {t('home.heroQuote.line2')}
                             </motion.span>
-                        </Link>
-                    </motion.div>
-                </div>
+                            <motion.span
+                                initial={{ opacity: 0 }}
+                                whileInView={{ opacity: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.8, delay: 1.3 }}
+                                className="text-white"
+                            >
+                                {" "}—{" "}
+                            </motion.span>
+                            <br />
+                            <motion.span
+                                initial={{ opacity: 0, scale: 0.8 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 1, delay: 1.6, type: "spring", bounce: 0.3 }}
+                                className="bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent"
+                            >
+                                {t('home.heroQuote.line3')}
+                            </motion.span>
+                        </motion.h2>
+
+                        {/* Glowing Line Divider */}
+                        <motion.div
+                            initial={{ width: 0, opacity: 0 }}
+                            whileInView={{ width: "200px", opacity: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 1.2, delay: 2, ease: "easeOut" }}
+                            className="h-1 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto mb-8"
+                        />
+
+                        {/* Subtitle */}
+                        <motion.p
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.8, delay: 2.3 }}
+                            className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto"
+                        >
+                            {t('home.heroQuote.subtitle')}
+                        </motion.p>
+
+                        {/* CTA Button */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.8, delay: 2.6 }}
+                            className="mt-12"
+                        >
+                            <Link
+                                to="/disclaimer"
+                                className="group relative inline-flex items-center gap-4 px-10 py-5 bg-gradient-to-r from-primary via-primary/90 to-secondary hover:from-primary/90 hover:via-secondary hover:to-secondary text-white font-bold text-lg rounded-full shadow-2xl shadow-primary/40 hover:shadow-secondary/60 transition-all duration-500 hover:-translate-y-1 overflow-hidden"
+                            >
+                                {/* Glossy shine overlay */}
+                                <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
+
+                                {/* Icon with glass container */}
+                                <motion.span
+                                    className="relative flex items-center justify-center w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm shadow-inner border border-white/30 group-hover:bg-white/30 transition-all duration-300"
+                                    animate={{ scale: [1, 1.05, 1] }}
+                                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                                >
+                                    <span className="material-icons text-xl drop-shadow-lg">favorite</span>
+                                </motion.span>
+
+                                <span className="relative z-10 drop-shadow-md">{t('home.heroQuote.cta')}</span>
+
+                                {/* Arrow icon with glass container */}
+                                <motion.span
+                                    className="relative flex items-center justify-center w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm shadow-inner border border-white/30 group-hover:bg-white/30 transition-all duration-300"
+                                    animate={{ x: [0, 4, 0] }}
+                                    transition={{ duration: 1.5, repeat: Infinity }}
+                                >
+                                    <span className="material-icons text-xl drop-shadow-lg">arrow_forward</span>
+                                </motion.span>
+                            </Link>
+                        </motion.div>
+                    </div>
+                </motion.div>
             </section>
 
             {/* Scroll Card Stack Section */}
             <ScrollCardStack cards={quoteCards} />
 
             {/* Features Section */}
-            <section className="py-24 px-6 relative overflow-hidden">
-                {/* Aurora Background */}
-                <div className="absolute inset-0 bg-aurora" />
-                <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-transparent to-white/90 dark:from-gray-900/95 dark:via-transparent dark:to-gray-900/95" />
+            <section className="py-24 px-6 relative overflow-hidden bg-white/50 dark:bg-gray-950/50">
+                <motion.div
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 0.8 }}
+                    className="max-w-6xl mx-auto relative z-10"
+                >
+                    {/* Aurora Background */}
+                    <div className="absolute inset-0 bg-aurora opacity-30" />
 
-                {/* Decorative Blobs - Calming colors */}
-                <div className="absolute top-20 left-10 w-72 h-72 rounded-full bg-purple-200/30 dark:bg-purple-900/15 blur-3xl animate-blob" />
-                <div className="absolute bottom-20 right-10 w-72 h-72 rounded-full bg-teal-200/30 dark:bg-teal-900/15 blur-3xl animate-blob animation-delay-2000" />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-blue-200/20 dark:bg-blue-900/10 blur-3xl animate-blob animation-delay-4000" />
-                <div className="max-w-6xl mx-auto relative z-10">
                     <h2 className="font-display text-4xl md:text-5xl text-center text-gray-900 dark:text-white font-bold mb-16">
                         {t('home.whyChoose')}
                     </h2>
@@ -389,13 +524,10 @@ export default function Home() {
                                 transition={{ delay: index * 0.1 }}
                                 className={`relative p-8 rounded-3xl ${feature.bg} border ${feature.border} shadow-lg hover:shadow-2xl ${feature.glow} transition-all duration-500 group overflow-hidden backdrop-blur-sm hover-lift`}
                             >
-                                {/* Hover Gradient Overlay */}
                                 <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`} />
-
                                 <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center text-white mb-6 shadow-md transform group-hover:scale-110 transition-transform duration-300`}>
                                     <span className="material-icons text-3xl">{feature.icon}</span>
                                 </div>
-
                                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
                                     {t(feature.titleKey)}
                                 </h3>
@@ -405,138 +537,95 @@ export default function Home() {
                             </motion.div>
                         ))}
                     </div>
-                </div>
+                </motion.div>
             </section>
 
-            {/* Team Assessment Portal Section - Visible to All */}
+            {/* Team Assessment Portal Section */}
             <section className="py-24 px-6 relative overflow-hidden bg-gradient-to-br from-gray-900 via-slate-900 to-gray-800">
-                {/* Animated background elements */}
-                <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    {[...Array(10)].map((_, i) => (
-                        <motion.div
-                            key={`team-particle-${i}`}
-                            className="absolute w-1 h-1 bg-primary/30 rounded-full"
-                            style={{
-                                left: `${Math.random() * 100}%`,
-                                top: `${Math.random() * 100}%`,
-                            }}
-                            animate={{
-                                y: [0, -20, 0],
-                                opacity: [0.2, 0.6, 0.2],
-                            }}
-                            transition={{
-                                duration: 3 + Math.random() * 2,
-                                repeat: Infinity,
-                                delay: Math.random() * 2,
-                            }}
-                        />
-                    ))}
-                </div>
-
-                <div className="max-w-4xl mx-auto relative z-10">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        className="relative p-8 md:p-12 rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl overflow-hidden group"
-                    >
-                        {/* Gradient overlay on hover */}
+                <motion.div
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 0.8 }}
+                    className="max-w-4xl mx-auto relative z-10"
+                >
+                    <div className="relative p-8 md:p-12 rounded-3xl liquid-glass-dark liquid-glass-shine liquid-glass-border shadow-2xl overflow-hidden group">
                         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-teal-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                        {/* Security Badge */}
-                        <div className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 bg-amber-500/20 border border-amber-500/30 rounded-full">
-                            <span className="material-icons text-amber-400 text-sm">lock</span>
-                            <span className="text-amber-300 text-xs font-medium">Authorized Access Only</span>
-                        </div>
-
-                        <div className="flex flex-col md:flex-row items-center gap-8">
-                            {/* Icon */}
+                        <div className="flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
                             <motion.div
-                                animate={{
-                                    scale: [1, 1.05, 1],
-                                    rotate: [0, 2, -2, 0]
-                                }}
+                                animate={{ scale: [1, 1.05, 1] }}
                                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                                className="flex-shrink-0 w-24 h-24 rounded-2xl bg-gradient-to-br from-primary to-teal-500 flex items-center justify-center shadow-lg shadow-primary/30"
+                                className="flex-shrink-0 w-24 h-24 rounded-2xl bg-gradient-to-br from-primary to-teal-500 flex items-center justify-center shadow-lg"
                             >
                                 <span className="material-icons text-5xl text-white">assessment</span>
                             </motion.div>
-
-                            {/* Content */}
-                            <div className="flex-1 text-center md:text-left">
-                                <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
-                                    Team Competency Assessment
-                                </h3>
-                                <p className="text-gray-300 text-lg mb-2">
-                                    Internal evaluation portal for Sattva Edu team members
-                                </p>
-                                <p className="text-gray-400 text-sm">
-                                    25 questions • 45 minutes • Proctored environment • One-time assessment
-                                </p>
+                            <div className="flex-1">
+                                <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">Team Assessment Portal</h3>
+                                <p className="text-gray-300 text-lg">Internal evaluation for Sattva Edu members.</p>
                             </div>
-
-                            {/* CTA Button */}
-                            <Link
-                                to="/team-login"
-                                className="flex-shrink-0 group/btn relative inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-primary to-teal-500 text-white font-bold rounded-xl shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 transition-all duration-300 hover:-translate-y-1"
-                            >
-                                <span className="material-icons">login</span>
+                            <Link to="/team-login" className="px-8 py-4 bg-white text-gray-950 font-bold rounded-xl shadow-lg transition-transform hover:-translate-y-1">
                                 Access Portal
-                                <motion.span
-                                    className="material-icons"
-                                    animate={{ x: [0, 4, 0] }}
-                                    transition={{ duration: 1.5, repeat: Infinity }}
-                                >
-                                    arrow_forward
-                                </motion.span>
                             </Link>
                         </div>
+                    </div>
+                </motion.div>
+            </section>
 
-                        {/* Info Footer */}
-                        <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 text-sm text-gray-400">
-                            <div className="flex items-center gap-2">
-                                <span className="material-icons text-green-400 text-base">verified_user</span>
-                                Secure Login
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <span className="material-icons text-blue-400 text-base">videocam</span>
-                                Webcam Proctoring
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <span className="material-icons text-purple-400 text-base">timer</span>
-                                Time Tracked
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <span className="material-icons text-amber-400 text-base">workspace_premium</span>
-                                Role Allocation
-                            </div>
-                        </div>
+            {/* Sattva Club Coming Soon Section */}
+            <section ref={sectionRef} className="py-24 px-6 relative overflow-hidden bg-slate-50 dark:bg-gray-900">
+                <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+                    <motion.div
+                        initial={{ opacity: 0, x: -50 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8 }}
+                        className="flex-1"
+                    >
+                        <h2 className="font-display text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+                            Elevate Your Experience with <span className="text-primary">Sattva Club</span>
+                        </h2>
+                        <p className="text-xl text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+                            Join our exclusive community for premium mental health experiences.
+                        </p>
+                        <Link to="/sattva-club" className="inline-flex items-center gap-3 px-8 py-4 bg-gray-950 dark:bg-white dark:text-gray-900 text-white font-bold rounded-2xl shadow-xl transition-all hover:-translate-y-1">
+                            Explore Sattva Club <span className="material-icons">open_in_new</span>
+                        </Link>
+                    </motion.div>
+
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8 }}
+                        className="flex-1 relative flex items-center justify-center"
+                    >
+                        <motion.div style={{ rotate, scale }} className="relative w-full max-w-md aspect-square">
+                            <motion.img src={whiskGif} alt="Sattva Whisk" className="w-full h-full object-contain rounded-3xl shadow-2xl" />
+                        </motion.div>
                     </motion.div>
                 </div>
             </section>
 
-            {/* CTA Section */}
-            <section className="py-20 px-6 relative overflow-hidden">
-                <div className="max-w-4xl mx-auto text-center">
-                    <div className="relative p-10 md:p-14 rounded-3xl bg-gradient-to-r from-primary via-lavender to-mint text-white shadow-2xl shadow-primary/20 overflow-hidden group">
-                        {/* Animated shimmer overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                        <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
-                            {t('home.readyToBegin')}
-                        </h2>
-                        <p className="text-lg text-blue-100 mb-8 max-w-xl mx-auto">
-                            {t('home.readyDescription')}
-                        </p>
-                        <Link
-                            to="/disclaimer"
-                            className="inline-flex items-center gap-2 px-8 py-4 bg-white text-primary hover:bg-gray-100 font-bold rounded-full shadow-lg"
-                        >
-                            <span className="material-icons">spa</span>
-                            {t('home.startAssessment')}
-                        </Link>
+            {/* Ready to Begin Section */}
+            <section className="py-24 px-6">
+                <motion.div
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8 }}
+                    className="max-w-5xl mx-auto text-center"
+                >
+                    <div className="relative p-12 md:p-20 rounded-[3rem] bg-gradient-to-r from-primary to-brand-light text-white shadow-2xl shadow-primary/20 overflow-hidden group">
+                        <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-10 transition-opacity duration-500" />
+                        <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter italic mb-8 italic">{t('home.readyToBegin')}</h2>
+                        <MagneticButton className="inline-block">
+                            <Link to="/disclaimer" className="inline-flex items-center gap-4 px-12 py-6 bg-white text-primary font-black uppercase tracking-widest rounded-2xl shadow-xl transition-transform hover:scale-105">
+                                <span className="material-icons text-2xl">spa</span>
+                                {t('home.startAssessment')}
+                            </Link>
+                        </MagneticButton>
                     </div>
-                </div>
+                </motion.div>
             </section>
         </div>
     );

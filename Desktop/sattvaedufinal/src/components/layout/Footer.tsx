@@ -29,7 +29,7 @@ export default function Footer() {
                 {/* Social links */}
                 <div className="flex space-x-6">
                     <a
-                        href="https://facebook.com"
+                        href="https://www.facebook.com/share/1E1bBBJmSM/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-gray-400 hover:text-primary dark:text-gray-500 dark:hover:text-primary transition-colors transform hover:-translate-y-1 duration-200"
