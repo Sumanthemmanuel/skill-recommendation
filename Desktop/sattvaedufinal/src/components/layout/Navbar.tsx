@@ -11,7 +11,7 @@ export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [showUserMenu, setShowUserMenu] = useState(false);
-    const [hoveredPath, setHoveredPath] = useState<string | null>(null); // State for sliding glass effect
+    const [hoveredPath, setHoveredPath] = useState<string | null>(null);
     const { theme, toggleTheme } = useTheme();
     const { user, isAuthenticated, logout } = useAuth();
     const location = useLocation();
@@ -46,22 +46,22 @@ export default function Navbar() {
         setIsMobileMenuOpen(false);
     }, [location]);
 
-    const navClasses = isHomePage && !isScrolled
-        ? 'bg-white/8 dark:bg-white/5 backdrop-blur-[24px] border border-white/20 dark:border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.3)] text-white' // Ultra transparent water-like glass
-        : 'bg-white/50 dark:bg-white/10 backdrop-blur-[24px] border border-gray-200/50 dark:border-white/15 shadow-[0_4px_24px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.5)] text-gray-800 dark:text-white'; // Light mode with visible glass
+    // Ultra Premium: dynamic classes based on scroll/page
+    const navBaseClasses = isHomePage && !isScrolled
+        ? 'navbar-premium navbar-noise border-white/30 text-white'
+        : 'navbar-premium navbar-noise text-gray-800 dark:text-white';
 
     // Hide navbar on mobile during assessment
     if (isAssessmentPage) {
         return (
-            <nav className="hidden md:fixed md:block top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-7xl z-50 rounded-full transition-all duration-500 py-3 px-8 bg-white/50 dark:bg-white/10 backdrop-blur-[24px] border border-gray-200/50 dark:border-white/15 shadow-[0_4px_24px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.5)] text-gray-800 dark:text-white"
-                style={{
-                    WebkitBackdropFilter: 'blur(20px) saturate(150%)',
-                    backdropFilter: 'blur(20px) saturate(150%)'
-                }}
+            <nav
+                className="hidden md:fixed md:block top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-7xl z-50 rounded-full transition-all duration-500 py-3 px-8 navbar-premium navbar-noise text-gray-800 dark:text-white"
             >
-                <div className="flex justify-between items-center">
+                <div className="noise-layer" />
+                <div className="glass-shine-layer" />
+                <div className="relative flex justify-between items-center">
                     {/* Logo */}
-                    <Link to="/" className="flex items-center gap-2">
+                    <Link to="/" className="flex items-center gap-2 logo-premium">
                         <img
                             src="/logo.png"
                             alt="Sattva Logo"
@@ -85,7 +85,7 @@ export default function Navbar() {
                                 <Link
                                     key={item.href}
                                     to={item.href}
-                                    className={`relative px-4 py-2 rounded-full transition-colors duration-200 z-10 ${isActive
+                                    className={`relative px-4 py-2 rounded-full transition-all duration-300 z-10 ${isActive
                                         ? 'font-bold'
                                         : 'opacity-80 hover:opacity-100'
                                         }`}
@@ -93,7 +93,7 @@ export default function Navbar() {
                                     {isActive && (
                                         <motion.div
                                             layoutId="active-pill-assessment"
-                                            className="absolute inset-0 bg-primary/15 dark:bg-white/20 rounded-full backdrop-blur-md border border-primary/30 dark:border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_2px_8px_rgba(107,154,196,0.2)] -z-10"
+                                            className="absolute inset-0 nav-pill-active rounded-full -z-10"
                                             transition={{ type: "spring", duration: 0.5 }}
                                         />
                                     )}
@@ -108,7 +108,7 @@ export default function Navbar() {
                         <LanguageSwitcher />
                         <button
                             onClick={toggleTheme}
-                            className="p-2 rounded-full hover:bg-white/20 dark:hover:bg-white/10 transition-colors"
+                            className="nav-action-btn p-2 rounded-full"
                             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                         >
                             <span className="material-icons text-xl">
@@ -123,19 +123,19 @@ export default function Navbar() {
 
     return (
         <>
-            <nav className={`fixed top-4 left-1/2 -translate-x-1/2 w-[95%] md:w-[90%] max-w-7xl z-50 rounded-full transition-all duration-500 py-3 px-6 md:px-8 ${navClasses}`}
-                style={{
-                    WebkitBackdropFilter: 'blur(20px) saturate(150%)',
-                    backdropFilter: 'blur(20px) saturate(150%)'
-                }}
+            <nav
+                className={`fixed top-4 left-1/2 -translate-x-1/2 w-[95%] md:w-[90%] max-w-7xl z-50 rounded-full transition-all duration-500 py-3 px-6 md:px-8 ${navBaseClasses}`}
             >
-                <div className="flex justify-between items-center">
+                <div className="noise-layer" />
+                <div className="glass-shine-layer" />
+
+                <div className="relative flex justify-between items-center">
                     {/* Logo */}
-                    <Link to="/" className="flex items-center gap-3 group">
+                    <Link to="/" className="flex items-center gap-3 group logo-premium">
                         <img
                             src="/logo.png"
                             alt="Sattva Logo"
-                            className="w-10 h-10 md:w-11 md:h-11 rounded-full object-cover shadow-sm group-hover:shadow-md transition-shadow ring-2 ring-white/30"
+                            className="w-10 h-10 md:w-11 md:h-11 rounded-full object-cover shadow-sm ring-2 ring-white/30"
                         />
                         <div className="flex flex-col">
                             <span className="font-display italic text-2xl md:text-3xl font-bold tracking-wide leading-none drop-shadow-sm">
@@ -159,7 +159,7 @@ export default function Navbar() {
                                     to={item.href}
                                     onMouseEnter={() => setHoveredPath(item.href)}
                                     onMouseLeave={() => setHoveredPath(null)}
-                                    className={`relative px-4 py-2 rounded-full transition-colors duration-200 z-10 ${isActive
+                                    className={`relative px-4 py-2 rounded-full transition-all duration-300 z-10 ${isActive
                                         ? 'font-bold'
                                         : 'opacity-80 hover:opacity-100'
                                         }`}
@@ -167,7 +167,7 @@ export default function Navbar() {
                                     {isActive && (
                                         <motion.div
                                             layoutId="active-pill"
-                                            className="absolute inset-0 bg-primary/15 dark:bg-white/20 rounded-full backdrop-blur-md border border-primary/30 dark:border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_2px_8px_rgba(107,154,196,0.2)] -z-10"
+                                            className="absolute inset-0 nav-pill-active rounded-full -z-10"
                                             transition={{ type: "spring", duration: 0.5 }}
                                         />
                                     )}
@@ -175,7 +175,7 @@ export default function Navbar() {
                                     {!isActive && isHovered && (
                                         <motion.div
                                             layoutId="hover-pill"
-                                            className="absolute inset-0 bg-gray-900/8 dark:bg-white/12 rounded-full backdrop-blur-md border border-gray-400/20 dark:border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_2px_12px_rgba(0,0,0,0.08)] -z-10"
+                                            className="absolute inset-0 bg-gray-900/8 dark:bg-white/12 rounded-full backdrop-blur-md border border-gray-400/20 dark:border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] -z-10"
                                             initial={{ opacity: 0, scale: 0.9 }}
                                             animate={{ opacity: 1, scale: 1 }}
                                             exit={{ opacity: 0, scale: 0.9 }}
@@ -195,14 +195,14 @@ export default function Navbar() {
                         <button
                             onClick={toggleTheme}
                             aria-label="Toggle theme"
-                            className="p-2 rounded-full transition-colors hover:bg-black/10 dark:hover:bg-white/20 opacity-90 hover:opacity-100"
+                            className="nav-action-btn p-2 rounded-full opacity-90 hover:opacity-100"
                         >
                             <span className="material-icons text-xl">
                                 {theme === 'dark' ? 'light_mode' : 'dark_mode'}
                             </span>
                         </button>
 
-                        {/* Language Switcher - English/Kannada */}
+                        {/* Language Switcher */}
                         <LanguageSwitcher isHomePage={false} isScrolled={true} />
 
                         {/* User menu or Login button */}
@@ -210,7 +210,7 @@ export default function Navbar() {
                             <div className="relative hidden md:block">
                                 <button
                                     onClick={() => setShowUserMenu(!showUserMenu)}
-                                    className="flex items-center gap-2 px-3 py-1.5 rounded-full transition-all duration-300 bg-white/50 dark:bg-gray-800/50 hover:bg-white/80 dark:hover:bg-gray-700 border border-white/20 dark:border-gray-600 text-gray-800 dark:text-gray-100 shadow-sm"
+                                    className="user-menu-premium flex items-center gap-2 px-3 py-1.5 rounded-full text-gray-800 dark:text-gray-100 shadow-sm"
                                 >
                                     {user.picture ? (
                                         <img src={user.picture} alt={user.name} className="w-7 h-7 rounded-full" />
@@ -228,7 +228,7 @@ export default function Navbar() {
                                             initial={{ opacity: 0, y: 10, scale: 0.95 }}
                                             animate={{ opacity: 1, y: 0, scale: 1 }}
                                             exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                                            className="absolute right-0 mt-3 w-60 bg-gradient-to-b from-white/95 to-white/85 dark:from-gray-900/95 dark:to-gray-900/85 backdrop-blur-[32px] rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.2),inset_0_1px_1px_rgba(255,255,255,0.6)] border border-white/40 dark:border-gray-700/50 overflow-hidden z-50"
+                                            className="absolute right-0 mt-3 w-60 bg-gradient-to-b from-white/95 to-white/85 dark:from-gray-900/95 dark:to-gray-900/85 backdrop-blur-[32px] rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.2)] border border-white/40 dark:border-gray-700/50 overflow-hidden z-50"
                                         >
                                             <div className="p-4 border-b border-gray-100 dark:border-gray-700/50">
                                                 <p className="font-semibold text-gray-800 dark:text-white truncate">{user.name}</p>
@@ -254,7 +254,7 @@ export default function Navbar() {
                         ) : (
                             <Link
                                 to="/login"
-                                className="hidden md:inline-block px-6 py-2 rounded-full transition-all duration-300 text-sm uppercase tracking-widest font-bold bg-gradient-to-r from-primary to-teal-600 hover:to-teal-700 text-white shadow-md hover:shadow-lg hover:-translate-y-0.5"
+                                className="hidden md:inline-block px-6 py-2 rounded-full text-sm uppercase tracking-widest font-bold text-white nav-cta-premium"
                             >
                                 {t('common.login')}
                             </Link>
@@ -263,7 +263,7 @@ export default function Navbar() {
                         {/* Mobile menu button */}
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className="md:hidden p-2 rounded-full hover:bg-black/10 dark:hover:bg-white/20 opacity-90"
+                            className="md:hidden nav-action-btn p-2 rounded-full opacity-90"
                             aria-label="Toggle menu"
                         >
                             <span className="material-icons text-3xl">
@@ -298,7 +298,7 @@ export default function Navbar() {
                             animate={{ x: 0, opacity: 1 }}
                             exit={{ x: '110%', opacity: 0 }}
                             transition={{ type: 'spring', stiffness: 350, damping: 35 }}
-                            className="fixed top-4 right-4 bottom-4 w-[85%] max-w-sm z-50 md:hidden rounded-3xl overflow-hidden"
+                            className="fixed top-20 right-4 bottom-4 w-[85%] max-w-sm z-[60] md:hidden rounded-3xl overflow-hidden navbar-noise"
                             style={{
                                 background: theme === 'dark'
                                     ? 'linear-gradient(145deg, rgba(30,41,59,0.95) 0%, rgba(15,23,42,0.98) 100%)'
@@ -308,17 +308,9 @@ export default function Navbar() {
                                 border: theme === 'dark'
                                     ? '1px solid rgba(148,163,184,0.2)'
                                     : '1px solid rgba(255,255,255,0.5)',
-                                boxShadow: theme === 'dark'
-                                    ? `0 25px 50px -12px rgba(0, 0, 0, 0.5),
-                                       0 0 0 1px rgba(148,163,184,0.1),
-                                       inset 0 1px 0 rgba(148,163,184,0.2),
-                                       inset 0 -1px 0 rgba(0,0,0,0.3)`
-                                    : `0 25px 50px -12px rgba(0, 0, 0, 0.25),
-                                       0 0 0 1px rgba(255,255,255,0.1),
-                                       inset 0 1px 0 rgba(255,255,255,0.8),
-                                       inset 0 -1px 0 rgba(255,255,255,0.3)`
                             }}
                         >
+                            <div className="noise-layer" />
                             {/* Top shine effect */}
                             <div
                                 className="absolute top-0 left-0 right-0 h-32 pointer-events-none"
@@ -336,7 +328,7 @@ export default function Navbar() {
                                     <motion.div
                                         initial={{ opacity: 0, x: -20 }}
                                         animate={{ opacity: 1, x: 0 }}
-                                        className="flex items-center gap-3"
+                                        className="flex items-center gap-3 logo-premium"
                                     >
                                         <div
                                             className="w-12 h-12 rounded-2xl flex items-center justify-center overflow-hidden"
@@ -347,9 +339,6 @@ export default function Navbar() {
                                                 border: theme === 'dark'
                                                     ? '1px solid rgba(148,163,184,0.3)'
                                                     : '1px solid rgba(255,255,255,0.5)',
-                                                boxShadow: theme === 'dark'
-                                                    ? 'inset 0 1px 0 rgba(148,163,184,0.2)'
-                                                    : 'inset 0 1px 0 rgba(255,255,255,0.5)'
                                             }}
                                         >
                                             <img
@@ -374,18 +363,7 @@ export default function Navbar() {
                                         whileHover={{ scale: 1.1 }}
                                         whileTap={{ scale: 0.9 }}
                                         onClick={() => setIsMobileMenuOpen(false)}
-                                        className="w-10 h-10 rounded-full flex items-center justify-center"
-                                        style={{
-                                            background: theme === 'dark'
-                                                ? 'linear-gradient(135deg, rgba(71,85,105,0.8) 0%, rgba(51,65,85,0.6) 100%)'
-                                                : 'linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.4) 100%)',
-                                            border: theme === 'dark'
-                                                ? '1px solid rgba(148,163,184,0.3)'
-                                                : '1px solid rgba(255,255,255,0.6)',
-                                            boxShadow: theme === 'dark'
-                                                ? '0 4px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(148,163,184,0.2)'
-                                                : '0 4px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8)'
-                                        }}
+                                        className="w-10 h-10 rounded-full flex items-center justify-center nav-action-btn"
                                     >
                                         <span className={`material-icons text-xl ${theme === 'dark' ? 'text-slate-300' : 'text-gray-600'}`}>close</span>
                                     </motion.button>
@@ -404,45 +382,13 @@ export default function Navbar() {
                                             >
                                                 <Link
                                                     to={item.href}
-                                                    className="relative block py-4 px-5 rounded-2xl text-lg font-semibold transition-all duration-300 group"
+                                                    className={`relative block py-4 px-5 rounded-2xl text-lg font-semibold transition-all duration-300 group ${isActive ? 'nav-pill-active' : ''}`}
                                                     style={{
-                                                        background: isActive
-                                                            ? theme === 'dark'
-                                                                ? 'linear-gradient(135deg, rgba(99,102,241,0.25) 0%, rgba(139,92,246,0.15) 100%)'
-                                                                : 'linear-gradient(135deg, rgba(107,154,196,0.25) 0%, rgba(107,154,196,0.15) 100%)'
-                                                            : 'transparent',
-                                                        border: isActive
-                                                            ? theme === 'dark'
-                                                                ? '1px solid rgba(99,102,241,0.4)'
-                                                                : '1px solid rgba(107,154,196,0.3)'
-                                                            : '1px solid transparent',
-                                                        boxShadow: isActive
-                                                            ? theme === 'dark'
-                                                                ? 'inset 0 1px 0 rgba(148,163,184,0.2), 0 4px 12px rgba(99,102,241,0.3)'
-                                                                : 'inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 12px rgba(107,154,196,0.2)'
-                                                            : 'none',
                                                         color: isActive
                                                             ? theme === 'dark' ? '#a5b4fc' : '#6B9AC4'
                                                             : theme === 'dark' ? '#cbd5e1' : '#374151'
                                                     }}
                                                 >
-                                                    {/* Hover glass effect */}
-                                                    <motion.div
-                                                        className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 -z-10"
-                                                        style={{
-                                                            background: theme === 'dark'
-                                                                ? 'linear-gradient(135deg, rgba(148,163,184,0.08) 0%, rgba(148,163,184,0.04) 100%)'
-                                                                : 'linear-gradient(135deg, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.02) 100%)',
-                                                            border: theme === 'dark'
-                                                                ? '1px solid rgba(148,163,184,0.1)'
-                                                                : '1px solid rgba(0,0,0,0.05)',
-                                                            boxShadow: theme === 'dark'
-                                                                ? 'inset 0 1px 0 rgba(148,163,184,0.15)'
-                                                                : 'inset 0 1px 0 rgba(255,255,255,0.5)'
-                                                        }}
-                                                        transition={{ duration: 0.2 }}
-                                                    />
-
                                                     <span className="flex items-center gap-3">
                                                         {isActive && (
                                                             <motion.span
@@ -478,30 +424,14 @@ export default function Navbar() {
                                     {isAuthenticated && user ? (
                                         <div className="space-y-3">
                                             <div
-                                                className="p-4 rounded-2xl"
-                                                style={{
-                                                    background: theme === 'dark'
-                                                        ? 'linear-gradient(135deg, rgba(71,85,105,0.6) 0%, rgba(51,65,85,0.4) 100%)'
-                                                        : 'linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.3) 100%)',
-                                                    border: theme === 'dark'
-                                                        ? '1px solid rgba(148,163,184,0.2)'
-                                                        : '1px solid rgba(255,255,255,0.5)',
-                                                    boxShadow: theme === 'dark'
-                                                        ? 'inset 0 1px 0 rgba(148,163,184,0.15)'
-                                                        : 'inset 0 1px 0 rgba(255,255,255,0.8)'
-                                                }}
+                                                className="p-4 rounded-2xl user-menu-premium"
                                             >
                                                 <div className="flex items-center gap-3">
                                                     {user.picture ? (
                                                         <img src={user.picture} alt={user.name} className={`w-12 h-12 rounded-full ring-2 ${theme === 'dark' ? 'ring-slate-500/50' : 'ring-white/50'}`} />
                                                     ) : (
                                                         <div
-                                                            className="w-12 h-12 rounded-full flex items-center justify-center"
-                                                            style={{
-                                                                background: theme === 'dark'
-                                                                    ? 'linear-gradient(135deg, rgba(99,102,241,0.4) 0%, rgba(139,92,246,0.3) 100%)'
-                                                                    : 'linear-gradient(135deg, rgba(107,154,196,0.3) 0%, rgba(107,154,196,0.1) 100%)'
-                                                            }}
+                                                            className="w-12 h-12 rounded-full flex items-center justify-center bg-primary/10"
                                                         >
                                                             <span className={`material-icons ${theme === 'dark' ? 'text-indigo-300' : 'text-primary'}`}>person</span>
                                                         </div>
@@ -520,7 +450,7 @@ export default function Navbar() {
                                                 }}
                                                 className="w-full py-3 px-4 rounded-2xl text-base font-semibold text-red-500 flex items-center justify-center gap-2 transition-all duration-200"
                                                 style={{
-                                                    background: 'linear-gradient(135deg, rgba(239,68,68,0.1) 0%, rgba(239,68,68,0.05) 100%)',
+                                                    background: 'rgba(239,68,68,0.1)',
                                                     border: '1px solid rgba(239,68,68,0.2)'
                                                 }}
                                             >
@@ -531,11 +461,7 @@ export default function Navbar() {
                                     ) : (
                                         <Link
                                             to="/login"
-                                            className="block w-full py-4 px-6 rounded-2xl text-lg font-bold text-white text-center transition-all duration-300"
-                                            style={{
-                                                background: 'linear-gradient(135deg, #6B9AC4 0%, #5a89b3 100%)',
-                                                boxShadow: '0 8px 24px rgba(107,154,196,0.4), inset 0 1px 0 rgba(255,255,255,0.2)'
-                                            }}
+                                            className="block w-full py-4 px-6 rounded-2xl text-lg font-bold text-white text-center nav-cta-premium"
                                         >
                                             {t('common.login')}
                                         </Link>

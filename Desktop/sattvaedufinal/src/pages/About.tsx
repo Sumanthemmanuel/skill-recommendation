@@ -80,10 +80,10 @@ export default function About() {
                 style={{ backgroundImage: "url('/about-bg-new.jpg')" }}
             />
             {/* Watermark Cover - Bottom Corners */}
-            <div className="fixed bottom-0 left-0 w-80 h-40 bg-gradient-to-tr from-white/70 dark:from-gray-900/70 via-white/30 dark:via-gray-900/30 to-transparent z-0" />
-            <div className="fixed bottom-0 right-0 w-80 h-40 bg-gradient-to-tl from-white/70 dark:from-gray-900/70 via-white/30 dark:via-gray-900/30 to-transparent z-0" />
+            <div className="fixed bottom-0 left-0 w-80 h-40 bg-gradient-to-tr from-white/70 dark:from-gray-900/70 via-white/30 dark:via-gray-900/30 to-transparent z-0 pointer-events-none" />
+            <div className="fixed bottom-0 right-0 w-80 h-40 bg-gradient-to-tl from-white/70 dark:from-gray-900/70 via-white/30 dark:via-gray-900/30 to-transparent z-0 pointer-events-none" />
             {/* Very light overlay for text readability */}
-            <div className="fixed inset-0 bg-white/10 dark:bg-gray-900/20 z-0" />
+            <div className="fixed inset-0 bg-white/10 dark:bg-gray-900/20 z-0 pointer-events-none" />
 
             {/* Hero */}
             <section className="py-16 px-6">
