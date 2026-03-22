@@ -8,16 +8,18 @@ export default function VideoLoadingScreen({ message = "Preparing your wellness 
     return (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-black">
 
-            {/* Full-screen video background */}
+            {/* Full-screen video background with CSS fallback */}
             <video
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="absolute inset-0 w-full h-full object-cover"
+                poster="/loading-poster.jpg"
+                className="absolute inset-0 w-full h-full object-cover bg-slate-900"
                 style={{
                     // Scale up video slightly to cover any watermarks at edges
                     transform: 'scale(1.1)',
+                    filter: 'brightness(0.7)'
                 }}
             >
                 <source src="/loading.mp4" type="video/mp4" />

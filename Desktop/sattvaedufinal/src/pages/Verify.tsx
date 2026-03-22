@@ -11,20 +11,55 @@ const validCertificates: Record<string, {
     type: string;
     status: 'valid' | 'expired' | 'revoked';
 }> = {
-    'SATTVA/CERT/2025/CAP-001': {
+    // Co-Founder Certificates
+    'SATTVA/CERT/2026/COF-SE': {
         name: 'Mr. Sumanth Emmanuel',
-        role: 'Captain & Co-Founder',
-        issueDate: '14th October, 2025',
-        validUntil: '14th October, 2026',
-        type: 'Certificate of Appointment - Captaincy',
+        role: 'Founder & Captain',
+        issueDate: '2nd November, 2025',
+        validUntil: 'Perpetual',
+        type: 'Certificate of Appointment - Founder',
         status: 'valid'
     },
-    'SATTVA/CERT/2026/APP-253': {
-        name: 'Document Holder',
-        role: 'Team Member',
-        issueDate: '28th January, 2026',
-        validUntil: '28th January, 2027',
-        type: 'Certificate of Appointment',
+    'SATTVA/CERT/2026/COF-DGB': {
+        name: 'Mr. Doddana Gouda Bavital',
+        role: 'Co-Founder & Club and Content Head',
+        issueDate: '2nd November, 2025',
+        validUntil: 'Perpetual',
+        type: 'Certificate of Appointment - Co-Founder',
+        status: 'valid'
+    },
+    'SATTVA/CERT/2026/COF-SN': {
+        name: 'Mr. Sumant Nilavani',
+        role: 'Co-Founder & Research Head',
+        issueDate: '2nd November, 2025',
+        validUntil: 'Perpetual',
+        type: 'Certificate of Appointment - Co-Founder',
+        status: 'valid'
+    },
+    'SATTVA/CERT/2026/COF-SSD': {
+        name: 'Mr. Sunilkumar S Danawade',
+        role: 'Co-Founder & Legal Head',
+        issueDate: '2nd November, 2025',
+        validUntil: 'Perpetual',
+        type: 'Certificate of Appointment - Co-Founder',
+        status: 'valid'
+    },
+    'SATTVA/CERT/2026/COF-R': {
+        name: 'Mr. Rajkumar',
+        role: 'Co-Founder & Cultural and Outreach Head',
+        issueDate: '2nd November, 2025',
+        validUntil: 'Perpetual',
+        type: 'Certificate of Appointment - Co-Founder',
+        status: 'valid'
+    },
+
+    // Official Proposal Letters
+    'SATTVA/PROP/2026/NIMHANS-001': {
+        name: 'Sattva Student-Led Movement',
+        role: 'Proposal to NIMHANS Bengaluru',
+        issueDate: '22nd February, 2026',
+        validUntil: 'Perpetual',
+        type: 'Proposal Letter – Partnership & Clinical Validation Request',
         status: 'valid'
     }
 };

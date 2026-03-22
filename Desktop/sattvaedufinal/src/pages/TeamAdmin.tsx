@@ -165,8 +165,8 @@ const generateAppointmentOrder = (member: typeof TEAM_APPOINTMENTS[0]) => {
             </div>
             <div class="title"><h1>APPOINTMENT ORDER</h1></div>
             <div class="body-content">
-                <p>In exercise of the powers vested in the Founder and in accordance with the Constitution and Bylaws of Sattva Wellness Foundation, the following appointment is hereby made with effect from the date mentioned herein.</p>
-                <p>This is to certify that <span class="appointee-name">${member.name}</span>, S/o or D/o <strong>${member.fatherName}</strong>, has been duly appointed to the position of <span class="role-highlight">${member.role}</span> at Sattva Wellness Foundation, under the <strong>${member.department}</strong>.</p>
+                <p>In exercise of the powers vested in the Founder and in accordance with the Constitution and Bylaws of Sattva Student-Led Movement, the following appointment is hereby made with effect from the date mentioned herein.</p>
+                <p>This is to certify that <span class="appointee-name">${member.name}</span>, S/o or D/o <strong>${member.fatherName}</strong>, has been duly appointed to the position of <span class="role-highlight">${member.role}</span> at Sattva Student-Led Movement, under the <strong>${member.department}</strong>.</p>
             </div>
             <div class="details-box">
                 <div class="detail-line"><span class="detail-label">Appointment Order No.</span><span class="detail-value">${member.order}</span></div>
@@ -177,13 +177,13 @@ const generateAppointmentOrder = (member: typeof TEAM_APPOINTMENTS[0]) => {
                 <div class="detail-line"><span class="detail-label">Status</span><span class="detail-value">${member.status}</span></div>
             </div>
             <div class="terms-section">
-                <div class="terms-title">Terms, Conditions & Rules of Sattva Wellness Foundation:</div>
+                <div class="terms-title">Terms, Conditions & Rules of Sattva Student-Led Movement:</div>
                 <ol class="terms-list">
-                    <li>The appointee shall abide by all policies, rules, and regulations of Sattva Wellness Foundation.</li>
+                    <li>The appointee shall abide by all policies, rules, and regulations of Sattva Student-Led Movement.</li>
                     <li>The appointee shall discharge duties with integrity, dedication, and in the best interest of student mental health.</li>
                     <li>All information accessed during service shall be treated as strictly confidential.</li>
                     <li>The appointee shall uphold the core values of compassion, integrity, and excellence.</li>
-                    <li>This appointment is subject to the Constitution of Sattva Wellness Foundation and applicable laws of India.</li>
+                    <li>This appointment is subject to the Constitution of Sattva Student-Led Movement and applicable laws of India.</li>
                     <li>The appointee shall report to the Founder and Board of Directors as required.</li>
                 </ol>
             </div>
@@ -198,10 +198,10 @@ const generateAppointmentOrder = (member: typeof TEAM_APPOINTMENTS[0]) => {
             <div class="founder-block">
                 <div class="founder-title">Issued by Authority of</div>
                 <div class="founder-name">Sumanth Emmanuel</div>
-                <div class="founder-designation">Founder & Supreme Head | Sattva Wellness Foundation</div>
+                <div class="founder-designation">Founder & Supreme Head | Sattva Student-Led Movement</div>
             </div>
         </div>
-        <div class="footer">This is an official document of Sattva Wellness Foundation | www.smha.co.in | contact@smha.co.in</div>
+        <div class="footer">This is an official document of Sattva Student-Led Movement | www.smha.co.in | contact@smha.co.in</div>
     </div>
     <script>window.onload = function() { window.print(); };</script>
 </body>
@@ -401,7 +401,7 @@ export default function TeamAdmin() {
                                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
                                         <p className="text-emerald-400/60 text-[10px] font-semibold uppercase tracking-[0.3em] mb-2">Admin's Dashboard</p>
                                         <h1 className="text-[26px] font-bold text-white mb-1 leading-tight">Admin Dashboard</h1>
-                                        <p className="text-gray-500 text-[13px]">Sattva Wellness Foundation</p>
+                                        <p className="text-gray-500 text-[13px]">Sattva Student-Led Movement</p>
                                     </motion.div>
                                 </div>
 
@@ -451,7 +451,7 @@ export default function TeamAdmin() {
                             </div>
 
                             {/* Bottom branding */}
-                            <p className="text-center text-gray-600 text-[11px] mt-6">Sattva Wellness Foundation · Admin Dashboard</p>
+                            <p className="text-center text-gray-600 text-[11px] mt-6">Sattva Student-Led Movement · Admin Dashboard</p>
                         </motion.div>
                     )}
 
@@ -569,6 +569,15 @@ export default function TeamAdmin() {
                             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
                             <span className="text-green-400 text-sm">{activeSessions.length} Active</span>
                         </div>
+                        <a
+                            href="/nimhans-proposal.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-lg hover:opacity-90 transition-all text-sm font-medium"
+                        >
+                            <span className="material-icons text-sm">mail</span>
+                            NIMHANS Proposal
+                        </a>
                         <a
                             href="/document-generator"
                             className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary to-teal-600 text-white rounded-lg hover:opacity-90 transition-all text-sm font-medium"
@@ -839,7 +848,7 @@ export default function TeamAdmin() {
                                         <span className="material-icons text-amber-500">badge</span>
                                         Team Appointment Orders
                                     </h2>
-                                    <p className="text-gray-400 text-sm mt-1">Official appointment records for Sattva Wellness Foundation team members</p>
+                                    <p className="text-gray-400 text-sm mt-1">Official appointment records for Sattva Student-Led Movement team members</p>
                                 </div>
                                 <table className="w-full">
                                     <thead>

@@ -1,18 +1,9 @@
-import { db } from './firebase';
-import {
-    collection,
-    doc,
-    setDoc,
-    updateDoc,
-    getDoc,
-    serverTimestamp,
-    query,
-    where,
-    getDocs,
-    limit,
-    orderBy,
-    type Timestamp
-} from 'firebase/firestore';
+/**
+ * Registration Service (Institutional)
+ * 
+ * API operations for institutional registrations via Node.js backend.
+ * Manages the multi-step registration flow and approvals.
+ */
 
 export interface RegistrationDraft {
     id: string;
@@ -40,145 +31,66 @@ export interface RegistrationDraft {
     | 'pending_cultural_lead'
     | 'approved'
     | 'rejected';
-    approvals?: {
-        captain?: { status: 'approved' | 'rejected'; timestamp: Timestamp; comment?: string };
-        clubLead?: { status: 'approved' | 'rejected'; timestamp: Timestamp; comment?: string };
-        legalLead?: { status: 'approved' | 'rejected'; timestamp: Timestamp; comment?: string };
-        culturalLead?: { status: 'approved' | 'rejected'; timestamp: Timestamp; comment?: string };
-    };
-    audit?: {
-        userAgent: string;
-        platform: string;
-        lastUpdated: Timestamp;
-        ip?: string;
-    };
     completed: boolean;
-    finalizedAt?: Timestamp;
+    finalizedAt?: string;
 }
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || `${window.location.origin}/api/registration`;
+
+const getAuthHeaders = () => {
+    const token = localStorage.getItem('sattva-auth-token');
+    return {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+    };
+};
 
 /**
- * Checks for existing registrations from the same institution within the last 3 days.
+ * Checks for existing registrations from the same institution.
  */
 export async function checkExistingRegistration(institutionName: string): Promise<{ exists: boolean; expiresAt?: Date }> {
-    if (!db) return { exists: false };
-
-    const q = query(
-        collection(db, 'club_registrations'),
-        where('institution.name', '==', institutionName),
-        where('completed', '==', true),
-        orderBy('finalizedAt', 'desc'),
-        limit(1)
-    );
-
-    const querySnapshot = await getDocs(q);
-    if (querySnapshot.empty) return { exists: false };
-
-    const latestDoc = querySnapshot.docs[0].data() as RegistrationDraft & { finalizedAt: Timestamp };
-    const finalizedDate = latestDoc.finalizedAt.toDate();
-    const threeDaysAgo = new Date();
-    threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
-
-    if (finalizedDate > threeDaysAgo) {
-        const expiresAt = new Date(finalizedDate);
-        expiresAt.setDate(expiresAt.getDate() + 3);
-        return { exists: true, expiresAt };
+    try {
+        const response = await fetch(`${API_BASE_URL}/check-existing/${encodeURIComponent(institutionName)}`);
+        if (!response.ok) return { exists: false };
+        const data = await response.json();
+        if (data.exists) {
+            return { exists: true, expiresAt: new Date(data.expiresAt) };
+        }
+        return { exists: false };
+    } catch (e) {
+        console.error(e);
+        return { exists: false };
     }
-
-    return { exists: false };
 }
 
 /**
- * Checks if an institution already has an active registration or hub.
- */
-export async function checkInstitutionExists(institutionName: string): Promise<boolean> {
-    if (!db) return false;
-
-    const q = query(
-        collection(db, 'club_registrations'),
-        where('institution.name', '==', institutionName),
-        where('status', 'in', ['pending_approval', 'approved']),
-        limit(1)
-    );
-
-    const screenshot = await getDocs(q);
-    return !screenshot.empty;
-}
-
-/**
- * Creates or updates a registration draft in real-time.
- * This ensures "each and every step" is stored for legal/safety matters.
+ * Syncs a registration draft to the backend.
  */
 export async function syncRegistrationDraft(
     draftId: string,
     step: number,
     data: Partial<RegistrationDraft>
 ): Promise<void> {
-    if (!db) {
-        console.warn('Firebase not configured, saving to session storage only.');
-        const drafts = JSON.parse(sessionStorage.getItem('registration_drafts') || '{}');
-        drafts[draftId] = { ...drafts[draftId], ...data, step, lastUpdated: new Date().toISOString() };
-        sessionStorage.setItem('registration_drafts', JSON.stringify(drafts));
-        return;
-    }
+    const response = await fetch(`${API_BASE_URL}/sync`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ draftId, step, data })
+    });
 
-    const draftRef = doc(collection(db, 'club_registrations'), draftId);
-
-    const payload = {
-        ...data,
-        step,
-        status: data.status || 'draft',
-        audit: {
-            userAgent: navigator.userAgent,
-            platform: navigator.platform,
-            lastUpdated: serverTimestamp()
-        }
-    };
-
-    try {
-        await setDoc(draftRef, payload, { merge: true });
-    } catch (error) {
-        console.error('Error syncing registration draft:', error);
-        throw error;
-    }
+    if (!response.ok) throw new Error('Failed to sync draft');
 }
 
 /**
- * Marks a registration as complete and locks it.
- * Uses setDoc with merge to handle cases where the document
- * may not have been created yet (race condition with draft sync).
+ * Finalizes a registration.
  */
 export async function finalizeRegistration(draftId: string): Promise<void> {
-    if (!db) {
-        console.log('Finalizing draft (Local Only):', draftId);
-        return;
-    }
+    const response = await fetch(`${API_BASE_URL}/finalize`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ draftId })
+    });
 
-    const draftRef = doc(collection(db, 'club_registrations'), draftId);
-
-    // First ensure the doc exists
-    const docSnap = await getDoc(draftRef);
-    if (!docSnap.exists()) {
-        // Create the document first if it doesn't exist
-        await setDoc(draftRef, {
-            id: draftId,
-            completed: true,
-            status: 'pending_captain',
-            finalizedAt: serverTimestamp(),
-            audit: {
-                userAgent: navigator.userAgent,
-                platform: navigator.platform,
-                lastUpdated: serverTimestamp()
-            }
-        });
-    } else {
-        // Update existing document
-        await updateDoc(draftRef, {
-            completed: true,
-            status: 'pending_captain',
-            finalizedAt: serverTimestamp()
-        });
-    }
+    if (!response.ok) throw new Error('Failed to finalize registration');
 }
 
 /**
@@ -190,39 +102,11 @@ export async function updateApprovalStatus(
     status: 'approved' | 'rejected',
     comment?: string
 ): Promise<void> {
-    if (!db) return;
-
-    const regRef = doc(collection(db, 'club_registrations'), registrationId);
-    const updatePath = `approvals.${leadType}`;
-
-    let nextStatus: RegistrationDraft['status'] = 'draft';
-
-    if (status === 'rejected') {
-        nextStatus = 'rejected';
-    } else {
-        // Status progression chain
-        switch (leadType) {
-            case 'captain':
-                nextStatus = 'pending_club_lead';
-                break;
-            case 'clubLead':
-                nextStatus = 'pending_legal_lead';
-                break;
-            case 'legalLead':
-                nextStatus = 'pending_cultural_lead';
-                break;
-            case 'culturalLead':
-                nextStatus = 'approved';
-                break;
-        }
-    }
-
-    await updateDoc(regRef, {
-        [updatePath]: {
-            status,
-            timestamp: serverTimestamp(),
-            comment: comment || ''
-        },
-        status: nextStatus
+    const response = await fetch(`${API_BASE_URL}/approve/${registrationId}`, {
+        method: 'PUT',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ leadType, status, comment })
     });
+
+    if (!response.ok) throw new Error('Failed to update approval status');
 }

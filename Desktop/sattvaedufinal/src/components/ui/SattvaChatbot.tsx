@@ -61,8 +61,8 @@ const SattvaChatbot = () => {
         setIsLoading(true);
 
         try {
-            // Get response from smart service (100% browser-based, no API)
-            const response = await getSmartResponse(userMessage);
+            // Get response from smart service (Primary: Backend AI, Fallback: Local Rules)
+            const response = await getSmartResponse(userMessage, messages);
 
             // Add assistant response
             const assistantMessage: ChatMessage = {

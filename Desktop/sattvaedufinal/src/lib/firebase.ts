@@ -6,6 +6,7 @@ import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, type Auth } from 'firebase/auth';
 import { getFirestore, type Firestore } from 'firebase/firestore';
 import { getDatabase, type Database } from 'firebase/database';
+import { getStorage, type FirebaseStorage } from 'firebase/storage';
 
 const firebaseConfig = {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -43,6 +44,7 @@ let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
 let db: Firestore | null = null;
 let database: Database | null = null;
+let storage: FirebaseStorage | null = null;
 let googleProvider: GoogleAuthProvider | null = null;
 
 if (isFirebaseConfigured()) {
@@ -61,6 +63,9 @@ if (isFirebaseConfigured()) {
             console.log('✅ Firebase Realtime Database initialized');
         }
 
+        storage = getStorage(app);
+        console.log('✅ Firebase Storage initialized');
+
         console.log('✅ Firebase initialized successfully');
     } catch (error) {
         console.warn('⚠️ Firebase initialization failed:', error);
@@ -76,7 +81,7 @@ if (isFirebaseConfigured()) {
 }
 
 // Export potentially null values - consumers must check isFirebaseConfigured()
-export { app, auth, db, database, googleProvider };
+export { app, auth, db, database, storage, googleProvider };
 
 export default app;
 

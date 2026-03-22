@@ -24,14 +24,26 @@ import TeamLogin from './pages/TeamLogin';
 import TeamAssessment from './pages/TeamAssessment';
 import TeamResults from './pages/TeamResults';
 import TeamAdmin from './pages/TeamAdmin';
+import OrganizerLogin from './pages/OrganizerLogin';
+import OrganizerDashboard from './pages/OrganizerDashboard';
 import DocumentGenerator from './pages/DocumentGenerator';
 import CoFounderCertificates from './pages/CoFounderCertificates';
 import HeroDemo from './pages/HeroDemo';
+import SattvaClub from './pages/SattvaClub';
+import ClubRegistration from './pages/ClubRegistration';
 import IQDisclaimer from './pages/IQDisclaimer';
 import IQTest from './pages/IQTest';
 import IQResults from './pages/IQResults';
+import RegistrationApprovals from './pages/RegistrationApprovals';
+import Profile from './pages/Profile';
+import AdminDashboard from './pages/AdminDashboard';
+import AdminApprovalPanel from './pages/AdminApprovalPanel';
+import RoleManager from './pages/RoleManager';
+import RolesTeam from './pages/RolesTeam';
+import ExecutionPipeline from './pages/ExecutionPipeline';
+import RoleProtectedRoute from './components/auth/RoleProtectedRoute';
 import { IQTestProvider } from './context/IQTestContext';
-import LoadingScreen from './components/ui/LoadingScreen';
+import VideoLoadingScreen from './components/ui/VideoLoadingScreen';
 import SattvaChatbot from './components/ui/SattvaChatbot';
 import './index.css';
 
@@ -40,6 +52,12 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Layout><Home /></Layout>} />
+      <Route path="/registration-approvals" element={<RegistrationApprovals />} />
+      <Route path="/profile" element={
+        <ProtectedRoute>
+          <Profile />
+        </ProtectedRoute>
+      } />
       {/* Protected Assessment Routes - Require Login */}
       <Route path="/assessment-dashboard" element={
         <ProtectedRoute>
@@ -74,13 +92,37 @@ function AppRoutes() {
       <Route path="/team-assessment" element={<TeamAssessment />} />
       <Route path="/team-results" element={<TeamResults />} />
       <Route path="/team-admin" element={<TeamAdmin />} />
+      {/* Organizer Portal Routes */}
+      <Route path="/organizer-login" element={<OrganizerLogin />} />
+      <Route path="/organizer-dashboard" element={<OrganizerDashboard />} />
       <Route path="/hero-demo" element={<HeroDemo />} />
+      <Route path="/sattva-club" element={<SattvaClub />} />
+      <Route path="/register-hub" element={<ClubRegistration />} />
       <Route path="/document-generator" element={<DocumentGenerator />} />
       <Route path="/cofounder-certificates" element={<CoFounderCertificates />} />
       {/* IQ Test Routes */}
       <Route path="/iq-disclaimer" element={<IQDisclaimer />} />
       <Route path="/iq-test" element={<IQTest />} />
       <Route path="/iq-results" element={<IQResults />} />
+      {/* Admin Routes (Role Protected) */}
+      <Route path="/admin" element={
+        <RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN']}>
+          <AdminDashboard />
+        </RoleProtectedRoute>
+      } />
+      <Route path="/admin/approvals" element={
+        <RoleProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN']}>
+          <AdminApprovalPanel />
+        </RoleProtectedRoute>
+      } />
+      <Route path="/admin/roles" element={
+        <RoleProtectedRoute allowedRoles={['SUPER_ADMIN']}>
+          <RoleManager />
+        </RoleProtectedRoute>
+      } />
+      {/* Public Pages */}
+      <Route path="/roles" element={<Layout><RolesTeam /></Layout>} />
+      <Route path="/pipeline" element={<Layout><ExecutionPipeline /></Layout>} />
       {/* 404 Catch-all route */}
       <Route path="*" element={<Layout><NotFound /></Layout>} />
     </Routes>
@@ -102,7 +144,7 @@ function App() {
   if (isLoading) {
     return (
       <ThemeProvider>
-        <LoadingScreen />
+        <VideoLoadingScreen message="Initializing Sattva..." />
       </ThemeProvider>
     );
   }
